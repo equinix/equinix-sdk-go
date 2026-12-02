@@ -5,8 +5,8 @@
 - `Makefile` includes tasks to generate and validate the full SDK and to onboard a new service to the SDK
 - `Makefile.<service>` includes tasks for generating and validating a single service from its OpenAPI spec
 - `spec/services/<service>/oas3.fetched` a directory of the latest fetched OpenAPI spec for a single service
-- `spec/services/<service>/oas3.patched` a directory of the latest patched OpenAPI spec for a single service
-- `spec/services/<service>/patches/*.patch` patch files to apply against the fetched OpenAPI spec for a single service
+- `spec/services/<service>/oas3.patched` a directory of the latest patched OpenAPI spec for a single service (only for services onboarded before spec patching was removed)
+- `spec/services/<service>/patches/*.patch` patch files to apply against the fetched OpenAPI spec for a single service (only for services onboarded before spec patching was removed)
 - `examples/` hand crafted examples to demonstrate usage
 - `services/<service>` generated Go client for a single service
 
@@ -57,7 +57,7 @@ The SDK follows the [Equinix API catalog](https://docs.equinix.com/.well-known/a
 - If `Makefile.<name>` does not exist, the job onboards the API.  It runs `script/onboard_service.sh` with the spec URL from the catalog, and then runs `make -f Makefile.<name> fetch patch generate`.  Then it opens a PR.
 - If `Makefile.<name>` exists, the job syncs the API.  It runs `make -f Makefile.<name> fetch patch generate`, and then opens a PR if anything changed.
 
-Each make target runs in its own workflow step.  A PR is a draft if the spec patch or the code generation fails, and the PR comment names the step that failed.  If the scaffolding or the spec fetch fails, the job fails and no PR opens.  If an API already has an open PR from a previous run, the job refreshes that PR with the current catalog spec.  The job changes the PR branch only when the generated result differs.  The job skips the API when a person added commits to the PR branch, so that it does not overwrite manual fixes.  The draft status of an existing PR does not change.  A person must change it.  It never removes an API that is in the SDK but not in the catalog.  It only reports that API in the run log.
+Each make target runs in its own workflow step.  A PR is a draft if the spec patch (for older APIs) or the code generation fails, and the PR comment names the step that failed.  If the scaffolding or the spec fetch fails, the job fails and no PR opens.  If an API already has an open PR from a previous run, the job refreshes that PR with the current catalog spec.  The job changes the PR branch only when the generated result differs.  The job skips the API when a person added commits to the PR branch, so that it does not overwrite manual fixes.  The draft status of an existing PR does not change.  A person must change it.  It never removes an API that is in the SDK but not in the catalog.  It only reports that API in the run log.
 
 Run `script/plan_catalog_sync.sh` locally to preview the work.
 
@@ -73,7 +73,7 @@ To add support for a new Equinix service to this SDK, you first need to publish 
 
 The onboarding process will create a new file `Makefile.<service>`, where `<service>` is the name you specified in (2) above.
 
-The onboarding proces will automatically attempt to download the spec and generate the initial client. If initial generation fails, you may need to add custom templates or patch the OpenAPI spec for your service.
+The onboarding proces will automatically attempt to download the spec and generate the initial client. If initial generation fails, you may need to add custom templates or output patches for your service.  Do not patch the spec for a new service.  Ask the API owner to fix the published spec.
 
 ## Adding custom openapi-generator templates for a service
 
@@ -84,6 +84,8 @@ When a service is onboarded, an empty `templates/services/<service>/` directory 
 Before adding custom templates for a service, review [the `openapi-generator` docs for templating](https://openapi-generator.tech/docs/templating).
 
 ## Patch the OpenAPI spec for a service
+
+This section applies only to services that were onboarded before spec patching was removed (those with spec patches in `spec/services/<service>/patches/`).  New services generate code directly from the fetched spec.  Their `patch` target only prints a message, and it will be removed after all existing spec patches are cleaned up.  Do not add spec patches for them.  If generated code needs a fix that a spec change cannot give, use an output patch in `patches/services/<service>/`.
 
 While we aim to publish OpenAPI specs that can be used as-is for code generation, we sometimes need to make changes to a service's spec within the SDK in order to address language-specific concerns or work around an issue while waiting for a long-term fix.  When necessary, you can patch the spec for a single service as follows:
 

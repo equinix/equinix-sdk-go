@@ -68,7 +68,7 @@ jobs:
       # workflows ran. Each target has its own step and its own commit, so that the PR comment
       # says what failed and the PR history shows what each step changed.
       # A failed patch or generate step does not stop the job. A draft PR is opened for
-      # someone to fix up (for example by adding spec patches or custom templates).
+      # someone to fix up (for example by adding custom templates or output patches).
       - name: Fetch latest spec
         id: fetch
         env:
@@ -84,6 +84,7 @@ jobs:
         env:
           API_NAME: ${{ matrix.api.name }}
         run: |
+          # For new APIs the patch target only prints a message. Only older APIs patch the spec.
           make -f "Makefile.${API_NAME}" patch
           git add "spec/services/${API_NAME}"
           git diff --cached --quiet || git commit -m "sync: patch ${API_NAME} spec"
@@ -114,7 +115,7 @@ jobs:
             Automatically ${{ matrix.api.action == 'onboard' && 'onboards' || 'syncs' }} the `${{ matrix.api.name }}` API with the [Equinix API catalog](https://docs.equinix.com/.well-known/api-catalog).
 
             * Spec URL: ${{ matrix.api.spec_url }}
-            * ${{ matrix.api.action == 'onboard' && format('Added `Makefile.{0}` via `script/onboard_service.sh`', matrix.api.name) || 'Fetched the latest spec and applied the spec patches' }}
+            * ${{ matrix.api.action == 'onboard' && format('Added `Makefile.{0}` via `script/onboard_service.sh`', matrix.api.name) || 'Fetched the latest spec and applied the spec patches, if the API has any' }}
             * Generated the client in `services/${{ matrix.api.name }}`
 
             Triggered by [workflow run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
@@ -131,7 +132,7 @@ jobs:
         uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3
         with:
           issue: ${{ steps.cpr.outputs.pull-request-number }}
-          message: Failed to generate code from the latest patched spec.  Someone with write access must fix this PR manually (see DEVELOPMENT.md for custom templates and output patches) and then convert it from Draft status to Ready for Review.
+          message: Failed to generate code from the latest spec.  Someone with write access must fix this PR manually (see DEVELOPMENT.md for custom templates and output patches) and then convert it from Draft status to Ready for Review.
       - name: Fail job if update failed
         if: ${{ always() && (steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure') }}
         env:
