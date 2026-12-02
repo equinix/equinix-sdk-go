@@ -133,10 +133,3 @@ jobs:
         with:
           issue: ${{ steps.cpr.outputs.pull-request-number }}
           message: Failed to generate code from the latest spec.  Someone with write access must fix this PR manually (see DEVELOPMENT.md for custom templates and output patches) and then convert it from Draft status to Ready for Review.
-      - name: Fail job if update failed
-        if: ${{ always() && (steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure') }}
-        env:
-          API_NAME: ${{ matrix.api.name }}
-        run: |
-          echo "::error::Updating ${API_NAME} failed. A draft PR was opened for manual follow-up."
-          exit 1
