@@ -25,7 +25,7 @@ pull:
 
 fetch:
 	mkdir -p ${SPEC_FETCHED_DIR}
-	curl -o ${SPEC_FETCHED_DIR}/${SPEC_ROOT_FILE} ${SPEC_BASE_URL}/${SPEC_ROOT_FILE}
+	curl --fail --show-error -o ${SPEC_FETCHED_DIR}/${SPEC_ROOT_FILE} ${SPEC_BASE_URL}/${SPEC_ROOT_FILE}
 
 patch:
 	rm -rf ${SPEC_PATCHED_DIR}

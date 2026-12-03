@@ -12,7 +12,6 @@ TEMPLATE_DIR=${TEMPLATE_BASE_DIR}/${PACKAGE_NAME}
 SPEC_FETCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.fetched
 SPEC_PATCH_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/patches
 SPEC_PATCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.patched
-SPEC_FETCHER=curl
 
 all: pull fetch patch generate stage
 
@@ -22,7 +21,7 @@ pull:
 	${CRI} pull ${OPENAPI_IMAGE}
 
 fetch:
-	${SPEC_FETCHER} -o ${SPEC_FETCHED_DIR}/${SPEC_ROOT_FILE} ${SPEC_BASE_URL}/${SPEC_ROOT_FILE}
+	curl --fail --show-error -o ${SPEC_FETCHED_DIR}/${SPEC_ROOT_FILE} ${SPEC_BASE_URL}/${SPEC_ROOT_FILE}
 
 patch:
 	rm -rf ${SPEC_PATCHED_DIR}
