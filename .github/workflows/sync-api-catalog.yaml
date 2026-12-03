@@ -10,6 +10,11 @@ on:
     - cron: '0 13 * * 1-5'
   workflow_dispatch:
 
+# Two overlapping runs would write to the same fixed PR branches.
+concurrency:
+  group: sync-api-catalog
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -29,7 +34,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # No Marketplace action fits: the job fetches the catalog, validates names, and checks repo files and open PRs.
         # The logic lives in a script (not inline) so that it can run and be tested locally.
-        run: echo "apis=$(script/plan_catalog_sync.sh)" >> "$GITHUB_OUTPUT"
+        # The assignment is a separate command, so a planner failure fails the step.
+        run: |
+          apis=$(script/plan_catalog_sync.sh)
+          echo "apis=${apis}" >> "$GITHUB_OUTPUT"
 
   update:
     name: ${{ matrix.api.action }} ${{ matrix.api.name }}

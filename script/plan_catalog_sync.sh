@@ -41,13 +41,6 @@ if [ -n "${GH_TOKEN:-}" ]; then
   open_prs=$(gh pr list --state open --limit 500 --json headRefName,number --jq '.[] | "\(.headRefName)\t\(.number)"')
 fi
 
-# Succeeds when someone other than the workflow bot authored a commit on the PR.
-# A commit author with no GitHub login counts as a person.
-pr_has_manual_commits() {
-  gh pr view "$1" --json commits --jq '.commits[].authors[].login // ""' \
-    | grep -qvxF 'github-actions[bot]'
-}
-
 # One tab-separated "anchor<TAB>spec_url" line per catalog entry that has an API description.
 entries=$(jq -r '
   .linkset[]
@@ -68,11 +61,12 @@ while IFS=$'\t' read -r anchor spec_url; do
   name="${name##*/}"
 
   # The name becomes a Go package name, a Makefile suffix, and a directory name.
-  if [[ ! "$name" =~ ^[a-z0-9]+$ ]]; then
-    echo "::warning::Skipping '${name}': not a valid SDK service name (must be lower-case alphanumeric)" >&2
+  if [[ ! "$name" =~ ^[a-z][a-z0-9]*$ ]]; then
+    echo "::warning::Skipping '${name}': not a valid SDK service name (must start with a lower-case letter, then lower-case letters and digits)" >&2
     continue
   fi
-  if [[ "$spec_url" != "$ANCHOR_PREFIX"* ]]; then
+  # script/onboard_service.sh puts the URL in a sed expression, so allow only safe characters.
+  if [[ ! "$spec_url" =~ ^https://docs\.equinix\.com/api-catalog/[A-Za-z0-9._/-]+$ ]]; then
     echo "::warning::Skipping '${name}': unexpected spec URL ${spec_url}" >&2
     continue
   fi
@@ -102,7 +96,11 @@ while IFS=$'\t' read -r anchor spec_url; do
 
   pr_number=$(awk -F'\t' -v b="$branch" '$1 == b { print $2; exit }' <<<"$open_prs")
   if [ -n "$pr_number" ]; then
-    if pr_has_manual_commits "$pr_number"; then
+    # Fetch the authors as a plain assignment, where set -e applies. In an "if" condition,
+    # bash ignores set -e, so a failed gh call would look like a PR with only bot commits.
+    # A commit author with no GitHub login counts as a person.
+    authors=$(gh pr view "$pr_number" --json commits --jq '.commits[].authors[].login // ""')
+    if grep -qvxF 'github-actions[bot]' <<<"$authors"; then
       echo "::notice::Skipping '${name}': PR #${pr_number} on branch ${branch} has manual commits" >&2
       continue
     fi
