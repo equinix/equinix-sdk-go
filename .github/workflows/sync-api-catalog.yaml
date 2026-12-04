@@ -1,0 +1,200 @@
+name: Sync SDK with API catalog
+
+# Compares the Equinix API catalog (RFC 9727, https://docs.equinix.com/.well-known/api-catalog)
+# with the SDK. In parallel jobs, it onboards each API that is missing from the SDK and
+# syncs each API that is in both. Each job opens its own PR when there is something to commit.
+# APIs that are only in the SDK are reported but never removed.
+
+on:
+  schedule:
+    - cron: '0 13 * * 1-5'
+  workflow_dispatch:
+
+# Two overlapping runs would write to the same fixed PR branches.
+concurrency:
+  group: sync-api-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    name: Compare API catalog with SDK
+    runs-on: ubuntu-latest
+    outputs:
+      apis: ${{ steps.plan.outputs.apis }}
+      blocked: ${{ steps.plan.outputs.blocked }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Plan onboarding and sync work
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SKIPPED_FILE: ${{ runner.temp }}/skipped.json
+        # No Marketplace action fits: the job fetches the catalog, validates names, and checks repo files and open PRs.
+        # The logic lives in a script (not inline) so that it can run and be tested locally.
+        # The assignment is a separate command, so a planner failure fails the step.
+        run: |
+          apis=$(script/plan_catalog_sync.sh)
+          echo "apis=${apis}" >> "$GITHUB_OUTPUT"
+          echo "blocked=$(cat "$SKIPPED_FILE")" >> "$GITHUB_OUTPUT"
+
+  # Draft PRs with manual commits are not updated. Tell the people who own them why.
+  comment-blocked:
+    name: Comment on blocked ${{ matrix.pr.name }}
+    needs: discover
+    if: ${{ needs.discover.outputs.blocked != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJSON(needs.discover.outputs.blocked) }}
+    steps:
+      - name: Comment that automated updates are blocked
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ matrix.pr.pr_number }}
+          # A fixed header makes the comment sticky: each run updates the same comment.
+          header: blocked-by-manual-commits
+          message: Automated updates are blocked for this PR because it has commits from a person. To start automated updates again, remove the non-bot commits or close this PR.
+
+  update:
+    name: ${{ matrix.api.action }} ${{ matrix.api.name }}
+    needs: discover
+    if: ${{ needs.discover.outputs.apis != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ${{ fromJSON(needs.discover.outputs.apis) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Configure git user
+        run: |
+          # https://api.github.com/users/github-actions[bot]
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Create service scaffolding
+        id: scaffold
+        if: ${{ matrix.api.action == 'onboard' }}
+        env:
+          API_NAME: ${{ matrix.api.name }}
+          API_SPEC_URL: ${{ matrix.api.spec_url }}
+        # A failure here stops the job. There is nothing useful to put in a draft PR.
+        run: |
+          make onboard-service service="$API_NAME" spec_url="$API_SPEC_URL"
+          git add "config/services/${API_NAME}.mk"
+          git commit -m "onboard: add scaffolding for ${API_NAME}"
+      # The next three steps run the fetch, patch and generate make targets for one API.
+      # Each target has its own step and its own commit, so that the PR comment
+      # says what failed and the PR history shows what each step changed.
+      # A failed patch or generate step does not stop the job. A draft PR is opened for
+      # someone to fix up (for example by adding custom templates or output patches).
+      - name: Fetch latest spec
+        id: fetch
+        env:
+          API_NAME: ${{ matrix.api.name }}
+        run: |
+          make service="${API_NAME}" fetch
+          git add "spec/services/${API_NAME}"
+          git diff --cached --quiet || git commit -m "sync: fetch ${API_NAME} spec"
+      - name: Apply spec patches
+        id: patch
+        if: ${{ always() && steps.fetch.conclusion == 'success' }}
+        continue-on-error: true
+        env:
+          API_NAME: ${{ matrix.api.name }}
+        run: |
+          # For new APIs the patch target only prints a message. Only older APIs patch the spec.
+          make service="${API_NAME}" patch
+          git add "spec/services/${API_NAME}"
+          git diff --cached --quiet || git commit -m "sync: patch ${API_NAME} spec"
+      - name: Generate code
+        id: generate
+        if: ${{ always() && steps.fetch.conclusion == 'success' }}
+        continue-on-error: true
+        env:
+          API_NAME: ${{ matrix.api.name }}
+        run: |
+          make service="${API_NAME}" generate
+          git add "services/${API_NAME}"
+          git diff --cached --quiet || git commit -m "sync: generate ${API_NAME} client"
+      - name: Create Pull Request
+        id: cpr
+        if: ${{ always() && steps.fetch.conclusion == 'success' }}
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          # Fixed branch name: when a PR is already open on this branch, the job rewrites the
+          # branch only if the result differs, so the PR follows the current catalog spec.
+          # Discovery skips APIs whose PR branch has manual commits, so manual fixes to a
+          # draft PR are never overwritten. The draft setting applies only when the PR is created.
+          branch: ${{ matrix.api.branch }}
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          commit-message: "sync: uncommitted changes detected when opening PR"
+          title: ${{ matrix.api.title }}
+          body: |
+            Automatically ${{ matrix.api.action == 'onboard' && 'onboards' || 'syncs' }} the `${{ matrix.api.name }}` API with the [Equinix API catalog](https://docs.equinix.com/.well-known/api-catalog).
+
+            * Spec URL: ${{ matrix.api.spec_url }}
+            * ${{ matrix.api.action == 'onboard' && format('Added `config/services/{0}.mk` via `make onboard-service`', matrix.api.name) || 'Fetched the latest spec and applied the spec patches, if the API has any' }}
+            * Generated the client in `services/${{ matrix.api.name }}`
+
+            Triggered by [workflow run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+          delete-branch: true
+          draft: ${{ steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure' }}
+      - name: Comment for failed patch
+        if: ${{ always() && steps.patch.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.cpr.outputs.pull-request-number }}
+          header: sync-patch-failed
+          message: Failed to patch the latest spec.  Someone with write access must review and, if necessary, fix this PR manually (see DEVELOPMENT.md for patching specs) and then convert it from Draft status to Ready for Review.
+      - name: Comment for failed generate
+        if: ${{ always() && steps.generate.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.cpr.outputs.pull-request-number }}
+          header: sync-generate-failed
+          message: Failed to generate code from the latest spec.  Someone with write access must fix this PR manually (see DEVELOPMENT.md for custom templates and output patches) and then convert it from Draft status to Ready for Review.
+      # A comment is stale when its problem is gone. The blocked comment is stale because this
+      # run updated the PR, which happens only when the PR has no manual commits.
+      # The cpr step has no PR number when it changed nothing, so look the PR up by branch.
+      - name: Find open PR
+        id: pr
+        if: ${{ always() && steps.fetch.conclusion == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.api.branch }}
+        # No Marketplace action finds a PR by branch.
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          echo "number=${number}" >> "$GITHUB_OUTPUT"
+      - name: Delete stale blocked comment
+        if: ${{ always() && steps.pr.outputs.number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: blocked-by-manual-commits
+          delete: true
+      - name: Delete stale patch comment
+        if: ${{ always() && steps.patch.outcome == 'success' && steps.pr.outputs.number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: sync-patch-failed
+          delete: true
+      - name: Delete stale generate comment
+        if: ${{ always() && steps.generate.outcome == 'success' && steps.pr.outputs.number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: sync-generate-failed
+          delete: true
