@@ -105,9 +105,11 @@ The steps below may vary by service, depending on decisions made by the CODEOWNE
 
 1. Publish the updated OpenAPI specification (that happens outside of this repository)
 2. If necessary, update `SPEC_URL` to match the URL where the updated OpenAPI specification is published
-3. Go to the [Actions page](https://github.com/equinix/equinix-sdk-go/actions) and find the sync workflow for your service, and click the workflow name.  The name will be in the format `Sync <service> API spec`.
+3. Go to the [Actions page](https://github.com/equinix/equinix-sdk-go/actions) and click the `Sync SDK with API catalog` workflow.  This workflow also runs on weekdays, so you can wait for the next run instead.
 4. Click the gray `Run workflow` button, check that `main` is selected in the popup, and then click the green `Run workflow` button in the popup to run the sync workflow
-5.  The sync workflow will open a Pull Request (PR) that includes the OpenAPI specification updates as well as any code changes caused by the update.
+5. The sync workflow will open a Pull Request (PR) that includes the OpenAPI specification updates as well as any code changes caused by the update.
+
+The sync workflow covers only the APIs that are in the API catalog.  For a service that is not in the catalog, run `make service=<service> fetch patch generate` locally and open a PR with the changes.
 
 After merging your service changes you can release a new version of this SDK that includes your updates.
 
