@@ -101,7 +101,6 @@ func (o *StreamAssetPutRequest) UnmarshalJSON(data []byte) (err error) {
 	varStreamAssetPutRequest := _StreamAssetPutRequest{}
 
 	err = json.Unmarshal(data, &varStreamAssetPutRequest)
-
 	if err != nil {
 		return err
 	}

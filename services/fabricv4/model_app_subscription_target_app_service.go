@@ -170,7 +170,6 @@ func (o *AppSubscriptionTargetAppService) UnmarshalJSON(data []byte) (err error)
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -184,7 +183,6 @@ func (o *AppSubscriptionTargetAppService) UnmarshalJSON(data []byte) (err error)
 	varAppSubscriptionTargetAppService := _AppSubscriptionTargetAppService{}
 
 	err = json.Unmarshal(data, &varAppSubscriptionTargetAppService)
-
 	if err != nil {
 		return err
 	}

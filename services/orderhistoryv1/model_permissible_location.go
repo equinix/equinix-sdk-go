@@ -135,7 +135,6 @@ func (o *PermissibleLocation) UnmarshalJSON(data []byte) (err error) {
 	varPermissibleLocation := _PermissibleLocation{}
 
 	err = json.Unmarshal(data, &varPermissibleLocation)
-
 	if err != nil {
 		return err
 	}

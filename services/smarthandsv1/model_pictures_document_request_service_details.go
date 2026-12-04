@@ -238,7 +238,6 @@ func (o *PicturesDocumentRequestServiceDetails) UnmarshalJSON(data []byte) (err 
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -252,7 +251,6 @@ func (o *PicturesDocumentRequestServiceDetails) UnmarshalJSON(data []byte) (err 
 	varPicturesDocumentRequestServiceDetails := _PicturesDocumentRequestServiceDetails{}
 
 	err = json.Unmarshal(data, &varPicturesDocumentRequestServiceDetails)
-
 	if err != nil {
 		return err
 	}

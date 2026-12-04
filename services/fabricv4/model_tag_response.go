@@ -384,7 +384,6 @@ func (o *TagResponse) UnmarshalJSON(data []byte) (err error) {
 	varTagResponse := _TagResponse{}
 
 	err = json.Unmarshal(data, &varTagResponse)
-
 	if err != nil {
 		return err
 	}

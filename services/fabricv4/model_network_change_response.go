@@ -132,7 +132,6 @@ func (o *NetworkChangeResponse) UnmarshalJSON(data []byte) (err error) {
 	varNetworkChangeResponse := _NetworkChangeResponse{}
 
 	err = json.Unmarshal(data, &varNetworkChangeResponse)
-
 	if err != nil {
 		return err
 	}

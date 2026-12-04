@@ -168,7 +168,6 @@ func (o *ConnectionLink) UnmarshalJSON(data []byte) (err error) {
 	varConnectionLink := _ConnectionLink{}
 
 	err = json.Unmarshal(data, &varConnectionLink)
-
 	if err != nil {
 		return err
 	}

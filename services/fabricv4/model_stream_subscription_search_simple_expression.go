@@ -170,7 +170,6 @@ func (o *StreamSubscriptionSearchSimpleExpression) UnmarshalJSON(data []byte) (e
 	varStreamSubscriptionSearchSimpleExpression := _StreamSubscriptionSearchSimpleExpression{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionSearchSimpleExpression)
-
 	if err != nil {
 		return err
 	}

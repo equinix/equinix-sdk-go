@@ -134,7 +134,6 @@ func (o *CrossConnectLoaRef) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectLoaRef := _CrossConnectLoaRef{}
 
 	err = json.Unmarshal(data, &varCrossConnectLoaRef)
-
 	if err != nil {
 		return err
 	}

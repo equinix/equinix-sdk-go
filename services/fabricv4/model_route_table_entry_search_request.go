@@ -168,7 +168,6 @@ func (o *RouteTableEntrySearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varRouteTableEntrySearchRequest := _RouteTableEntrySearchRequest{}
 
 	err = json.Unmarshal(data, &varRouteTableEntrySearchRequest)
-
 	if err != nil {
 		return err
 	}

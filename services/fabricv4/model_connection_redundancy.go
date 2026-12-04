@@ -207,7 +207,6 @@ func (o *ConnectionRedundancy) UnmarshalJSON(data []byte) (err error) {
 	varConnectionRedundancy := _ConnectionRedundancy{}
 
 	err = json.Unmarshal(data, &varConnectionRedundancy)
-
 	if err != nil {
 		return err
 	}

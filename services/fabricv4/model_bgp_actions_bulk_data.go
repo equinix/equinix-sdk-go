@@ -132,7 +132,6 @@ func (o *BGPActionsBulkData) UnmarshalJSON(data []byte) (err error) {
 	varBGPActionsBulkData := _BGPActionsBulkData{}
 
 	err = json.Unmarshal(data, &varBGPActionsBulkData)
-
 	if err != nil {
 		return err
 	}

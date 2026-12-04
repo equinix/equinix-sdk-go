@@ -96,7 +96,6 @@ func (o *VirtualConnectionPriceZSideAccessPointProfile) UnmarshalJSON(data []byt
 	varVirtualConnectionPriceZSideAccessPointProfile := _VirtualConnectionPriceZSideAccessPointProfile{}
 
 	err = json.Unmarshal(data, &varVirtualConnectionPriceZSideAccessPointProfile)
-
 	if err != nil {
 		return err
 	}

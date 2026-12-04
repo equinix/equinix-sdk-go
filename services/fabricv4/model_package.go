@@ -96,7 +96,6 @@ func (o *Package) UnmarshalJSON(data []byte) (err error) {
 	varPackage := _Package{}
 
 	err = json.Unmarshal(data, &varPackage)
-
 	if err != nil {
 		return err
 	}

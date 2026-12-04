@@ -549,7 +549,6 @@ func (o *Network) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -563,7 +562,6 @@ func (o *Network) UnmarshalJSON(data []byte) (err error) {
 	varNetwork := _Network{}
 
 	err = json.Unmarshal(data, &varNetwork)
-
 	if err != nil {
 		return err
 	}

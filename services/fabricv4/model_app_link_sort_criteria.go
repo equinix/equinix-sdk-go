@@ -141,7 +141,6 @@ func (o *AppLinkSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkSortCriteria := _AppLinkSortCriteria{}
 
 	err = json.Unmarshal(data, &varAppLinkSortCriteria)
-
 	if err != nil {
 		return err
 	}

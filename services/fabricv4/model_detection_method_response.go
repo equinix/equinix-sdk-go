@@ -243,7 +243,6 @@ func (o *DetectionMethodResponse) UnmarshalJSON(data []byte) (err error) {
 	varDetectionMethodResponse := _DetectionMethodResponse{}
 
 	err = json.Unmarshal(data, &varDetectionMethodResponse)
-
 	if err != nil {
 		return err
 	}

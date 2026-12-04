@@ -133,7 +133,6 @@ func (o *CrossConnectRedundancy) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectRedundancy := _CrossConnectRedundancy{}
 
 	err = json.Unmarshal(data, &varCrossConnectRedundancy)
-
 	if err != nil {
 		return err
 	}

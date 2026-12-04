@@ -359,7 +359,6 @@ func (o *IbxDetailForLocationsEndpoint) UnmarshalJSON(data []byte) (err error) {
 	varIbxDetailForLocationsEndpoint := _IbxDetailForLocationsEndpoint{}
 
 	err = json.Unmarshal(data, &varIbxDetailForLocationsEndpoint)
-
 	if err != nil {
 		return err
 	}

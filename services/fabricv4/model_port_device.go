@@ -174,7 +174,6 @@ func (o *PortDevice) UnmarshalJSON(data []byte) (err error) {
 	varPortDevice := _PortDevice{}
 
 	err = json.Unmarshal(data, &varPortDevice)
-
 	if err != nil {
 		return err
 	}

@@ -99,7 +99,6 @@ func (o *PduConfig) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -113,7 +112,6 @@ func (o *PduConfig) UnmarshalJSON(data []byte) (err error) {
 	varPduConfig := _PduConfig{}
 
 	err = json.Unmarshal(data, &varPduConfig)
-
 	if err != nil {
 		return err
 	}

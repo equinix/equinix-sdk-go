@@ -133,7 +133,6 @@ func (o *AllPhysicalPortsResponse) UnmarshalJSON(data []byte) (err error) {
 	varAllPhysicalPortsResponse := _AllPhysicalPortsResponse{}
 
 	err = json.Unmarshal(data, &varAllPhysicalPortsResponse)
-
 	if err != nil {
 		return err
 	}

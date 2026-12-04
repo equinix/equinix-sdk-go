@@ -200,7 +200,6 @@ func (o *RoutingProtocolCustomerRouteIpv6) UnmarshalJSON(data []byte) (err error
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -214,7 +213,6 @@ func (o *RoutingProtocolCustomerRouteIpv6) UnmarshalJSON(data []byte) (err error
 	varRoutingProtocolCustomerRouteIpv6 := _RoutingProtocolCustomerRouteIpv6{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolCustomerRouteIpv6)
-
 	if err != nil {
 		return err
 	}

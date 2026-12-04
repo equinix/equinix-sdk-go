@@ -96,7 +96,6 @@ func (o *AppSubscriptionSourceRequestAppLink) UnmarshalJSON(data []byte) (err er
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *AppSubscriptionSourceRequestAppLink) UnmarshalJSON(data []byte) (err er
 	varAppSubscriptionSourceRequestAppLink := _AppSubscriptionSourceRequestAppLink{}
 
 	err = json.Unmarshal(data, &varAppSubscriptionSourceRequestAppLink)
-
 	if err != nil {
 		return err
 	}

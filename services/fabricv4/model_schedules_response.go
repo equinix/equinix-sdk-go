@@ -96,7 +96,6 @@ func (o *SchedulesResponse) UnmarshalJSON(data []byte) (err error) {
 	varSchedulesResponse := _SchedulesResponse{}
 
 	err = json.Unmarshal(data, &varSchedulesResponse)
-
 	if err != nil {
 		return err
 	}

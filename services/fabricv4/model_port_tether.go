@@ -319,7 +319,6 @@ func (o *PortTether) UnmarshalJSON(data []byte) (err error) {
 	varPortTether := _PortTether{}
 
 	err = json.Unmarshal(data, &varPortTether)
-
 	if err != nil {
 		return err
 	}

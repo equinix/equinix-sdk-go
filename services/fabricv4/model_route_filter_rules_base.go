@@ -208,7 +208,6 @@ func (o *RouteFilterRulesBase) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -222,7 +221,6 @@ func (o *RouteFilterRulesBase) UnmarshalJSON(data []byte) (err error) {
 	varRouteFilterRulesBase := _RouteFilterRulesBase{}
 
 	err = json.Unmarshal(data, &varRouteFilterRulesBase)
-
 	if err != nil {
 		return err
 	}

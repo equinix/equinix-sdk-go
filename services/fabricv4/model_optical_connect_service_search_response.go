@@ -133,7 +133,6 @@ func (o *OpticalConnectServiceSearchResponse) UnmarshalJSON(data []byte) (err er
 	varOpticalConnectServiceSearchResponse := _OpticalConnectServiceSearchResponse{}
 
 	err = json.Unmarshal(data, &varOpticalConnectServiceSearchResponse)
-
 	if err != nil {
 		return err
 	}

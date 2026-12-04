@@ -173,7 +173,6 @@ func (o *Cage) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -187,7 +186,6 @@ func (o *Cage) UnmarshalJSON(data []byte) (err error) {
 	varCage := _Cage{}
 
 	err = json.Unmarshal(data, &varCage)
-
 	if err != nil {
 		return err
 	}

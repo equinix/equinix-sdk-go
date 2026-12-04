@@ -418,7 +418,6 @@ func (o *BgpRoutingProtocolRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -432,7 +431,6 @@ func (o *BgpRoutingProtocolRequest) UnmarshalJSON(data []byte) (err error) {
 	varBgpRoutingProtocolRequest := _BgpRoutingProtocolRequest{}
 
 	err = json.Unmarshal(data, &varBgpRoutingProtocolRequest)
-
 	if err != nil {
 		return err
 	}

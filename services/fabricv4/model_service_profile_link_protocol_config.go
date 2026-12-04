@@ -245,7 +245,6 @@ func (o *ServiceProfileLinkProtocolConfig) UnmarshalJSON(data []byte) (err error
 	varServiceProfileLinkProtocolConfig := _ServiceProfileLinkProtocolConfig{}
 
 	err = json.Unmarshal(data, &varServiceProfileLinkProtocolConfig)
-
 	if err != nil {
 		return err
 	}

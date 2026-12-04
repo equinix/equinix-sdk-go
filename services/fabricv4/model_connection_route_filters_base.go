@@ -95,7 +95,6 @@ func (o *ConnectionRouteFiltersBase) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *ConnectionRouteFiltersBase) UnmarshalJSON(data []byte) (err error) {
 	varConnectionRouteFiltersBase := _ConnectionRouteFiltersBase{}
 
 	err = json.Unmarshal(data, &varConnectionRouteFiltersBase)
-
 	if err != nil {
 		return err
 	}

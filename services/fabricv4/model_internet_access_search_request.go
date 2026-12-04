@@ -168,7 +168,6 @@ func (o *InternetAccessSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessSearchRequest := _InternetAccessSearchRequest{}
 
 	err = json.Unmarshal(data, &varInternetAccessSearchRequest)
-
 	if err != nil {
 		return err
 	}

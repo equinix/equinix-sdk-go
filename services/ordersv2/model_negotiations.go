@@ -323,7 +323,6 @@ func (o *Negotiations) UnmarshalJSON(data []byte) (err error) {
 	varNegotiations := _Negotiations{}
 
 	err = json.Unmarshal(data, &varNegotiations)
-
 	if err != nil {
 		return err
 	}

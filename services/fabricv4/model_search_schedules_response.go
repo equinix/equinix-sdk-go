@@ -168,7 +168,6 @@ func (o *SearchSchedulesResponse) UnmarshalJSON(data []byte) (err error) {
 	varSearchSchedulesResponse := _SearchSchedulesResponse{}
 
 	err = json.Unmarshal(data, &varSearchSchedulesResponse)
-
 	if err != nil {
 		return err
 	}

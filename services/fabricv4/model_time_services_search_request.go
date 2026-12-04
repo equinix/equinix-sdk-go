@@ -168,7 +168,6 @@ func (o *TimeServicesSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varTimeServicesSearchRequest := _TimeServicesSearchRequest{}
 
 	err = json.Unmarshal(data, &varTimeServicesSearchRequest)
-
 	if err != nil {
 		return err
 	}

@@ -174,7 +174,6 @@ func (o *NotificationContact) UnmarshalJSON(data []byte) (err error) {
 	varNotificationContact := _NotificationContact{}
 
 	err = json.Unmarshal(data, &varNotificationContact)
-
 	if err != nil {
 		return err
 	}

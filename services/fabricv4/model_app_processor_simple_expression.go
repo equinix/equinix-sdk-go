@@ -170,7 +170,6 @@ func (o *AppProcessorSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varAppProcessorSimpleExpression := _AppProcessorSimpleExpression{}
 
 	err = json.Unmarshal(data, &varAppProcessorSimpleExpression)
-
 	if err != nil {
 		return err
 	}

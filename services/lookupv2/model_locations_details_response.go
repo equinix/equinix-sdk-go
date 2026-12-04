@@ -99,7 +99,6 @@ func (o *LocationsDetailsResponse) UnmarshalJSON(data []byte) (err error) {
 	varLocationsDetailsResponse := _LocationsDetailsResponse{}
 
 	err = json.Unmarshal(data, &varLocationsDetailsResponse)
-
 	if err != nil {
 		return err
 	}

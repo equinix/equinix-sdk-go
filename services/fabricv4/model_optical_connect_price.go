@@ -278,7 +278,6 @@ func (o *OpticalConnectPrice) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectPrice := _OpticalConnectPrice{}
 
 	err = json.Unmarshal(data, &varOpticalConnectPrice)
-
 	if err != nil {
 		return err
 	}

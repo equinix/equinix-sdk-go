@@ -199,7 +199,6 @@ func (o *AttachTagResponse) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -213,7 +212,6 @@ func (o *AttachTagResponse) UnmarshalJSON(data []byte) (err error) {
 	varAttachTagResponse := _AttachTagResponse{}
 
 	err = json.Unmarshal(data, &varAttachTagResponse)
-
 	if err != nil {
 		return err
 	}

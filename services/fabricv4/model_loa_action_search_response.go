@@ -168,7 +168,6 @@ func (o *LoaActionSearchResponse) UnmarshalJSON(data []byte) (err error) {
 	varLoaActionSearchResponse := _LoaActionSearchResponse{}
 
 	err = json.Unmarshal(data, &varLoaActionSearchResponse)
-
 	if err != nil {
 		return err
 	}

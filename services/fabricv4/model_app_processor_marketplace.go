@@ -97,7 +97,6 @@ func (o *AppProcessorMarketplace) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -111,7 +110,6 @@ func (o *AppProcessorMarketplace) UnmarshalJSON(data []byte) (err error) {
 	varAppProcessorMarketplace := _AppProcessorMarketplace{}
 
 	err = json.Unmarshal(data, &varAppProcessorMarketplace)
-
 	if err != nil {
 		return err
 	}

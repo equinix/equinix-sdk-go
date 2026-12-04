@@ -168,7 +168,6 @@ func (o *CloudRouterCommandPingResponse) UnmarshalJSON(data []byte) (err error) 
 	varCloudRouterCommandPingResponse := _CloudRouterCommandPingResponse{}
 
 	err = json.Unmarshal(data, &varCloudRouterCommandPingResponse)
-
 	if err != nil {
 		return err
 	}

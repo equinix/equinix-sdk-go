@@ -322,7 +322,6 @@ func (o *StreamSubscriptionSinkSetting) UnmarshalJSON(data []byte) (err error) {
 	varStreamSubscriptionSinkSetting := _StreamSubscriptionSinkSetting{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionSinkSetting)
-
 	if err != nil {
 		return err
 	}

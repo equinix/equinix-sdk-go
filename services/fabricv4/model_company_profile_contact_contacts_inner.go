@@ -167,7 +167,6 @@ func (o *CompanyProfileContactContactsInner) UnmarshalJSON(data []byte) (err err
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -181,7 +180,6 @@ func (o *CompanyProfileContactContactsInner) UnmarshalJSON(data []byte) (err err
 	varCompanyProfileContactContactsInner := _CompanyProfileContactContactsInner{}
 
 	err = json.Unmarshal(data, &varCompanyProfileContactContactsInner)
-
 	if err != nil {
 		return err
 	}

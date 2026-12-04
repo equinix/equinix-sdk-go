@@ -140,7 +140,6 @@ func (o *ExchangeServiceSearchSortCriteria) UnmarshalJSON(data []byte) (err erro
 	varExchangeServiceSearchSortCriteria := _ExchangeServiceSearchSortCriteria{}
 
 	err = json.Unmarshal(data, &varExchangeServiceSearchSortCriteria)
-
 	if err != nil {
 		return err
 	}

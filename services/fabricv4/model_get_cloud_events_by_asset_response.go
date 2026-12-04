@@ -133,7 +133,6 @@ func (o *GetCloudEventsByAssetResponse) UnmarshalJSON(data []byte) (err error) {
 	varGetCloudEventsByAssetResponse := _GetCloudEventsByAssetResponse{}
 
 	err = json.Unmarshal(data, &varGetCloudEventsByAssetResponse)
-
 	if err != nil {
 		return err
 	}

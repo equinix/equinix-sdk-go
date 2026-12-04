@@ -96,7 +96,6 @@ func (o *AppProcessorFilters) UnmarshalJSON(data []byte) (err error) {
 	varAppProcessorFilters := _AppProcessorFilters{}
 
 	err = json.Unmarshal(data, &varAppProcessorFilters)
-
 	if err != nil {
 		return err
 	}

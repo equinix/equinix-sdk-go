@@ -283,7 +283,6 @@ func (o *StreamSubscriptionOperation) UnmarshalJSON(data []byte) (err error) {
 	varStreamSubscriptionOperation := _StreamSubscriptionOperation{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionOperation)
-
 	if err != nil {
 		return err
 	}

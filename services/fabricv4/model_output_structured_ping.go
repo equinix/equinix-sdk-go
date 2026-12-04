@@ -456,7 +456,6 @@ func (o *OutputStructuredPing) UnmarshalJSON(data []byte) (err error) {
 	varOutputStructuredPing := _OutputStructuredPing{}
 
 	err = json.Unmarshal(data, &varOutputStructuredPing)
-
 	if err != nil {
 		return err
 	}

@@ -140,7 +140,6 @@ func (o *RfAttachmentSortItem) UnmarshalJSON(data []byte) (err error) {
 	varRfAttachmentSortItem := _RfAttachmentSortItem{}
 
 	err = json.Unmarshal(data, &varRfAttachmentSortItem)
-
 	if err != nil {
 		return err
 	}

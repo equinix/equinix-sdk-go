@@ -168,7 +168,6 @@ func (o *ExchangeServiceSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varExchangeServiceSearchRequest := _ExchangeServiceSearchRequest{}
 
 	err = json.Unmarshal(data, &varExchangeServiceSearchRequest)
-
 	if err != nil {
 		return err
 	}

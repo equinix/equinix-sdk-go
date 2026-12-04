@@ -140,7 +140,6 @@ func (o *RouteAggregationRuleSortCriteria) UnmarshalJSON(data []byte) (err error
 	varRouteAggregationRuleSortCriteria := _RouteAggregationRuleSortCriteria{}
 
 	err = json.Unmarshal(data, &varRouteAggregationRuleSortCriteria)
-
 	if err != nil {
 		return err
 	}

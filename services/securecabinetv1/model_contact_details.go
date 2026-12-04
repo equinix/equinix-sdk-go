@@ -193,7 +193,6 @@ func (o *ContactDetails) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -207,7 +206,6 @@ func (o *ContactDetails) UnmarshalJSON(data []byte) (err error) {
 	varContactDetails := _ContactDetails{}
 
 	err = json.Unmarshal(data, &varContactDetails)
-
 	if err != nil {
 		return err
 	}

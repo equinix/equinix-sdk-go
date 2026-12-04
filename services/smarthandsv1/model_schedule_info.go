@@ -173,7 +173,6 @@ func (o *ScheduleInfo) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -187,7 +186,6 @@ func (o *ScheduleInfo) UnmarshalJSON(data []byte) (err error) {
 	varScheduleInfo := _ScheduleInfo{}
 
 	err = json.Unmarshal(data, &varScheduleInfo)
-
 	if err != nil {
 		return err
 	}

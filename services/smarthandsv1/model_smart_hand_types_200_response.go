@@ -99,7 +99,6 @@ func (o *SmartHandTypes200Response) UnmarshalJSON(data []byte) (err error) {
 	varSmartHandTypes200Response := _SmartHandTypes200Response{}
 
 	err = json.Unmarshal(data, &varSmartHandTypes200Response)
-
 	if err != nil {
 		return err
 	}

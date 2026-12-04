@@ -254,7 +254,6 @@ func (o *LocationsDetails) UnmarshalJSON(data []byte) (err error) {
 	varLocationsDetails := _LocationsDetails{}
 
 	err = json.Unmarshal(data, &varLocationsDetails)
-
 	if err != nil {
 		return err
 	}

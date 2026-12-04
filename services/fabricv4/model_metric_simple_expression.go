@@ -170,7 +170,6 @@ func (o *MetricSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varMetricSimpleExpression := _MetricSimpleExpression{}
 
 	err = json.Unmarshal(data, &varMetricSimpleExpression)
-
 	if err != nil {
 		return err
 	}

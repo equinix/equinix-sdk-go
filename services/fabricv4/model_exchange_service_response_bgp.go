@@ -467,7 +467,6 @@ func (o *ExchangeServiceResponseBgp) UnmarshalJSON(data []byte) (err error) {
 	varExchangeServiceResponseBgp := _ExchangeServiceResponseBgp{}
 
 	err = json.Unmarshal(data, &varExchangeServiceResponseBgp)
-
 	if err != nil {
 		return err
 	}

@@ -131,7 +131,6 @@ func (o *CloudEventSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -145,7 +144,6 @@ func (o *CloudEventSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varCloudEventSearchRequest := _CloudEventSearchRequest{}
 
 	err = json.Unmarshal(data, &varCloudEventSearchRequest)
-
 	if err != nil {
 		return err
 	}

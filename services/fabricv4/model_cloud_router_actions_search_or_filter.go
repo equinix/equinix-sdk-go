@@ -96,7 +96,6 @@ func (o *CloudRouterActionsSearchOrFilter) UnmarshalJSON(data []byte) (err error
 	varCloudRouterActionsSearchOrFilter := _CloudRouterActionsSearchOrFilter{}
 
 	err = json.Unmarshal(data, &varCloudRouterActionsSearchOrFilter)
-
 	if err != nil {
 		return err
 	}

@@ -135,7 +135,6 @@ func (o *SubscriptionTrial) UnmarshalJSON(data []byte) (err error) {
 	varSubscriptionTrial := _SubscriptionTrial{}
 
 	err = json.Unmarshal(data, &varSubscriptionTrial)
-
 	if err != nil {
 		return err
 	}

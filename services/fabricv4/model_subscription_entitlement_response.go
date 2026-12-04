@@ -244,7 +244,6 @@ func (o *SubscriptionEntitlementResponse) UnmarshalJSON(data []byte) (err error)
 	varSubscriptionEntitlementResponse := _SubscriptionEntitlementResponse{}
 
 	err = json.Unmarshal(data, &varSubscriptionEntitlementResponse)
-
 	if err != nil {
 		return err
 	}

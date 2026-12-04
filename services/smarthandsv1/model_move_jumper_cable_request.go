@@ -293,7 +293,6 @@ func (o *MoveJumperCableRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -307,7 +306,6 @@ func (o *MoveJumperCableRequest) UnmarshalJSON(data []byte) (err error) {
 	varMoveJumperCableRequest := _MoveJumperCableRequest{}
 
 	err = json.Unmarshal(data, &varMoveJumperCableRequest)
-
 	if err != nil {
 		return err
 	}

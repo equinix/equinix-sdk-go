@@ -96,7 +96,6 @@ func (o *RouteFilterRuleOrExpression) UnmarshalJSON(data []byte) (err error) {
 	varRouteFilterRuleOrExpression := _RouteFilterRuleOrExpression{}
 
 	err = json.Unmarshal(data, &varRouteFilterRuleOrExpression)
-
 	if err != nil {
 		return err
 	}

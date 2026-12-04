@@ -641,7 +641,6 @@ func (o *Price) UnmarshalJSON(data []byte) (err error) {
 	varPrice := _Price{}
 
 	err = json.Unmarshal(data, &varPrice)
-
 	if err != nil {
 		return err
 	}

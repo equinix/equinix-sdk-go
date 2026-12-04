@@ -281,7 +281,6 @@ func (o *ResourceData) UnmarshalJSON(data []byte) (err error) {
 	varResourceData := _ResourceData{}
 
 	err = json.Unmarshal(data, &varResourceData)
-
 	if err != nil {
 		return err
 	}

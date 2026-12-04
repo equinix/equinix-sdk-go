@@ -138,7 +138,6 @@ func (o *StreamDevicePutRequest) UnmarshalJSON(data []byte) (err error) {
 	varStreamDevicePutRequest := _StreamDevicePutRequest{}
 
 	err = json.Unmarshal(data, &varStreamDevicePutRequest)
-
 	if err != nil {
 		return err
 	}

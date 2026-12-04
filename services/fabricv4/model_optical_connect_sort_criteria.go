@@ -140,7 +140,6 @@ func (o *OpticalConnectSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectSortCriteria := _OpticalConnectSortCriteria{}
 
 	err = json.Unmarshal(data, &varOpticalConnectSortCriteria)
-
 	if err != nil {
 		return err
 	}

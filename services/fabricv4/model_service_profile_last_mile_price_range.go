@@ -171,7 +171,6 @@ func (o *ServiceProfileLastMilePriceRange) UnmarshalJSON(data []byte) (err error
 	varServiceProfileLastMilePriceRange := _ServiceProfileLastMilePriceRange{}
 
 	err = json.Unmarshal(data, &varServiceProfileLastMilePriceRange)
-
 	if err != nil {
 		return err
 	}

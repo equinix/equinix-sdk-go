@@ -157,7 +157,6 @@ func (o *Device) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -171,7 +170,6 @@ func (o *Device) UnmarshalJSON(data []byte) (err error) {
 	varDevice := _Device{}
 
 	err = json.Unmarshal(data, &varDevice)
-
 	if err != nil {
 		return err
 	}

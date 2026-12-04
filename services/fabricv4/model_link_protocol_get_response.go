@@ -132,7 +132,6 @@ func (o *LinkProtocolGetResponse) UnmarshalJSON(data []byte) (err error) {
 	varLinkProtocolGetResponse := _LinkProtocolGetResponse{}
 
 	err = json.Unmarshal(data, &varLinkProtocolGetResponse)
-
 	if err != nil {
 		return err
 	}

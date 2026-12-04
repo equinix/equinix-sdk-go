@@ -283,7 +283,6 @@ func (o *PlatformChangelog) UnmarshalJSON(data []byte) (err error) {
 	varPlatformChangelog := _PlatformChangelog{}
 
 	err = json.Unmarshal(data, &varPlatformChangelog)
-
 	if err != nil {
 		return err
 	}

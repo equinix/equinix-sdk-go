@@ -536,7 +536,6 @@ func (o *Stream) UnmarshalJSON(data []byte) (err error) {
 	varStream := _Stream{}
 
 	err = json.Unmarshal(data, &varStream)
-
 	if err != nil {
 		return err
 	}

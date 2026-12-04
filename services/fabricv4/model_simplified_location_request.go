@@ -95,7 +95,6 @@ func (o *SimplifiedLocationRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *SimplifiedLocationRequest) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedLocationRequest := _SimplifiedLocationRequest{}
 
 	err = json.Unmarshal(data, &varSimplifiedLocationRequest)
-
 	if err != nil {
 		return err
 	}

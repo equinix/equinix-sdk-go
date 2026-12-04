@@ -97,7 +97,6 @@ func (o *MetalInterconnection) UnmarshalJSON(data []byte) (err error) {
 	varMetalInterconnection := _MetalInterconnection{}
 
 	err = json.Unmarshal(data, &varMetalInterconnection)
-
 	if err != nil {
 		return err
 	}

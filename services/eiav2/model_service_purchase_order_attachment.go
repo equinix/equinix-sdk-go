@@ -99,7 +99,6 @@ func (o *ServicePurchaseOrderAttachment) UnmarshalJSON(data []byte) (err error) 
 	varServicePurchaseOrderAttachment := _ServicePurchaseOrderAttachment{}
 
 	err = json.Unmarshal(data, &varServicePurchaseOrderAttachment)
-
 	if err != nil {
 		return err
 	}

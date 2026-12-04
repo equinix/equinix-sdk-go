@@ -137,7 +137,6 @@ func (o *Sort) UnmarshalJSON(data []byte) (err error) {
 	varSort := _Sort{}
 
 	err = json.Unmarshal(data, &varSort)
-
 	if err != nil {
 		return err
 	}

@@ -465,7 +465,6 @@ func (o *StreamAlertRule) UnmarshalJSON(data []byte) (err error) {
 	varStreamAlertRule := _StreamAlertRule{}
 
 	err = json.Unmarshal(data, &varStreamAlertRule)
-
 	if err != nil {
 		return err
 	}

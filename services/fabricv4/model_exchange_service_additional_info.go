@@ -134,7 +134,6 @@ func (o *ExchangeServiceAdditionalInfo) UnmarshalJSON(data []byte) (err error) {
 	varExchangeServiceAdditionalInfo := _ExchangeServiceAdditionalInfo{}
 
 	err = json.Unmarshal(data, &varExchangeServiceAdditionalInfo)
-
 	if err != nil {
 		return err
 	}

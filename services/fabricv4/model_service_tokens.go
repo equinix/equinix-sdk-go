@@ -133,7 +133,6 @@ func (o *ServiceTokens) UnmarshalJSON(data []byte) (err error) {
 	varServiceTokens := _ServiceTokens{}
 
 	err = json.Unmarshal(data, &varServiceTokens)
-
 	if err != nil {
 		return err
 	}

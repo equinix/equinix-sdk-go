@@ -153,7 +153,6 @@ func (o *CompanyProfileSearchSimpleExpression) UnmarshalJSON(data []byte) (err e
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -167,7 +166,6 @@ func (o *CompanyProfileSearchSimpleExpression) UnmarshalJSON(data []byte) (err e
 	varCompanyProfileSearchSimpleExpression := _CompanyProfileSearchSimpleExpression{}
 
 	err = json.Unmarshal(data, &varCompanyProfileSearchSimpleExpression)
-
 	if err != nil {
 		return err
 	}

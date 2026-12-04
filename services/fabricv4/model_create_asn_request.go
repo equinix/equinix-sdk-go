@@ -276,7 +276,6 @@ func (o *CreateAsnRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -290,7 +289,6 @@ func (o *CreateAsnRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateAsnRequest := _CreateAsnRequest{}
 
 	err = json.Unmarshal(data, &varCreateAsnRequest)
-
 	if err != nil {
 		return err
 	}

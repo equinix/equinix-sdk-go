@@ -323,7 +323,6 @@ func (o *Order) UnmarshalJSON(data []byte) (err error) {
 	varOrder := _Order{}
 
 	err = json.Unmarshal(data, &varOrder)
-
 	if err != nil {
 		return err
 	}

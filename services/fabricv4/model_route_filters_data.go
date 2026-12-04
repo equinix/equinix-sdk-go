@@ -459,7 +459,6 @@ func (o *RouteFiltersData) UnmarshalJSON(data []byte) (err error) {
 	varRouteFiltersData := _RouteFiltersData{}
 
 	err = json.Unmarshal(data, &varRouteFiltersData)
-
 	if err != nil {
 		return err
 	}
