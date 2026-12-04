@@ -6,7 +6,7 @@
 #
 # An API's name is the last segment of its catalog anchor
 # (https://docs.equinix.com/api-catalog/<name>/). An API is "in the SDK" when
-# config/services/<name>.mk exists (script/onboard_service.sh creates it).
+# config/services/<name>.mk exists (make onboard-service creates it).
 #
 #   action "onboard"  the API is in the catalog but not in the SDK
 #   action "sync"     the API is in both: refresh its spec and regenerate the code
@@ -65,7 +65,7 @@ while IFS=$'\t' read -r anchor spec_url; do
     echo "::warning::Skipping '${name}': not a valid SDK service name (must start with a lower-case letter, then lower-case letters and digits)" >&2
     continue
   fi
-  # script/onboard_service.sh puts the URL in a sed expression, so allow only safe characters.
+  # Fetch specs only from the API catalog host. The catalog is outside data, so do not trust other URLs.
   if [[ ! "$spec_url" =~ ^https://docs\.equinix\.com/api-catalog/[A-Za-z0-9._/-]+$ ]]; then
     echo "::warning::Skipping '${name}': unexpected spec URL ${spec_url}" >&2
     continue

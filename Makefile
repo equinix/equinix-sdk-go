@@ -35,6 +35,7 @@ SERVICE_TARGETS := all fetch patch patch-post generate clean codegen validate bu
 NEEDS_SERVICE := $(filter $(SERVICE_TARGETS),$(MAKECMDGOALS))
 
 # Keep onboard-service as the default target, because the directory rules below come first.
+# Plain "make" then prints how to onboard a service.
 .DEFAULT_GOAL := onboard-service
 
 ifneq ($(NEEDS_SERVICE),)
@@ -63,6 +64,9 @@ ifneq ($(NEEDS_SERVICE),)
   # Only eiav2 sets SPEC_FILE. Remove this default and the setting when eiav2 is replaced.
   SPEC_FILE ?= openapi.yaml
 
+  # The fetch recipe reads the URL from the environment, so that the shell never parses it.
+  export SPEC_URL
+
   PACKAGE_NAME=${service}
   CODE_DIR=${CODE_BASE_DIR}/${PACKAGE_NAME}
   TEMPLATE_DIR=${TEMPLATE_BASE_DIR}/${PACKAGE_NAME}
@@ -89,8 +93,30 @@ ${SPEC_FETCHED_DIR} ${TEMPLATE_DIR}:
 	mkdir -p $@
 endif
 
+# Create the settings file for a new service:
+#   make onboard-service service=<name> spec_url=<url>
+# Then generate the client with: make service=<name> all
+# The recipe reads the values from the environment. The target escapes "$" and "#" when it
+# writes the URL, so that Make reads the URL back unchanged. Write a literal "$" as "$$" on the
+# command line, as for any Make variable. The URL cannot contain a newline.
 onboard-service:
-	script/onboard_service.sh
+	@set -eu; LC_ALL=C; export LC_ALL; \
+	case "$${service:-}" in \
+	  '') echo "The service name is missing. Usage: make onboard-service service=<name> spec_url=<url>" >&2; exit 1;; \
+	  *[!a-z0-9]*|[0-9]*) \
+	    echo "The service name '$$service' is not valid. Use a name that starts with a lowercase letter and has only lowercase letters and digits." >&2; exit 1;; \
+	esac; \
+	test -n "$${spec_url:-}" || { echo "The spec URL is missing. Usage: make onboard-service service=<name> spec_url=<url>" >&2; exit 1; }; \
+	test "$$(printf '%s' "$$spec_url" | wc -l)" -eq 0 || { echo "spec_url must not contain a newline" >&2; exit 1; }; \
+	config="$(SERVICE_CONFIG_DIR)/$$service.mk"; \
+	test ! -f "$$config" || { echo "$$service is already onboarded" >&2; exit 1; }; \
+	mkdir -p "$(SERVICE_CONFIG_DIR)"; \
+	escaped=$$(printf '%s' "$$spec_url" | sed -e 's/\$$/$$$$/g' -e 's/#/\\#/g'); \
+	printf '%s\n' \
+	  "# Settings for the $$service service. The root Makefile reads this file: make service=$$service <target>" \
+	  "SPEC_URL:=$$escaped" \
+	  "EXAMPLE_FOLDERS:=" > "$$config"; \
+	echo "Created $$config. Next: make service=$$service all"
 
 all: pull fetch patch generate stage
 
@@ -103,7 +129,7 @@ fetch:
 ifdef SPEC_FETCH_DISABLED_REASON
 	@echo "Cannot fetch the ${PACKAGE_NAME} spec: ${SPEC_FETCH_DISABLED_REASON}" >&2; exit 1
 else
-	curl --fail --show-error -o ${SPEC_FETCHED_DIR}/${SPEC_FILE} ${SPEC_URL}
+	curl --fail --show-error -o ${SPEC_FETCHED_DIR}/${SPEC_FILE} "$$SPEC_URL"
 endif
 
 patch:

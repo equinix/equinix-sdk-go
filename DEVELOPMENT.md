@@ -54,7 +54,7 @@ To build the client for a single service, run `make service=<service> generate`.
 
 The SDK follows the [Equinix API catalog](https://docs.equinix.com/.well-known/api-catalog) (RFC 9727).  The `Sync SDK with API catalog` workflow runs on weekdays.  You can also run it from the Actions page.  For every catalog entry whose anchor is `https://docs.equinix.com/api-catalog/<name>/`, the workflow starts one parallel job:
 
-- If `config/services/<name>.mk` does not exist, the job onboards the API.  It runs `script/onboard_service.sh` with the spec URL from the catalog, and then runs `make service=<name> fetch patch generate`.  Then it opens a PR.
+- If `config/services/<name>.mk` does not exist, the job onboards the API.  It runs `make onboard-service` with the spec URL from the catalog, and then runs `make service=<name> fetch patch generate`.  Then it opens a PR.
 - If `config/services/<name>.mk` exists, the job syncs the API.  It runs `make service=<name> fetch patch generate`, and then opens a PR if anything changed.
 
 Each make target runs in its own workflow step.  A PR is a draft if the spec patch (for older APIs) or the code generation fails, and the PR comment names the step that failed.  If the scaffolding or the spec fetch fails, the job fails and no PR opens.  If an API already has an open PR from a previous run, the job refreshes that PR with the current catalog spec.  The job changes the PR branch only when the generated result differs.  The job skips the API when a person added commits to the PR branch, so that it does not overwrite manual fixes.  The draft status of an existing PR does not change.  A person must change it.  It never removes an API that is in the SDK but not in the catalog.  It only reports that API in the run log.
@@ -65,15 +65,16 @@ Run `script/plan_catalog_sync.sh` locally to preview the work.
 
 To add support for a new Equinix service to this SDK, you first need to publish a valid, complete OpenAPI spec for that service.  Once the OpenAPI spec is published:
 
-1. Run `make onboard-service`
-2. Specify a name for the service
-    - The name should be lower-case alphanumeric; we recommend basing the name on the API URL.  For example, given a service `api.equinix.com/mysvc/v9`, a good service name would be `mysvcv9`
-3. Specify the URL to the OpenAPI spec for the service
+1. Choose a name for the service
+    - The name should start with a lower-case letter and have only lower-case letters and digits; we recommend basing the name on the API URL.  For example, given a service `api.equinix.com/mysvc/v9`, a good service name would be `mysvcv9`
+2. Find the URL to the OpenAPI spec for the service
     - The OpenAPI spec must be served on a URL that is publicly available and does not require authentication
+3. Run `make onboard-service service=<service> spec_url=<url>`, where `<service>` is the name from (1) and `<url>` is the URL from (2)
+4. Run `make service=<service> all` to download the spec and generate the initial client
 
-The onboarding process will create a new file `config/services/<service>.mk`, where `<service>` is the name you specified in (2) above.
+Step 3 creates a new file `config/services/<service>.mk`.
 
-The onboarding proces will automatically attempt to download the spec and generate the initial client. If initial generation fails, you may need to add custom templates or output patches for your service.  Do not patch the spec for a new service.  Ask the API owner to fix the published spec.
+If initial generation fails, you may need to add custom templates or output patches for your service.  Do not patch the spec for a new service.  Ask the API owner to fix the published spec.
 
 ## Adding custom openapi-generator templates for a service
 
