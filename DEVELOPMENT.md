@@ -74,13 +74,13 @@ To add support for a new Equinix service to this SDK, you first need to publish 
 
 Step 3 creates a new file `config/services/<service>.mk`.
 
-If initial generation fails, you may need to add custom templates or output patches for your service.  Do not patch the spec for a new service.  Ask the API owner to fix the published spec.
+If initial generation fails, you may need to add custom templates (in `templates/services/<service>/`) or output patches (`patches/services/<service>/*.patch`) for your service.  Create these directories when you need them.  Do not patch the spec for a new service.  Ask the API owner to fix the published spec.
 
 ## Adding custom openapi-generator templates for a service
 
 This repo uses [`openapi-generator`](https://github.com/OpenAPITools/openapi-generator) to generate Go code.  When necessary, we can provide custom templates to the generator in order to change the generated code.
 
-When a service is onboarded, an empty `templates/services/<service>/` directory is created. To modify generated code, you can put a custom template in this directory.  Templates that are known to the generator can be seen here: https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/go
+Onboarding does not create a template directory.  To modify generated code, create `templates/services/<service>/` and put a custom template in it.  The generate step uses the directory when it exists, and the generator uses its built-in templates for any file that is not in the directory.  Templates that are known to the generator can be seen here: https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/go
 
 Before adding custom templates for a service, review [the `openapi-generator` docs for templating](https://openapi-generator.tech/docs/templating).
 
