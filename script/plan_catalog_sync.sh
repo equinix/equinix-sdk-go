@@ -6,7 +6,7 @@
 #
 # An API's name is the last segment of its catalog anchor
 # (https://docs.equinix.com/api-catalog/<name>/). An API is "in the SDK" when
-# Makefile.<name> exists in the repo root (script/onboard_service.sh creates it).
+# config/services/<name>.mk exists (script/onboard_service.sh creates it).
 #
 #   action "onboard"  the API is in the catalog but not in the SDK
 #   action "sync"     the API is in both: refresh its spec and regenerate the code
@@ -60,7 +60,7 @@ while IFS=$'\t' read -r anchor spec_url; do
   name="${anchor%/}"
   name="${name##*/}"
 
-  # The name becomes a Go package name, a Makefile suffix, and a directory name.
+  # The name becomes a Go package name and a directory name.
   if [[ ! "$name" =~ ^[a-z][a-z0-9]*$ ]]; then
     echo "::warning::Skipping '${name}': not a valid SDK service name (must start with a lower-case letter, then lower-case letters and digits)" >&2
     continue
@@ -78,15 +78,16 @@ while IFS=$'\t' read -r anchor spec_url; do
 
   catalog_names+="${name} "
 
-  if [ -f "Makefile.${name}" ]; then
+  service_mk="config/services/${name}.mk"
+  if [ -f "$service_mk" ]; then
     action="sync"
     branch="catalog-sync/${name}"
     title="feat: sync ${name} API with the API catalog"
 
-    # The sync uses the spec URL in Makefile.<name>. Report when it differs from the catalog.
-    makefile_url="$(sed -n 's/^SPEC_BASE_URL:=\(.*\)/\1/p' "Makefile.${name}")/$(sed -n 's/^SPEC_ROOT_FILE:=\(.*\)/\1/p' "Makefile.${name}")"
-    if [ "$makefile_url" != "$spec_url" ]; then
-      echo "::warning::'${name}': Makefile spec URL (${makefile_url}) differs from the catalog (${spec_url}). Syncing from the Makefile URL." >&2
+    # The sync uses the spec URL in config/services/<name>.mk. Report when it differs from the catalog.
+    configured_url=$(sed -n 's/^SPEC_URL:=\(.*\)/\1/p' "$service_mk")
+    if [ "$configured_url" != "$spec_url" ]; then
+      echo "::warning::'${name}': Configured spec URL (${configured_url}) differs from the catalog (${spec_url}). Syncing from the configured URL." >&2
     fi
   else
     action="onboard"
@@ -113,8 +114,10 @@ while IFS=$'\t' read -r anchor spec_url; do
 done <<<"$entries"
 
 # Report SDK APIs that the catalog no longer lists. Nothing is removed automatically.
-for makefile in Makefile.*; do
-  name="${makefile#Makefile.}"
+for service_mk in config/services/*.mk; do
+  [ -f "$service_mk" ] || continue
+  name="${service_mk##*/}"
+  name="${name%.mk}"
   if [[ "$catalog_names" != *" ${name} "* ]]; then
     echo "::notice::'${name}' is in the SDK but not in the API catalog. It was not synced or removed." >&2
   fi

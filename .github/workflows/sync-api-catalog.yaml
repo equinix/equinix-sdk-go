@@ -70,7 +70,7 @@ jobs:
         # A failure here stops the job. There is nothing useful to put in a draft PR.
         run: |
           script/onboard_service.sh "$API_NAME" "$API_SPEC_URL"
-          git add "Makefile.${API_NAME}" "spec/services/${API_NAME}" "templates/services/${API_NAME}" "patches/services/${API_NAME}"
+          git add "config/services/${API_NAME}.mk"
           git commit -m "onboard: add scaffolding for ${API_NAME}"
       # The next three steps run the same make targets that the old per-service sync
       # workflows ran. Each target has its own step and its own commit, so that the PR comment
@@ -82,7 +82,7 @@ jobs:
         env:
           API_NAME: ${{ matrix.api.name }}
         run: |
-          make -f "Makefile.${API_NAME}" fetch
+          make service="${API_NAME}" fetch
           git add "spec/services/${API_NAME}"
           git diff --cached --quiet || git commit -m "sync: fetch ${API_NAME} spec"
       - name: Apply spec patches
@@ -93,7 +93,7 @@ jobs:
           API_NAME: ${{ matrix.api.name }}
         run: |
           # For new APIs the patch target only prints a message. Only older APIs patch the spec.
-          make -f "Makefile.${API_NAME}" patch
+          make service="${API_NAME}" patch
           git add "spec/services/${API_NAME}"
           git diff --cached --quiet || git commit -m "sync: patch ${API_NAME} spec"
       - name: Generate code
@@ -103,7 +103,7 @@ jobs:
         env:
           API_NAME: ${{ matrix.api.name }}
         run: |
-          make -f "Makefile.${API_NAME}" generate
+          make service="${API_NAME}" generate
           git add "services/${API_NAME}"
           git diff --cached --quiet || git commit -m "sync: generate ${API_NAME} client"
       - name: Create Pull Request
@@ -123,7 +123,7 @@ jobs:
             Automatically ${{ matrix.api.action == 'onboard' && 'onboards' || 'syncs' }} the `${{ matrix.api.name }}` API with the [Equinix API catalog](https://docs.equinix.com/.well-known/api-catalog).
 
             * Spec URL: ${{ matrix.api.spec_url }}
-            * ${{ matrix.api.action == 'onboard' && format('Added `Makefile.{0}` via `script/onboard_service.sh`', matrix.api.name) || 'Fetched the latest spec and applied the spec patches, if the API has any' }}
+            * ${{ matrix.api.action == 'onboard' && format('Added `config/services/{0}.mk` via `script/onboard_service.sh`', matrix.api.name) || 'Fetched the latest spec and applied the spec patches, if the API has any' }}
             * Generated the client in `services/${{ matrix.api.name }}`
 
             Triggered by [workflow run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).

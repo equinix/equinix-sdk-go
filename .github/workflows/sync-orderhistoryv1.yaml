@@ -24,21 +24,21 @@ jobs:
     - name: Fetch latest spec
       id: fetch
       run: |
-        make -f Makefile.orderhistoryv1 fetch
+        make service=orderhistoryv1 fetch
         git add spec/services/orderhistoryv1
         echo `git commit -m 'sync: fetch ${{ steps.date.outputs.date }} spec and apply patches'`
     - name: Apply spec patches
       id: patch
       if: ${{ always() && steps.fetch.conclusion == 'success' }}
       run: |
-        make -f Makefile.orderhistoryv1 patch
+        make service=orderhistoryv1 patch
         git add spec/services/orderhistoryv1
         echo `git commit -m 'sync: patch spec with ${{ steps.date.outputs.date }} spec'`
     - name: Generate code
       id: generate
       if: ${{ always() && steps.fetch.conclusion == 'success' }}
       run: |
-        make -f Makefile.orderhistoryv1 generate
+        make service=orderhistoryv1 generate
         git add services/orderhistoryv1
         echo `git commit -m 'sync: generate client with ${{ steps.date.outputs.date }} spec'`
     - name: Create Pull Request

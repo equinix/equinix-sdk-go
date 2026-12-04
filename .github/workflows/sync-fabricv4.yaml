@@ -24,21 +24,21 @@ jobs:
     - name: Fetch latest spec
       id: fetch
       run: |
-        make -f Makefile.fabricv4 fetch
+        make service=fabricv4 fetch
         git add spec/services/fabricv4
         echo `git commit -m 'sync: fetch ${{ steps.date.outputs.date }} spec and apply patches'`
     - name: Apply spec patches
       id: patch
       if: ${{ always() && steps.fetch.conclusion == 'success' }}
       run: |
-        make -f Makefile.fabricv4 patch
+        make service=fabricv4 patch
         git add spec/services/fabricv4
         echo `git commit -m 'sync: patch spec with ${{ steps.date.outputs.date }} spec'`
     - name: Generate code
       id: generate
       if: ${{ always() && steps.fetch.conclusion == 'success' }}
       run: |
-        make -f Makefile.fabricv4 generate
+        make service=fabricv4 generate
         git add services/fabricv4
         echo `git commit -m 'sync: generate client with ${{ steps.date.outputs.date }} spec'`
     - name: Create Pull Request

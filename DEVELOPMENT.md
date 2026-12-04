@@ -2,8 +2,8 @@
 
 ## Repository Contents
 
-- `Makefile` includes tasks to generate and validate the full SDK and to onboard a new service to the SDK
-- `Makefile.<service>` includes tasks for generating and validating a single service from its OpenAPI spec
+- `Makefile` includes tasks to generate and validate the full SDK, to onboard a new service to the SDK, and to generate and validate a single service. Set `service=<service>` to run a task for a single service.
+- `config/services/<service>.mk` includes the settings of a single service: the spec URL, the example folders, and optional settings such as generator arguments
 - `spec/services/<service>/oas3.fetched` a directory of the latest fetched OpenAPI spec for a single service
 - `spec/services/<service>/oas3.patched` a directory of the latest patched OpenAPI spec for a single service (only for services onboarded before spec patching was removed)
 - `spec/services/<service>/patches/*.patch` patch files to apply against the fetched OpenAPI spec for a single service (only for services onboarded before spec patching was removed)
@@ -46,7 +46,7 @@ TBD
 
 To build the full SDK, run `make generate-all`.
 
-To build the client for a single service, run `make -f Makefile.<service> generate`
+To build the client for a single service, run `make service=<service> generate`.  The task stops with an error when `service` is empty or unknown.
 
 ## Onboard a new service
 
@@ -54,8 +54,8 @@ To build the client for a single service, run `make -f Makefile.<service> genera
 
 The SDK follows the [Equinix API catalog](https://docs.equinix.com/.well-known/api-catalog) (RFC 9727).  The `Sync SDK with API catalog` workflow runs on weekdays.  You can also run it from the Actions page.  For every catalog entry whose anchor is `https://docs.equinix.com/api-catalog/<name>/`, the workflow starts one parallel job:
 
-- If `Makefile.<name>` does not exist, the job onboards the API.  It runs `script/onboard_service.sh` with the spec URL from the catalog, and then runs `make -f Makefile.<name> fetch patch generate`.  Then it opens a PR.
-- If `Makefile.<name>` exists, the job syncs the API.  It runs `make -f Makefile.<name> fetch patch generate`, and then opens a PR if anything changed.
+- If `config/services/<name>.mk` does not exist, the job onboards the API.  It runs `script/onboard_service.sh` with the spec URL from the catalog, and then runs `make service=<name> fetch patch generate`.  Then it opens a PR.
+- If `config/services/<name>.mk` exists, the job syncs the API.  It runs `make service=<name> fetch patch generate`, and then opens a PR if anything changed.
 
 Each make target runs in its own workflow step.  A PR is a draft if the spec patch (for older APIs) or the code generation fails, and the PR comment names the step that failed.  If the scaffolding or the spec fetch fails, the job fails and no PR opens.  If an API already has an open PR from a previous run, the job refreshes that PR with the current catalog spec.  The job changes the PR branch only when the generated result differs.  The job skips the API when a person added commits to the PR branch, so that it does not overwrite manual fixes.  The draft status of an existing PR does not change.  A person must change it.  It never removes an API that is in the SDK but not in the catalog.  It only reports that API in the run log.
 
@@ -71,7 +71,7 @@ To add support for a new Equinix service to this SDK, you first need to publish 
 3. Specify the URL to the OpenAPI spec for the service
     - The OpenAPI spec must be served on a URL that is publicly available and does not require authentication
 
-The onboarding process will create a new file `Makefile.<service>`, where `<service>` is the name you specified in (2) above.
+The onboarding process will create a new file `config/services/<service>.mk`, where `<service>` is the name you specified in (2) above.
 
 The onboarding proces will automatically attempt to download the spec and generate the initial client. If initial generation fails, you may need to add custom templates or output patches for your service.  Do not patch the spec for a new service.  Ask the API owner to fix the published spec.
 
@@ -96,15 +96,15 @@ While we aim to publish OpenAPI specs that can be used as-is for code generation
    cd ..
    ```
 3. ``patchfilename`` should be in format: ``<patch_index>-<short_patch_decription_or_identifier>.patch``
-4. Run ``make -f Makefile.<service> patch`` to reapply the changes to the fetched OpenAPI spec and confirm that the patched spec includes the expected changes
-5. Run `make -f Makefile.<service> generate` to regenerate the code using the patched spec and confirm that the code generates successfully and works as expected
+4. Run ``make service=<service> patch`` to reapply the changes to the fetched OpenAPI spec and confirm that the patched spec includes the expected changes
+5. Run `make service=<service> generate` to regenerate the code using the patched spec and confirm that the code generates successfully and works as expected
 
 ## Update the OpenAPI spec for a service
 
 The steps below may vary by service, depending on decisions made by the CODEOWNERS for that service, but by default the process for pulling in the latest OpenAPI specification for a service and regenerating the code is:
 
 1. Publish the updated OpenAPI specification (that happens outside of this repository)
-2. If necessary, update the `SPEC_BASE_URL` and `SPEC_ROOT_FILE` to match the URL where the updated OpenAPI specification is published
+2. If necessary, update `SPEC_URL` to match the URL where the updated OpenAPI specification is published
 3. Go to the [Actions page](https://github.com/equinix/equinix-sdk-go/actions) and find the sync workflow for your service, and click the workflow name.  The name will be in the format `Sync <service> API spec`.
 4. Click the gray `Run workflow` button, check that `main` is selected in the popup, and then click the green `Run workflow` button in the popup to run the sync workflow
 5.  The sync workflow will open a Pull Request (PR) that includes the OpenAPI specification updates as well as any code changes caused by the update.
