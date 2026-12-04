@@ -22,6 +22,10 @@
 #                The script skips an API when a person added commits to its PR branch,
 #                so that the job does not overwrite manual fixes.
 #
+#   SKIPPED_FILE if set, the script writes a JSON array to this file with each draft PR that it
+#                skipped because of manual commits: [{"name":"foov1","pr_number":12}, ...]
+#                The workflow uses it to post a comment on each of these PRs.
+#
 # Skipped APIs are reported on stderr as GitHub Actions annotations.
 
 set -euo pipefail
@@ -35,11 +39,13 @@ else
   catalog=$(curl --fail --silent --show-error --location --max-time 60 "$CATALOG_URL")
 fi
 
-# One "branch<TAB>number" line for each open PR.
+# One "branch<TAB>number<TAB>isDraft" line for each open PR.
 open_prs=""
 if [ -n "${GH_TOKEN:-}" ]; then
-  open_prs=$(gh pr list --state open --limit 500 --json headRefName,number --jq '.[] | "\(.headRefName)\t\(.number)"')
+  open_prs=$(gh pr list --state open --limit 500 --json headRefName,number,isDraft --jq '.[] | "\(.headRefName)\t\(.number)\t\(.isDraft)"')
 fi
+
+skipped="[]"
 
 # One tab-separated "anchor<TAB>spec_url" line per catalog entry that has an API description.
 entries=$(jq -r '
@@ -96,6 +102,7 @@ while IFS=$'\t' read -r anchor spec_url; do
   fi
 
   pr_number=$(awk -F'\t' -v b="$branch" '$1 == b { print $2; exit }' <<<"$open_prs")
+  pr_is_draft=$(awk -F'\t' -v b="$branch" '$1 == b { print $3; exit }' <<<"$open_prs")
   if [ -n "$pr_number" ]; then
     # Fetch the authors as a plain assignment, where set -e applies. In an "if" condition,
     # bash ignores set -e, so a failed gh call would look like a PR with only bot commits.
@@ -103,6 +110,10 @@ while IFS=$'\t' read -r anchor spec_url; do
     authors=$(gh pr view "$pr_number" --json commits --jq '.commits[].authors[].login // ""')
     if grep -qvxF 'github-actions[bot]' <<<"$authors"; then
       echo "::notice::Skipping '${name}': PR #${pr_number} on branch ${branch} has manual commits" >&2
+      if [ "$pr_is_draft" = "true" ]; then
+        skipped=$(jq -c --arg name "$name" --argjson pr "$pr_number" \
+          '. + [{name: $name, pr_number: $pr}]' <<<"$skipped")
+      fi
       continue
     fi
     echo "::notice::'${name}': PR #${pr_number} is open on branch ${branch}. The job refreshes it." >&2
@@ -122,5 +133,9 @@ for service_mk in config/services/*.mk; do
     echo "::notice::'${name}' is in the SDK but not in the API catalog. It was not synced or removed." >&2
   fi
 done
+
+if [ -n "${SKIPPED_FILE:-}" ]; then
+  echo "$skipped" >"$SKIPPED_FILE"
+fi
 
 echo "$result"

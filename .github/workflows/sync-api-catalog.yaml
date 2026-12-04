@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       apis: ${{ steps.plan.outputs.apis }}
+      blocked: ${{ steps.plan.outputs.blocked }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -32,12 +33,33 @@ jobs:
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          SKIPPED_FILE: ${{ runner.temp }}/skipped.json
         # No Marketplace action fits: the job fetches the catalog, validates names, and checks repo files and open PRs.
         # The logic lives in a script (not inline) so that it can run and be tested locally.
         # The assignment is a separate command, so a planner failure fails the step.
         run: |
           apis=$(script/plan_catalog_sync.sh)
           echo "apis=${apis}" >> "$GITHUB_OUTPUT"
+          echo "blocked=$(cat "$SKIPPED_FILE")" >> "$GITHUB_OUTPUT"
+
+  # Draft PRs with manual commits are not updated. Tell the people who own them why.
+  comment-blocked:
+    name: Comment on blocked ${{ matrix.pr.name }}
+    needs: discover
+    if: ${{ needs.discover.outputs.blocked != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJSON(needs.discover.outputs.blocked) }}
+    steps:
+      - name: Comment that automated updates are blocked
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ matrix.pr.pr_number }}
+          # A fixed header makes the comment sticky: each run updates the same comment.
+          header: blocked-by-manual-commits
+          message: Automated updates are blocked for this PR because it has commits from a person. To start automated updates again, remove the non-bot commits or close this PR.
 
   update:
     name: ${{ matrix.api.action }} ${{ matrix.api.name }}
@@ -130,13 +152,49 @@ jobs:
           draft: ${{ steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure' }}
       - name: Comment for failed patch
         if: ${{ always() && steps.patch.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
-        uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
-          issue: ${{ steps.cpr.outputs.pull-request-number }}
+          number: ${{ steps.cpr.outputs.pull-request-number }}
+          header: sync-patch-failed
           message: Failed to patch the latest spec.  Someone with write access must review and, if necessary, fix this PR manually (see DEVELOPMENT.md for patching specs) and then convert it from Draft status to Ready for Review.
       - name: Comment for failed generate
         if: ${{ always() && steps.generate.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
-        uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
-          issue: ${{ steps.cpr.outputs.pull-request-number }}
+          number: ${{ steps.cpr.outputs.pull-request-number }}
+          header: sync-generate-failed
           message: Failed to generate code from the latest spec.  Someone with write access must fix this PR manually (see DEVELOPMENT.md for custom templates and output patches) and then convert it from Draft status to Ready for Review.
+      # A comment is stale when its problem is gone. The blocked comment is stale because this
+      # run updated the PR, which happens only when the PR has no manual commits.
+      # The cpr step has no PR number when it changed nothing, so look the PR up by branch.
+      - name: Find open PR
+        id: pr
+        if: ${{ always() && steps.fetch.conclusion == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.api.branch }}
+        # No Marketplace action finds a PR by branch.
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          echo "number=${number}" >> "$GITHUB_OUTPUT"
+      - name: Delete stale blocked comment
+        if: ${{ always() && steps.pr.outputs.number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: blocked-by-manual-commits
+          delete: true
+      - name: Delete stale patch comment
+        if: ${{ always() && steps.patch.outcome == 'success' && steps.pr.outputs.number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: sync-patch-failed
+          delete: true
+      - name: Delete stale generate comment
+        if: ${{ always() && steps.generate.outcome == 'success' && steps.pr.outputs.number != '' }}
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          number: ${{ steps.pr.outputs.number }}
+          header: sync-generate-failed
+          delete: true
