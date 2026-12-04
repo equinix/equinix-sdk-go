@@ -136,7 +136,6 @@ func (o *CustomerRouteIpv4Request) UnmarshalJSON(data []byte) (err error) {
 	varCustomerRouteIpv4Request := _CustomerRouteIpv4Request{}
 
 	err = json.Unmarshal(data, &varCustomerRouteIpv4Request)
-
 	if err != nil {
 		return err
 	}

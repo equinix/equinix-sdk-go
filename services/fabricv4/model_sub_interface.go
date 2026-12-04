@@ -137,7 +137,6 @@ func (o *SubInterface) UnmarshalJSON(data []byte) (err error) {
 	varSubInterface := _SubInterface{}
 
 	err = json.Unmarshal(data, &varSubInterface)
-
 	if err != nil {
 		return err
 	}

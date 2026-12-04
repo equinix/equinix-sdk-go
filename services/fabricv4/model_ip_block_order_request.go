@@ -204,7 +204,6 @@ func (o *IpBlockOrderRequest) UnmarshalJSON(data []byte) (err error) {
 	varIpBlockOrderRequest := _IpBlockOrderRequest{}
 
 	err = json.Unmarshal(data, &varIpBlockOrderRequest)
-
 	if err != nil {
 		return err
 	}

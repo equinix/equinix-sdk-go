@@ -132,7 +132,6 @@ func (o *LiveEventSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varLiveEventSearchRequest := _LiveEventSearchRequest{}
 
 	err = json.Unmarshal(data, &varLiveEventSearchRequest)
-
 	if err != nil {
 		return err
 	}

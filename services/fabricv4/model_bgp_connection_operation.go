@@ -134,7 +134,6 @@ func (o *BGPConnectionOperation) UnmarshalJSON(data []byte) (err error) {
 	varBGPConnectionOperation := _BGPConnectionOperation{}
 
 	err = json.Unmarshal(data, &varBGPConnectionOperation)
-
 	if err != nil {
 		return err
 	}

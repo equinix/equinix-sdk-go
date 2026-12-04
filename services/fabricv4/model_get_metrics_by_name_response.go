@@ -133,7 +133,6 @@ func (o *GetMetricsByNameResponse) UnmarshalJSON(data []byte) (err error) {
 	varGetMetricsByNameResponse := _GetMetricsByNameResponse{}
 
 	err = json.Unmarshal(data, &varGetMetricsByNameResponse)
-
 	if err != nil {
 		return err
 	}

@@ -133,7 +133,6 @@ func (o *GetAllStreamSubscriptionResponse) UnmarshalJSON(data []byte) (err error
 	varGetAllStreamSubscriptionResponse := _GetAllStreamSubscriptionResponse{}
 
 	err = json.Unmarshal(data, &varGetAllStreamSubscriptionResponse)
-
 	if err != nil {
 		return err
 	}

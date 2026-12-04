@@ -161,7 +161,6 @@ func (o *RouteAggregationsChange) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -175,7 +174,6 @@ func (o *RouteAggregationsChange) UnmarshalJSON(data []byte) (err error) {
 	varRouteAggregationsChange := _RouteAggregationsChange{}
 
 	err = json.Unmarshal(data, &varRouteAggregationsChange)
-
 	if err != nil {
 		return err
 	}

@@ -286,7 +286,6 @@ func (o *AlertRulePostRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -300,7 +299,6 @@ func (o *AlertRulePostRequest) UnmarshalJSON(data []byte) (err error) {
 	varAlertRulePostRequest := _AlertRulePostRequest{}
 
 	err = json.Unmarshal(data, &varAlertRulePostRequest)
-
 	if err != nil {
 		return err
 	}

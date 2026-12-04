@@ -168,7 +168,6 @@ func (o *NetworkSearchResponse) UnmarshalJSON(data []byte) (err error) {
 	varNetworkSearchResponse := _NetworkSearchResponse{}
 
 	err = json.Unmarshal(data, &varNetworkSearchResponse)
-
 	if err != nil {
 		return err
 	}

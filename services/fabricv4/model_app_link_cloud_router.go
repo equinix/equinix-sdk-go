@@ -170,7 +170,6 @@ func (o *AppLinkCloudRouter) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkCloudRouter := _AppLinkCloudRouter{}
 
 	err = json.Unmarshal(data, &varAppLinkCloudRouter)
-
 	if err != nil {
 		return err
 	}

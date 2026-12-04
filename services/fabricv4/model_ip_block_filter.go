@@ -96,7 +96,6 @@ func (o *IpBlockFilter) UnmarshalJSON(data []byte) (err error) {
 	varIpBlockFilter := _IpBlockFilter{}
 
 	err = json.Unmarshal(data, &varIpBlockFilter)
-
 	if err != nil {
 		return err
 	}

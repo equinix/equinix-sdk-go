@@ -315,7 +315,6 @@ func (o *ConnectionOperation) UnmarshalJSON(data []byte) (err error) {
 	varConnectionOperation := _ConnectionOperation{}
 
 	err = json.Unmarshal(data, &varConnectionOperation)
-
 	if err != nil {
 		return err
 	}

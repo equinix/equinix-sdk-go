@@ -398,7 +398,6 @@ func (o *ServiceTokenConnection) UnmarshalJSON(data []byte) (err error) {
 	varServiceTokenConnection := _ServiceTokenConnection{}
 
 	err = json.Unmarshal(data, &varServiceTokenConnection)
-
 	if err != nil {
 		return err
 	}

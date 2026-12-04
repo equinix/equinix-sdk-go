@@ -260,7 +260,6 @@ func (o *CustomField) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -274,7 +273,6 @@ func (o *CustomField) UnmarshalJSON(data []byte) (err error) {
 	varCustomField := _CustomField{}
 
 	err = json.Unmarshal(data, &varCustomField)
-
 	if err != nil {
 		return err
 	}

@@ -171,7 +171,6 @@ func (o *PrecisionTimeOrder) UnmarshalJSON(data []byte) (err error) {
 	varPrecisionTimeOrder := _PrecisionTimeOrder{}
 
 	err = json.Unmarshal(data, &varPrecisionTimeOrder)
-
 	if err != nil {
 		return err
 	}

@@ -504,7 +504,6 @@ func (o *VirtualPortPrice) UnmarshalJSON(data []byte) (err error) {
 	varVirtualPortPrice := _VirtualPortPrice{}
 
 	err = json.Unmarshal(data, &varVirtualPortPrice)
-
 	if err != nil {
 		return err
 	}

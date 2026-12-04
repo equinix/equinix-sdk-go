@@ -141,7 +141,6 @@ func (o *AppProcessorSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varAppProcessorSortCriteria := _AppProcessorSortCriteria{}
 
 	err = json.Unmarshal(data, &varAppProcessorSortCriteria)
-
 	if err != nil {
 		return err
 	}

@@ -171,7 +171,6 @@ func (o *OpticalConnectOrder) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectOrder := _OpticalConnectOrder{}
 
 	err = json.Unmarshal(data, &varOpticalConnectOrder)
-
 	if err != nil {
 		return err
 	}

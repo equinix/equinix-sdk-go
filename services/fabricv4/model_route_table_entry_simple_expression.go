@@ -170,7 +170,6 @@ func (o *RouteTableEntrySimpleExpression) UnmarshalJSON(data []byte) (err error)
 	varRouteTableEntrySimpleExpression := _RouteTableEntrySimpleExpression{}
 
 	err = json.Unmarshal(data, &varRouteTableEntrySimpleExpression)
-
 	if err != nil {
 		return err
 	}

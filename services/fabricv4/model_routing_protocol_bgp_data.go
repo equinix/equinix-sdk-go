@@ -678,7 +678,6 @@ func (o *RoutingProtocolBGPData) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocolBGPData := _RoutingProtocolBGPData{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolBGPData)
-
 	if err != nil {
 		return err
 	}

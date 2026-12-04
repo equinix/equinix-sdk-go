@@ -170,7 +170,6 @@ func (o *LiveEventSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varLiveEventSimpleExpression := _LiveEventSimpleExpression{}
 
 	err = json.Unmarshal(data, &varLiveEventSimpleExpression)
-
 	if err != nil {
 		return err
 	}

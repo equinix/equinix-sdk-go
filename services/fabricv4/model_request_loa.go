@@ -253,7 +253,6 @@ func (o *RequestLoa) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -267,7 +266,6 @@ func (o *RequestLoa) UnmarshalJSON(data []byte) (err error) {
 	varRequestLoa := _RequestLoa{}
 
 	err = json.Unmarshal(data, &varRequestLoa)
-
 	if err != nil {
 		return err
 	}

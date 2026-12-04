@@ -95,7 +95,6 @@ func (o *AsnOwnershipChallengeDetails) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *AsnOwnershipChallengeDetails) UnmarshalJSON(data []byte) (err error) {
 	varAsnOwnershipChallengeDetails := _AsnOwnershipChallengeDetails{}
 
 	err = json.Unmarshal(data, &varAsnOwnershipChallengeDetails)
-
 	if err != nil {
 		return err
 	}

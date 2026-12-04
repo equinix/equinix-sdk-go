@@ -279,7 +279,6 @@ func (o *SimplifiedTokenNetwork) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedTokenNetwork := _SimplifiedTokenNetwork{}
 
 	err = json.Unmarshal(data, &varSimplifiedTokenNetwork)
-
 	if err != nil {
 		return err
 	}

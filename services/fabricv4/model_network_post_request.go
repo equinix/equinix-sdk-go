@@ -253,7 +253,6 @@ func (o *NetworkPostRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -267,7 +266,6 @@ func (o *NetworkPostRequest) UnmarshalJSON(data []byte) (err error) {
 	varNetworkPostRequest := _NetworkPostRequest{}
 
 	err = json.Unmarshal(data, &varNetworkPostRequest)
-
 	if err != nil {
 		return err
 	}

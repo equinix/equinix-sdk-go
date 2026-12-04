@@ -96,7 +96,6 @@ func (o *StreamDeviceInterfaceRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *StreamDeviceInterfaceRequest) UnmarshalJSON(data []byte) (err error) {
 	varStreamDeviceInterfaceRequest := _StreamDeviceInterfaceRequest{}
 
 	err = json.Unmarshal(data, &varStreamDeviceInterfaceRequest)
-
 	if err != nil {
 		return err
 	}

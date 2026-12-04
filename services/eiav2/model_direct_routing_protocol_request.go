@@ -280,7 +280,6 @@ func (o *DirectRoutingProtocolRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -294,7 +293,6 @@ func (o *DirectRoutingProtocolRequest) UnmarshalJSON(data []byte) (err error) {
 	varDirectRoutingProtocolRequest := _DirectRoutingProtocolRequest{}
 
 	err = json.Unmarshal(data, &varDirectRoutingProtocolRequest)
-
 	if err != nil {
 		return err
 	}

@@ -133,7 +133,6 @@ func (o *ContactPreference) UnmarshalJSON(data []byte) (err error) {
 	varContactPreference := _ContactPreference{}
 
 	err = json.Unmarshal(data, &varContactPreference)
-
 	if err != nil {
 		return err
 	}

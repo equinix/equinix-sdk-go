@@ -170,7 +170,6 @@ func (o *RoutingProtocol) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -184,7 +183,6 @@ func (o *RoutingProtocol) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocol := _RoutingProtocol{}
 
 	err = json.Unmarshal(data, &varRoutingProtocol)
-
 	if err != nil {
 		return err
 	}

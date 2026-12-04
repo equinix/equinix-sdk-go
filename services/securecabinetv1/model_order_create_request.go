@@ -331,7 +331,6 @@ func (o *OrderCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -345,7 +344,6 @@ func (o *OrderCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varOrderCreateRequest := _OrderCreateRequest{}
 
 	err = json.Unmarshal(data, &varOrderCreateRequest)
-
 	if err != nil {
 		return err
 	}

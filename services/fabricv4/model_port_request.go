@@ -847,7 +847,6 @@ func (o *PortRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -861,7 +860,6 @@ func (o *PortRequest) UnmarshalJSON(data []byte) (err error) {
 	varPortRequest := _PortRequest{}
 
 	err = json.Unmarshal(data, &varPortRequest)
-
 	if err != nil {
 		return err
 	}

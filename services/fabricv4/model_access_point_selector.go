@@ -316,7 +316,6 @@ func (o *AccessPointSelector) UnmarshalJSON(data []byte) (err error) {
 	varAccessPointSelector := _AccessPointSelector{}
 
 	err = json.Unmarshal(data, &varAccessPointSelector)
-
 	if err != nil {
 		return err
 	}

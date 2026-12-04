@@ -349,7 +349,6 @@ func (o *LogoResponse) UnmarshalJSON(data []byte) (err error) {
 	varLogoResponse := _LogoResponse{}
 
 	err = json.Unmarshal(data, &varLogoResponse)
-
 	if err != nil {
 		return err
 	}

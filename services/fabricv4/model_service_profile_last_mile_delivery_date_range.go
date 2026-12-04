@@ -171,7 +171,6 @@ func (o *ServiceProfileLastMileDeliveryDateRange) UnmarshalJSON(data []byte) (er
 	varServiceProfileLastMileDeliveryDateRange := _ServiceProfileLastMileDeliveryDateRange{}
 
 	err = json.Unmarshal(data, &varServiceProfileLastMileDeliveryDateRange)
-
 	if err != nil {
 		return err
 	}

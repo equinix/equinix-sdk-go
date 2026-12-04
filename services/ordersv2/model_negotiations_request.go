@@ -164,7 +164,6 @@ func (o *NegotiationsRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -178,7 +177,6 @@ func (o *NegotiationsRequest) UnmarshalJSON(data []byte) (err error) {
 	varNegotiationsRequest := _NegotiationsRequest{}
 
 	err = json.Unmarshal(data, &varNegotiationsRequest)
-
 	if err != nil {
 		return err
 	}

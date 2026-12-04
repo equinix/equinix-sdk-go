@@ -205,7 +205,6 @@ func (o *BandwidthUtilization) UnmarshalJSON(data []byte) (err error) {
 	varBandwidthUtilization := _BandwidthUtilization{}
 
 	err = json.Unmarshal(data, &varBandwidthUtilization)
-
 	if err != nil {
 		return err
 	}

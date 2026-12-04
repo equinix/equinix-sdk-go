@@ -168,7 +168,6 @@ func (o *ConnectionActionRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -182,7 +181,6 @@ func (o *ConnectionActionRequest) UnmarshalJSON(data []byte) (err error) {
 	varConnectionActionRequest := _ConnectionActionRequest{}
 
 	err = json.Unmarshal(data, &varConnectionActionRequest)
-
 	if err != nil {
 		return err
 	}

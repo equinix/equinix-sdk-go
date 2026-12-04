@@ -240,7 +240,6 @@ func (o *NetworkFilter) UnmarshalJSON(data []byte) (err error) {
 	varNetworkFilter := _NetworkFilter{}
 
 	err = json.Unmarshal(data, &varNetworkFilter)
-
 	if err != nil {
 		return err
 	}

@@ -278,7 +278,6 @@ func (o *ExchangeServiceActionResponse) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -292,7 +291,6 @@ func (o *ExchangeServiceActionResponse) UnmarshalJSON(data []byte) (err error) {
 	varExchangeServiceActionResponse := _ExchangeServiceActionResponse{}
 
 	err = json.Unmarshal(data, &varExchangeServiceActionResponse)
-
 	if err != nil {
 		return err
 	}

@@ -168,7 +168,6 @@ func (o *CloudRouterCommandTracerouteResponse) UnmarshalJSON(data []byte) (err e
 	varCloudRouterCommandTracerouteResponse := _CloudRouterCommandTracerouteResponse{}
 
 	err = json.Unmarshal(data, &varCloudRouterCommandTracerouteResponse)
-
 	if err != nil {
 		return err
 	}

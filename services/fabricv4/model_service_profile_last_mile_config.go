@@ -133,7 +133,6 @@ func (o *ServiceProfileLastMileConfig) UnmarshalJSON(data []byte) (err error) {
 	varServiceProfileLastMileConfig := _ServiceProfileLastMileConfig{}
 
 	err = json.Unmarshal(data, &varServiceProfileLastMileConfig)
-
 	if err != nil {
 		return err
 	}

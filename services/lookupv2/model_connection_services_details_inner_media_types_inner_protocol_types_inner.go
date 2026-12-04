@@ -135,7 +135,6 @@ func (o *ConnectionServicesDetailsInnerMediaTypesInnerProtocolTypesInner) Unmars
 	varConnectionServicesDetailsInnerMediaTypesInnerProtocolTypesInner := _ConnectionServicesDetailsInnerMediaTypesInnerProtocolTypesInner{}
 
 	err = json.Unmarshal(data, &varConnectionServicesDetailsInnerMediaTypesInnerProtocolTypesInner)
-
 	if err != nil {
 		return err
 	}

@@ -277,7 +277,6 @@ func (o *CompanyProfileChange) UnmarshalJSON(data []byte) (err error) {
 	varCompanyProfileChange := _CompanyProfileChange{}
 
 	err = json.Unmarshal(data, &varCompanyProfileChange)
-
 	if err != nil {
 		return err
 	}

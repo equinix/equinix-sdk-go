@@ -280,7 +280,6 @@ func (o *VirtualDevice) UnmarshalJSON(data []byte) (err error) {
 	varVirtualDevice := _VirtualDevice{}
 
 	err = json.Unmarshal(data, &varVirtualDevice)
-
 	if err != nil {
 		return err
 	}

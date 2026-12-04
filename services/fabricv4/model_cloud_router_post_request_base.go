@@ -386,7 +386,6 @@ func (o *CloudRouterPostRequestBase) UnmarshalJSON(data []byte) (err error) {
 	varCloudRouterPostRequestBase := _CloudRouterPostRequestBase{}
 
 	err = json.Unmarshal(data, &varCloudRouterPostRequestBase)
-
 	if err != nil {
 		return err
 	}

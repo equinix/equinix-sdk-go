@@ -173,7 +173,6 @@ func (o *CancelRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -187,7 +186,6 @@ func (o *CancelRequest) UnmarshalJSON(data []byte) (err error) {
 	varCancelRequest := _CancelRequest{}
 
 	err = json.Unmarshal(data, &varCancelRequest)
-
 	if err != nil {
 		return err
 	}

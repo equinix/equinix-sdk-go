@@ -96,7 +96,6 @@ func (o *StreamSubscriptionSearchOrFilter) UnmarshalJSON(data []byte) (err error
 	varStreamSubscriptionSearchOrFilter := _StreamSubscriptionSearchOrFilter{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionSearchOrFilter)
-
 	if err != nil {
 		return err
 	}

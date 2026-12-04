@@ -170,7 +170,6 @@ func (o *AppDomainSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varAppDomainSimpleExpression := _AppDomainSimpleExpression{}
 
 	err = json.Unmarshal(data, &varAppDomainSimpleExpression)
-
 	if err != nil {
 		return err
 	}

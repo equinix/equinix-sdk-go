@@ -341,7 +341,6 @@ func (o *ApiConfig) UnmarshalJSON(data []byte) (err error) {
 	varApiConfig := _ApiConfig{}
 
 	err = json.Unmarshal(data, &varApiConfig)
-
 	if err != nil {
 		return err
 	}

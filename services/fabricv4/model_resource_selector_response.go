@@ -97,7 +97,6 @@ func (o *ResourceSelectorResponse) UnmarshalJSON(data []byte) (err error) {
 	varResourceSelectorResponse := _ResourceSelectorResponse{}
 
 	err = json.Unmarshal(data, &varResourceSelectorResponse)
-
 	if err != nil {
 		return err
 	}

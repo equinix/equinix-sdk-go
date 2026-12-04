@@ -135,7 +135,7 @@ func parameterValueToString(obj interface{}, key string) string {
 
 		return fmt.Sprintf("%v", obj)
 	}
-	var param, ok = obj.(MappedNullable)
+	param, ok := obj.(MappedNullable)
 	if !ok {
 		return ""
 	}
@@ -149,8 +149,8 @@ func parameterValueToString(obj interface{}, key string) string {
 // parameterAddToHeaderOrQuery adds the provided object to the request header or url query
 // supporting deep object syntax
 func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix string, obj interface{}, style string, collectionType string) {
-	var v = reflect.ValueOf(obj)
-	var value = ""
+	v := reflect.ValueOf(obj)
+	value := ""
 	if v == reflect.ValueOf(nil) {
 		value = "null"
 	} else {
@@ -173,14 +173,14 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 			}
 			value = v.Type().String() + " value"
 		case reflect.Slice:
-			var indValue = reflect.ValueOf(obj)
+			indValue := reflect.ValueOf(obj)
 			if indValue == reflect.ValueOf(nil) {
 				return
 			}
-			var lenIndValue = indValue.Len()
+			lenIndValue := indValue.Len()
 			for i := 0; i < lenIndValue; i++ {
-				var arrayValue = indValue.Index(i)
-				var keyPrefixForCollectionType = keyPrefix
+				arrayValue := indValue.Index(i)
+				keyPrefixForCollectionType := keyPrefix
 				if style == "deepObject" {
 					keyPrefixForCollectionType = keyPrefix + "[" + strconv.Itoa(i) + "]"
 				}
@@ -189,7 +189,7 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 			return
 
 		case reflect.Map:
-			var indValue = reflect.ValueOf(obj)
+			indValue := reflect.ValueOf(obj)
 			if indValue == reflect.ValueOf(nil) {
 				return
 			}
@@ -291,8 +291,8 @@ func (c *APIClient) prepareRequest(
 	headerParams map[string]string,
 	queryParams url.Values,
 	formParams url.Values,
-	formFiles []formFile) (localVarRequest *http.Request, err error) {
-
+	formFiles []formFile,
+) (localVarRequest *http.Request, err error) {
 	var body *bytes.Buffer
 
 	// Detect postBody type and post.

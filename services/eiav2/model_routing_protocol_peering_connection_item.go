@@ -155,7 +155,6 @@ func (o *RoutingProtocolPeeringConnectionItem) UnmarshalJSON(data []byte) (err e
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -169,7 +168,6 @@ func (o *RoutingProtocolPeeringConnectionItem) UnmarshalJSON(data []byte) (err e
 	varRoutingProtocolPeeringConnectionItem := _RoutingProtocolPeeringConnectionItem{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolPeeringConnectionItem)
-
 	if err != nil {
 		return err
 	}

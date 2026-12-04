@@ -169,7 +169,6 @@ func (o *FabricCloudRouterPrice) UnmarshalJSON(data []byte) (err error) {
 	varFabricCloudRouterPrice := _FabricCloudRouterPrice{}
 
 	err = json.Unmarshal(data, &varFabricCloudRouterPrice)
-
 	if err != nil {
 		return err
 	}

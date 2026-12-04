@@ -318,7 +318,6 @@ func (o *PortOrderPurchaseOrder) UnmarshalJSON(data []byte) (err error) {
 	varPortOrderPurchaseOrder := _PortOrderPurchaseOrder{}
 
 	err = json.Unmarshal(data, &varPortOrderPurchaseOrder)
-
 	if err != nil {
 		return err
 	}

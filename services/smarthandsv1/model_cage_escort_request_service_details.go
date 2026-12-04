@@ -214,7 +214,6 @@ func (o *CageEscortRequestServiceDetails) UnmarshalJSON(data []byte) (err error)
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -228,7 +227,6 @@ func (o *CageEscortRequestServiceDetails) UnmarshalJSON(data []byte) (err error)
 	varCageEscortRequestServiceDetails := _CageEscortRequestServiceDetails{}
 
 	err = json.Unmarshal(data, &varCageEscortRequestServiceDetails)
-
 	if err != nil {
 		return err
 	}

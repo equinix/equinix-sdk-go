@@ -210,7 +210,6 @@ func (o *DeinstallScheduleRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -224,7 +223,6 @@ func (o *DeinstallScheduleRequest) UnmarshalJSON(data []byte) (err error) {
 	varDeinstallScheduleRequest := _DeinstallScheduleRequest{}
 
 	err = json.Unmarshal(data, &varDeinstallScheduleRequest)
-
 	if err != nil {
 		return err
 	}

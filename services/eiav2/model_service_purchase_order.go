@@ -319,7 +319,6 @@ func (o *ServicePurchaseOrder) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -333,7 +332,6 @@ func (o *ServicePurchaseOrder) UnmarshalJSON(data []byte) (err error) {
 	varServicePurchaseOrder := _ServicePurchaseOrder{}
 
 	err = json.Unmarshal(data, &varServicePurchaseOrder)
-
 	if err != nil {
 		return err
 	}

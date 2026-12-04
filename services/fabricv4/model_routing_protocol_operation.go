@@ -96,7 +96,6 @@ func (o *RoutingProtocolOperation) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocolOperation := _RoutingProtocolOperation{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolOperation)
-
 	if err != nil {
 		return err
 	}

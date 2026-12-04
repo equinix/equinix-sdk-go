@@ -96,7 +96,6 @@ func (o *ValidateRequestFilter) UnmarshalJSON(data []byte) (err error) {
 	varValidateRequestFilter := _ValidateRequestFilter{}
 
 	err = json.Unmarshal(data, &varValidateRequestFilter)
-
 	if err != nil {
 		return err
 	}

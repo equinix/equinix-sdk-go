@@ -172,7 +172,6 @@ func (o *ConnectionServicesDetailsInnerMediaTypesInner) UnmarshalJSON(data []byt
 	varConnectionServicesDetailsInnerMediaTypesInner := _ConnectionServicesDetailsInnerMediaTypesInner{}
 
 	err = json.Unmarshal(data, &varConnectionServicesDetailsInnerMediaTypesInner)
-
 	if err != nil {
 		return err
 	}

@@ -234,7 +234,6 @@ func (o *SimplifiedNotification) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -248,7 +247,6 @@ func (o *SimplifiedNotification) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedNotification := _SimplifiedNotification{}
 
 	err = json.Unmarshal(data, &varSimplifiedNotification)
-
 	if err != nil {
 		return err
 	}

@@ -97,7 +97,6 @@ func (o *MetricSelectorResponse) UnmarshalJSON(data []byte) (err error) {
 	varMetricSelectorResponse := _MetricSelectorResponse{}
 
 	err = json.Unmarshal(data, &varMetricSelectorResponse)
-
 	if err != nil {
 		return err
 	}

@@ -293,7 +293,6 @@ func (o *LocatePackageRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -307,7 +306,6 @@ func (o *LocatePackageRequest) UnmarshalJSON(data []byte) (err error) {
 	varLocatePackageRequest := _LocatePackageRequest{}
 
 	err = json.Unmarshal(data, &varLocatePackageRequest)
-
 	if err != nil {
 		return err
 	}

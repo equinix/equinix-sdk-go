@@ -132,7 +132,6 @@ func (o *ServiceTokenSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varServiceTokenSearchRequest := _ServiceTokenSearchRequest{}
 
 	err = json.Unmarshal(data, &varServiceTokenSearchRequest)
-
 	if err != nil {
 		return err
 	}

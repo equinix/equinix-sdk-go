@@ -168,7 +168,6 @@ func (o *AsnAssetIpBlockRef) UnmarshalJSON(data []byte) (err error) {
 	varAsnAssetIpBlockRef := _AsnAssetIpBlockRef{}
 
 	err = json.Unmarshal(data, &varAsnAssetIpBlockRef)
-
 	if err != nil {
 		return err
 	}

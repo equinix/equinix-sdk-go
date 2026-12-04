@@ -170,7 +170,6 @@ func (o *ConnectionRouteEntrySimpleExpression) UnmarshalJSON(data []byte) (err e
 	varConnectionRouteEntrySimpleExpression := _ConnectionRouteEntrySimpleExpression{}
 
 	err = json.Unmarshal(data, &varConnectionRouteEntrySimpleExpression)
-
 	if err != nil {
 		return err
 	}

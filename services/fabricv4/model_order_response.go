@@ -207,7 +207,6 @@ func (o *OrderResponse) UnmarshalJSON(data []byte) (err error) {
 	varOrderResponse := _OrderResponse{}
 
 	err = json.Unmarshal(data, &varOrderResponse)
-
 	if err != nil {
 		return err
 	}

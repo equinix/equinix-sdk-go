@@ -125,7 +125,6 @@ func (o *IpBlockOrderResponse) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -139,7 +138,6 @@ func (o *IpBlockOrderResponse) UnmarshalJSON(data []byte) (err error) {
 	varIpBlockOrderResponse := _IpBlockOrderResponse{}
 
 	err = json.Unmarshal(data, &varIpBlockOrderResponse)
-
 	if err != nil {
 		return err
 	}

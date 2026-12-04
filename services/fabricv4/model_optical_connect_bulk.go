@@ -96,7 +96,6 @@ func (o *OpticalConnectBulk) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectBulk := _OpticalConnectBulk{}
 
 	err = json.Unmarshal(data, &varOpticalConnectBulk)
-
 	if err != nil {
 		return err
 	}

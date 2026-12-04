@@ -205,7 +205,6 @@ func (o *RouterActionsRouter) UnmarshalJSON(data []byte) (err error) {
 	varRouterActionsRouter := _RouterActionsRouter{}
 
 	err = json.Unmarshal(data, &varRouterActionsRouter)
-
 	if err != nil {
 		return err
 	}

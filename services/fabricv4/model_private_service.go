@@ -132,7 +132,6 @@ func (o *PrivateService) UnmarshalJSON(data []byte) (err error) {
 	varPrivateService := _PrivateService{}
 
 	err = json.Unmarshal(data, &varPrivateService)
-
 	if err != nil {
 		return err
 	}

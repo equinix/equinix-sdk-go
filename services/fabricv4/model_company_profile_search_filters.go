@@ -96,7 +96,6 @@ func (o *CompanyProfileSearchFilters) UnmarshalJSON(data []byte) (err error) {
 	varCompanyProfileSearchFilters := _CompanyProfileSearchFilters{}
 
 	err = json.Unmarshal(data, &varCompanyProfileSearchFilters)
-
 	if err != nil {
 		return err
 	}

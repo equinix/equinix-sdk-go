@@ -99,7 +99,6 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -113,7 +112,6 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 	varProject := _Project{}
 
 	err = json.Unmarshal(data, &varProject)
-
 	if err != nil {
 		return err
 	}

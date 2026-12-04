@@ -153,7 +153,6 @@ func (o *AddOperation) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -167,7 +166,6 @@ func (o *AddOperation) UnmarshalJSON(data []byte) (err error) {
 	varAddOperation := _AddOperation{}
 
 	err = json.Unmarshal(data, &varAddOperation)
-
 	if err != nil {
 		return err
 	}

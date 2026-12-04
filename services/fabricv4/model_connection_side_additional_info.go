@@ -134,7 +134,6 @@ func (o *ConnectionSideAdditionalInfo) UnmarshalJSON(data []byte) (err error) {
 	varConnectionSideAdditionalInfo := _ConnectionSideAdditionalInfo{}
 
 	err = json.Unmarshal(data, &varConnectionSideAdditionalInfo)
-
 	if err != nil {
 		return err
 	}

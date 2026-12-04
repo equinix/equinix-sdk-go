@@ -97,7 +97,6 @@ func (o *ServiceTokenSide) UnmarshalJSON(data []byte) (err error) {
 	varServiceTokenSide := _ServiceTokenSide{}
 
 	err = json.Unmarshal(data, &varServiceTokenSide)
-
 	if err != nil {
 		return err
 	}

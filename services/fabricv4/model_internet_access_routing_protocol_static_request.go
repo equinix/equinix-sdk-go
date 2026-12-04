@@ -110,7 +110,6 @@ func (o *InternetAccessRoutingProtocolStaticRequest) UnmarshalJSON(data []byte) 
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}

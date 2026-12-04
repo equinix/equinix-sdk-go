@@ -172,7 +172,6 @@ func (o *MetricDatapointsInner) UnmarshalJSON(data []byte) (err error) {
 	varMetricDatapointsInner := _MetricDatapointsInner{}
 
 	err = json.Unmarshal(data, &varMetricDatapointsInner)
-
 	if err != nil {
 		return err
 	}

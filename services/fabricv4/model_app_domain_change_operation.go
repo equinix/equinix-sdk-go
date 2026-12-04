@@ -156,7 +156,6 @@ func (o *AppDomainChangeOperation) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -170,7 +169,6 @@ func (o *AppDomainChangeOperation) UnmarshalJSON(data []byte) (err error) {
 	varAppDomainChangeOperation := _AppDomainChangeOperation{}
 
 	err = json.Unmarshal(data, &varAppDomainChangeOperation)
-
 	if err != nil {
 		return err
 	}

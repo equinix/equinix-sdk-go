@@ -403,7 +403,6 @@ func (o *RouteTableEntry) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -417,7 +416,6 @@ func (o *RouteTableEntry) UnmarshalJSON(data []byte) (err error) {
 	varRouteTableEntry := _RouteTableEntry{}
 
 	err = json.Unmarshal(data, &varRouteTableEntry)
-
 	if err != nil {
 		return err
 	}

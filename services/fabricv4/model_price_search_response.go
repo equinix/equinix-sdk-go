@@ -132,7 +132,6 @@ func (o *PriceSearchResponse) UnmarshalJSON(data []byte) (err error) {
 	varPriceSearchResponse := _PriceSearchResponse{}
 
 	err = json.Unmarshal(data, &varPriceSearchResponse)
-
 	if err != nil {
 		return err
 	}

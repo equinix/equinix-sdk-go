@@ -319,7 +319,6 @@ func (o *ServiceProfileLastMileApiIntegration) UnmarshalJSON(data []byte) (err e
 	varServiceProfileLastMileApiIntegration := _ServiceProfileLastMileApiIntegration{}
 
 	err = json.Unmarshal(data, &varServiceProfileLastMileApiIntegration)
-
 	if err != nil {
 		return err
 	}

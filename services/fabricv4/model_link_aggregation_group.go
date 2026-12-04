@@ -101,7 +101,6 @@ func (o *LinkAggregationGroup) UnmarshalJSON(data []byte) (err error) {
 	varLinkAggregationGroup := _LinkAggregationGroup{}
 
 	err = json.Unmarshal(data, &varLinkAggregationGroup)
-
 	if err != nil {
 		return err
 	}

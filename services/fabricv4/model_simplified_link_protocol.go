@@ -207,7 +207,6 @@ func (o *SimplifiedLinkProtocol) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedLinkProtocol := _SimplifiedLinkProtocol{}
 
 	err = json.Unmarshal(data, &varSimplifiedLinkProtocol)
-
 	if err != nil {
 		return err
 	}

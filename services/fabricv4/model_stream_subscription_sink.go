@@ -352,7 +352,6 @@ func (o *StreamSubscriptionSink) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -366,7 +365,6 @@ func (o *StreamSubscriptionSink) UnmarshalJSON(data []byte) (err error) {
 	varStreamSubscriptionSink := _StreamSubscriptionSink{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionSink)
-
 	if err != nil {
 		return err
 	}

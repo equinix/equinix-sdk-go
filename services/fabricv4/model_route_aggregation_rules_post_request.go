@@ -97,7 +97,6 @@ func (o *RouteAggregationRulesPostRequest) UnmarshalJSON(data []byte) (err error
 	varRouteAggregationRulesPostRequest := _RouteAggregationRulesPostRequest{}
 
 	err = json.Unmarshal(data, &varRouteAggregationRulesPostRequest)
-
 	if err != nil {
 		return err
 	}

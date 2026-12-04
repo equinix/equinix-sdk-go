@@ -160,7 +160,6 @@ func (o *PatchIpBlockRequestBodyItem) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -174,7 +173,6 @@ func (o *PatchIpBlockRequestBodyItem) UnmarshalJSON(data []byte) (err error) {
 	varPatchIpBlockRequestBodyItem := _PatchIpBlockRequestBodyItem{}
 
 	err = json.Unmarshal(data, &varPatchIpBlockRequestBodyItem)
-
 	if err != nil {
 		return err
 	}

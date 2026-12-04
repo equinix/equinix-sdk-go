@@ -209,7 +209,6 @@ func (o *CrossConnectChangelog) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectChangelog := _CrossConnectChangelog{}
 
 	err = json.Unmarshal(data, &varCrossConnectChangelog)
-
 	if err != nil {
 		return err
 	}

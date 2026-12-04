@@ -319,7 +319,6 @@ func (o *CrossConnectActionData) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectActionData := _CrossConnectActionData{}
 
 	err = json.Unmarshal(data, &varCrossConnectActionData)
-
 	if err != nil {
 		return err
 	}

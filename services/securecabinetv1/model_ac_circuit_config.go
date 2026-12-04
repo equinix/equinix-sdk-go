@@ -185,7 +185,6 @@ func (o *AcCircuitConfig) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -199,7 +198,6 @@ func (o *AcCircuitConfig) UnmarshalJSON(data []byte) (err error) {
 	varAcCircuitConfig := _AcCircuitConfig{}
 
 	err = json.Unmarshal(data, &varAcCircuitConfig)
-
 	if err != nil {
 		return err
 	}

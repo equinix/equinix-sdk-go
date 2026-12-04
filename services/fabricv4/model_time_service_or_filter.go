@@ -96,7 +96,6 @@ func (o *TimeServiceOrFilter) UnmarshalJSON(data []byte) (err error) {
 	varTimeServiceOrFilter := _TimeServiceOrFilter{}
 
 	err = json.Unmarshal(data, &varTimeServiceOrFilter)
-
 	if err != nil {
 		return err
 	}

@@ -169,7 +169,6 @@ func (o *Phone) UnmarshalJSON(data []byte) (err error) {
 	varPhone := _Phone{}
 
 	err = json.Unmarshal(data, &varPhone)
-
 	if err != nil {
 		return err
 	}

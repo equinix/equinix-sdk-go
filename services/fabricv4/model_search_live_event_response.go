@@ -133,7 +133,6 @@ func (o *SearchLiveEventResponse) UnmarshalJSON(data []byte) (err error) {
 	varSearchLiveEventResponse := _SearchLiveEventResponse{}
 
 	err = json.Unmarshal(data, &varSearchLiveEventResponse)
-
 	if err != nil {
 		return err
 	}

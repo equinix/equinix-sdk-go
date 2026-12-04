@@ -142,7 +142,6 @@ func (o *PaginationRequest) UnmarshalJSON(data []byte) (err error) {
 	varPaginationRequest := _PaginationRequest{}
 
 	err = json.Unmarshal(data, &varPaginationRequest)
-
 	if err != nil {
 		return err
 	}

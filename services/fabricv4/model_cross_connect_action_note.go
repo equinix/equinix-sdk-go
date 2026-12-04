@@ -132,7 +132,6 @@ func (o *CrossConnectActionNote) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -146,7 +145,6 @@ func (o *CrossConnectActionNote) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectActionNote := _CrossConnectActionNote{}
 
 	err = json.Unmarshal(data, &varCrossConnectActionNote)
-
 	if err != nil {
 		return err
 	}

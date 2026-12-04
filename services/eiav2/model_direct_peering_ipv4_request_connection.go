@@ -99,7 +99,6 @@ func (o *DirectPeeringIpv4RequestConnection) UnmarshalJSON(data []byte) (err err
 	varDirectPeeringIpv4RequestConnection := _DirectPeeringIpv4RequestConnection{}
 
 	err = json.Unmarshal(data, &varDirectPeeringIpv4RequestConnection)
-
 	if err != nil {
 		return err
 	}

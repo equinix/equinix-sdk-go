@@ -208,7 +208,6 @@ func (o *CrossConnectDemarcationPoint) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectDemarcationPoint := _CrossConnectDemarcationPoint{}
 
 	err = json.Unmarshal(data, &varCrossConnectDemarcationPoint)
-
 	if err != nil {
 		return err
 	}

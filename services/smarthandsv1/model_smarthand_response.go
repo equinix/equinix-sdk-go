@@ -99,7 +99,6 @@ func (o *SmarthandResponse) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -113,7 +112,6 @@ func (o *SmarthandResponse) UnmarshalJSON(data []byte) (err error) {
 	varSmarthandResponse := _SmarthandResponse{}
 
 	err = json.Unmarshal(data, &varSmarthandResponse)
-
 	if err != nil {
 		return err
 	}

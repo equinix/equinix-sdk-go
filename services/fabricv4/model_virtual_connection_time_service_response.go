@@ -243,7 +243,6 @@ func (o *VirtualConnectionTimeServiceResponse) UnmarshalJSON(data []byte) (err e
 	varVirtualConnectionTimeServiceResponse := _VirtualConnectionTimeServiceResponse{}
 
 	err = json.Unmarshal(data, &varVirtualConnectionTimeServiceResponse)
-
 	if err != nil {
 		return err
 	}

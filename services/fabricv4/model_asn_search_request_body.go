@@ -168,7 +168,6 @@ func (o *AsnSearchRequestBody) UnmarshalJSON(data []byte) (err error) {
 	varAsnSearchRequestBody := _AsnSearchRequestBody{}
 
 	err = json.Unmarshal(data, &varAsnSearchRequestBody)
-
 	if err != nil {
 		return err
 	}

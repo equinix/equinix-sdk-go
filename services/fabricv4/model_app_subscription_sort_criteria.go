@@ -141,7 +141,6 @@ func (o *AppSubscriptionSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varAppSubscriptionSortCriteria := _AppSubscriptionSortCriteria{}
 
 	err = json.Unmarshal(data, &varAppSubscriptionSortCriteria)
-
 	if err != nil {
 		return err
 	}

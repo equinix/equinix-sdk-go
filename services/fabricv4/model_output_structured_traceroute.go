@@ -240,7 +240,6 @@ func (o *OutputStructuredTraceroute) UnmarshalJSON(data []byte) (err error) {
 	varOutputStructuredTraceroute := _OutputStructuredTraceroute{}
 
 	err = json.Unmarshal(data, &varOutputStructuredTraceroute)
-
 	if err != nil {
 		return err
 	}

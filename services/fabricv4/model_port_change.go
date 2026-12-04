@@ -317,7 +317,6 @@ func (o *PortChange) UnmarshalJSON(data []byte) (err error) {
 	varPortChange := _PortChange{}
 
 	err = json.Unmarshal(data, &varPortChange)
-
 	if err != nil {
 		return err
 	}

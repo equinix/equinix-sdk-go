@@ -137,7 +137,6 @@ func (o *Cabinets) UnmarshalJSON(data []byte) (err error) {
 	varCabinets := _Cabinets{}
 
 	err = json.Unmarshal(data, &varCabinets)
-
 	if err != nil {
 		return err
 	}

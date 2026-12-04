@@ -98,7 +98,6 @@ func (o *PatchCableInstallRequestServiceDetails) UnmarshalJSON(data []byte) (err
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -112,7 +111,6 @@ func (o *PatchCableInstallRequestServiceDetails) UnmarshalJSON(data []byte) (err
 	varPatchCableInstallRequestServiceDetails := _PatchCableInstallRequestServiceDetails{}
 
 	err = json.Unmarshal(data, &varPatchCableInstallRequestServiceDetails)
-
 	if err != nil {
 		return err
 	}

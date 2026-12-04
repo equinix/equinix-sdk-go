@@ -752,7 +752,6 @@ func (o *SimplifiedServiceProfile) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedServiceProfile := _SimplifiedServiceProfile{}
 
 	err = json.Unmarshal(data, &varSimplifiedServiceProfile)
-
 	if err != nil {
 		return err
 	}

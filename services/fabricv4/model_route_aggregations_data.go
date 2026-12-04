@@ -423,7 +423,6 @@ func (o *RouteAggregationsData) UnmarshalJSON(data []byte) (err error) {
 	varRouteAggregationsData := _RouteAggregationsData{}
 
 	err = json.Unmarshal(data, &varRouteAggregationsData)
-
 	if err != nil {
 		return err
 	}

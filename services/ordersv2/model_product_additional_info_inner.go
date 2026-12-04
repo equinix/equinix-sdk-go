@@ -135,7 +135,6 @@ func (o *ProductAdditionalInfoInner) UnmarshalJSON(data []byte) (err error) {
 	varProductAdditionalInfoInner := _ProductAdditionalInfoInner{}
 
 	err = json.Unmarshal(data, &varProductAdditionalInfoInner)
-
 	if err != nil {
 		return err
 	}

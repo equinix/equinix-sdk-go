@@ -257,7 +257,6 @@ func (o *AppServicePostRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -271,7 +270,6 @@ func (o *AppServicePostRequest) UnmarshalJSON(data []byte) (err error) {
 	varAppServicePostRequest := _AppServicePostRequest{}
 
 	err = json.Unmarshal(data, &varAppServicePostRequest)
-
 	if err != nil {
 		return err
 	}

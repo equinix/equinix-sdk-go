@@ -284,7 +284,6 @@ func (o *Filters) UnmarshalJSON(data []byte) (err error) {
 	varFilters := _Filters{}
 
 	err = json.Unmarshal(data, &varFilters)
-
 	if err != nil {
 		return err
 	}

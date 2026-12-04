@@ -244,7 +244,6 @@ func (o *HealthResponse) UnmarshalJSON(data []byte) (err error) {
 	varHealthResponse := _HealthResponse{}
 
 	err = json.Unmarshal(data, &varHealthResponse)
-
 	if err != nil {
 		return err
 	}

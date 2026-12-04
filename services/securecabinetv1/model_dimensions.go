@@ -154,7 +154,6 @@ func (o *Dimensions) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -168,7 +167,6 @@ func (o *Dimensions) UnmarshalJSON(data []byte) (err error) {
 	varDimensions := _Dimensions{}
 
 	err = json.Unmarshal(data, &varDimensions)
-
 	if err != nil {
 		return err
 	}

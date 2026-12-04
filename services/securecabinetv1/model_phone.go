@@ -127,7 +127,6 @@ func (o *Phone) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -141,7 +140,6 @@ func (o *Phone) UnmarshalJSON(data []byte) (err error) {
 	varPhone := _Phone{}
 
 	err = json.Unmarshal(data, &varPhone)
-
 	if err != nil {
 		return err
 	}

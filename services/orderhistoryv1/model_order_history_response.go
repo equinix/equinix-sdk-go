@@ -171,7 +171,6 @@ func (o *OrderHistoryResponse) UnmarshalJSON(data []byte) (err error) {
 	varOrderHistoryResponse := _OrderHistoryResponse{}
 
 	err = json.Unmarshal(data, &varOrderHistoryResponse)
-
 	if err != nil {
 		return err
 	}

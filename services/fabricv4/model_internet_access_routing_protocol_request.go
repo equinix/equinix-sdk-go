@@ -123,7 +123,6 @@ func (o *InternetAccessRoutingProtocolRequest) UnmarshalJSON(data []byte) (err e
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -137,7 +136,6 @@ func (o *InternetAccessRoutingProtocolRequest) UnmarshalJSON(data []byte) (err e
 	varInternetAccessRoutingProtocolRequest := _InternetAccessRoutingProtocolRequest{}
 
 	err = json.Unmarshal(data, &varInternetAccessRoutingProtocolRequest)
-
 	if err != nil {
 		return err
 	}

@@ -154,7 +154,6 @@ func (o *ServiceOrderReference) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -168,7 +167,6 @@ func (o *ServiceOrderReference) UnmarshalJSON(data []byte) (err error) {
 	varServiceOrderReference := _ServiceOrderReference{}
 
 	err = json.Unmarshal(data, &varServiceOrderReference)
-
 	if err != nil {
 		return err
 	}

@@ -168,7 +168,6 @@ func (o *CloudRouterRouteAggregationSimpleExpression) UnmarshalJSON(data []byte)
 	varCloudRouterRouteAggregationSimpleExpression := _CloudRouterRouteAggregationSimpleExpression{}
 
 	err = json.Unmarshal(data, &varCloudRouterRouteAggregationSimpleExpression)
-
 	if err != nil {
 		return err
 	}
