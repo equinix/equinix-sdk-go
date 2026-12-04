@@ -95,7 +95,6 @@ func (o *SearchOrExpression) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *SearchOrExpression) UnmarshalJSON(data []byte) (err error) {
 	varSearchOrExpression := _SearchOrExpression{}
 
 	err = json.Unmarshal(data, &varSearchOrExpression)
-
 	if err != nil {
 		return err
 	}

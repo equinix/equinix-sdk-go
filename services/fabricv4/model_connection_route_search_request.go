@@ -168,7 +168,6 @@ func (o *ConnectionRouteSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varConnectionRouteSearchRequest := _ConnectionRouteSearchRequest{}
 
 	err = json.Unmarshal(data, &varConnectionRouteSearchRequest)
-
 	if err != nil {
 		return err
 	}

@@ -140,7 +140,6 @@ func (o *CloudRouterSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varCloudRouterSortCriteria := _CloudRouterSortCriteria{}
 
 	err = json.Unmarshal(data, &varCloudRouterSortCriteria)
-
 	if err != nil {
 		return err
 	}

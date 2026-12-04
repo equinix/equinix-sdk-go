@@ -97,7 +97,6 @@ func (o *CrossConnectDiverse) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectDiverse := _CrossConnectDiverse{}
 
 	err = json.Unmarshal(data, &varCrossConnectDiverse)
-
 	if err != nil {
 		return err
 	}

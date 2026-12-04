@@ -288,7 +288,6 @@ func (o *InternetAccessRoutingProtocolBgpRequest) UnmarshalJSON(data []byte) (er
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}

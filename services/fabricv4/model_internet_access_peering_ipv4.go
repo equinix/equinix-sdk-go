@@ -282,7 +282,6 @@ func (o *InternetAccessPeeringIpv4) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessPeeringIpv4 := _InternetAccessPeeringIpv4{}
 
 	err = json.Unmarshal(data, &varInternetAccessPeeringIpv4)
-
 	if err != nil {
 		return err
 	}

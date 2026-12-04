@@ -240,7 +240,6 @@ func (o *Expression) UnmarshalJSON(data []byte) (err error) {
 	varExpression := _Expression{}
 
 	err = json.Unmarshal(data, &varExpression)
-
 	if err != nil {
 		return err
 	}

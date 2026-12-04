@@ -1158,7 +1158,6 @@ func (o *SimplifiedPort) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedPort := _SimplifiedPort{}
 
 	err = json.Unmarshal(data, &varSimplifiedPort)
-
 	if err != nil {
 		return err
 	}

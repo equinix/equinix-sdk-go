@@ -133,7 +133,6 @@ func (o *CrossConnectContactPreference) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectContactPreference := _CrossConnectContactPreference{}
 
 	err = json.Unmarshal(data, &varCrossConnectContactPreference)
-
 	if err != nil {
 		return err
 	}

@@ -97,7 +97,6 @@ func (o *SubscriptionRouterPackageType) UnmarshalJSON(data []byte) (err error) {
 	varSubscriptionRouterPackageType := _SubscriptionRouterPackageType{}
 
 	err = json.Unmarshal(data, &varSubscriptionRouterPackageType)
-
 	if err != nil {
 		return err
 	}

@@ -170,7 +170,6 @@ func (o *OpticalConnectSimpleExpression) UnmarshalJSON(data []byte) (err error) 
 	varOpticalConnectSimpleExpression := _OpticalConnectSimpleExpression{}
 
 	err = json.Unmarshal(data, &varOpticalConnectSimpleExpression)
-
 	if err != nil {
 		return err
 	}

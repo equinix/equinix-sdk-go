@@ -96,7 +96,6 @@ func (o *CloudRouterCommandRequestConnection) UnmarshalJSON(data []byte) (err er
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *CloudRouterCommandRequestConnection) UnmarshalJSON(data []byte) (err er
 	varCloudRouterCommandRequestConnection := _CloudRouterCommandRequestConnection{}
 
 	err = json.Unmarshal(data, &varCloudRouterCommandRequestConnection)
-
 	if err != nil {
 		return err
 	}

@@ -141,7 +141,6 @@ func (o *AppLinkAttachServiceSortCriteria) UnmarshalJSON(data []byte) (err error
 	varAppLinkAttachServiceSortCriteria := _AppLinkAttachServiceSortCriteria{}
 
 	err = json.Unmarshal(data, &varAppLinkAttachServiceSortCriteria)
-
 	if err != nil {
 		return err
 	}

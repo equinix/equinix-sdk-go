@@ -156,7 +156,6 @@ func (o *PrecisionTimeChangeOperation) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -170,7 +169,6 @@ func (o *PrecisionTimeChangeOperation) UnmarshalJSON(data []byte) (err error) {
 	varPrecisionTimeChangeOperation := _PrecisionTimeChangeOperation{}
 
 	err = json.Unmarshal(data, &varPrecisionTimeChangeOperation)
-
 	if err != nil {
 		return err
 	}

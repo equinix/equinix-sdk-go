@@ -214,7 +214,6 @@ func (o *OrderItem) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -228,7 +227,6 @@ func (o *OrderItem) UnmarshalJSON(data []byte) (err error) {
 	varOrderItem := _OrderItem{}
 
 	err = json.Unmarshal(data, &varOrderItem)
-
 	if err != nil {
 		return err
 	}

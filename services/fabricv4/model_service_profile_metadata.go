@@ -744,7 +744,6 @@ func (o *ServiceProfileMetadata) UnmarshalJSON(data []byte) (err error) {
 	varServiceProfileMetadata := _ServiceProfileMetadata{}
 
 	err = json.Unmarshal(data, &varServiceProfileMetadata)
-
 	if err != nil {
 		return err
 	}

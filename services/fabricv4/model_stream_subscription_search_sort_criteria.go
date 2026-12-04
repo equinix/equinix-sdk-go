@@ -127,7 +127,6 @@ func (o *StreamSubscriptionSearchSortCriteria) UnmarshalJSON(data []byte) (err e
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -141,7 +140,6 @@ func (o *StreamSubscriptionSearchSortCriteria) UnmarshalJSON(data []byte) (err e
 	varStreamSubscriptionSearchSortCriteria := _StreamSubscriptionSearchSortCriteria{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionSearchSortCriteria)
-
 	if err != nil {
 		return err
 	}

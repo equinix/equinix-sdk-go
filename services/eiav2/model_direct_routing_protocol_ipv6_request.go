@@ -135,7 +135,6 @@ func (o *DirectRoutingProtocolIpv6Request) UnmarshalJSON(data []byte) (err error
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -149,7 +148,6 @@ func (o *DirectRoutingProtocolIpv6Request) UnmarshalJSON(data []byte) (err error
 	varDirectRoutingProtocolIpv6Request := _DirectRoutingProtocolIpv6Request{}
 
 	err = json.Unmarshal(data, &varDirectRoutingProtocolIpv6Request)
-
 	if err != nil {
 		return err
 	}

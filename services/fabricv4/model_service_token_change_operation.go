@@ -157,7 +157,6 @@ func (o *ServiceTokenChangeOperation) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -171,7 +170,6 @@ func (o *ServiceTokenChangeOperation) UnmarshalJSON(data []byte) (err error) {
 	varServiceTokenChangeOperation := _ServiceTokenChangeOperation{}
 
 	err = json.Unmarshal(data, &varServiceTokenChangeOperation)
-
 	if err != nil {
 		return err
 	}

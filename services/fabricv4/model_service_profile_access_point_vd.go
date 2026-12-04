@@ -195,7 +195,6 @@ func (o *ServiceProfileAccessPointVD) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -209,7 +208,6 @@ func (o *ServiceProfileAccessPointVD) UnmarshalJSON(data []byte) (err error) {
 	varServiceProfileAccessPointVD := _ServiceProfileAccessPointVD{}
 
 	err = json.Unmarshal(data, &varServiceProfileAccessPointVD)
-
 	if err != nil {
 		return err
 	}

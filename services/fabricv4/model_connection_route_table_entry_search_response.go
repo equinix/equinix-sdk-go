@@ -133,7 +133,6 @@ func (o *ConnectionRouteTableEntrySearchResponse) UnmarshalJSON(data []byte) (er
 	varConnectionRouteTableEntrySearchResponse := _ConnectionRouteTableEntrySearchResponse{}
 
 	err = json.Unmarshal(data, &varConnectionRouteTableEntrySearchResponse)
-
 	if err != nil {
 		return err
 	}

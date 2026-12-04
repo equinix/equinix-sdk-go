@@ -95,7 +95,6 @@ func (o *InternetAccessPostRequestBilling) UnmarshalJSON(data []byte) (err error
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *InternetAccessPostRequestBilling) UnmarshalJSON(data []byte) (err error
 	varInternetAccessPostRequestBilling := _InternetAccessPostRequestBilling{}
 
 	err = json.Unmarshal(data, &varInternetAccessPostRequestBilling)
-
 	if err != nil {
 		return err
 	}

@@ -97,7 +97,6 @@ func (o *ServiceProfileListResponse) UnmarshalJSON(data []byte) (err error) {
 	varServiceProfileListResponse := _ServiceProfileListResponse{}
 
 	err = json.Unmarshal(data, &varServiceProfileListResponse)
-
 	if err != nil {
 		return err
 	}

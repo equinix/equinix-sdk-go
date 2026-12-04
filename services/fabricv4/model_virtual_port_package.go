@@ -97,7 +97,6 @@ func (o *VirtualPortPackage) UnmarshalJSON(data []byte) (err error) {
 	varVirtualPortPackage := _VirtualPortPackage{}
 
 	err = json.Unmarshal(data, &varVirtualPortPackage)
-
 	if err != nil {
 		return err
 	}

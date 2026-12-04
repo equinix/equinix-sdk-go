@@ -97,7 +97,6 @@ func (o *PublicPeeringConnectionRequest) UnmarshalJSON(data []byte) (err error) 
 	varPublicPeeringConnectionRequest := _PublicPeeringConnectionRequest{}
 
 	err = json.Unmarshal(data, &varPublicPeeringConnectionRequest)
-
 	if err != nil {
 		return err
 	}

@@ -159,7 +159,6 @@ func (o *AsnSearchResponseBody) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -173,7 +172,6 @@ func (o *AsnSearchResponseBody) UnmarshalJSON(data []byte) (err error) {
 	varAsnSearchResponseBody := _AsnSearchResponseBody{}
 
 	err = json.Unmarshal(data, &varAsnSearchResponseBody)
-
 	if err != nil {
 		return err
 	}

@@ -277,7 +277,6 @@ func (o *AppLinkPostRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -291,7 +290,6 @@ func (o *AppLinkPostRequest) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkPostRequest := _AppLinkPostRequest{}
 
 	err = json.Unmarshal(data, &varAppLinkPostRequest)
-
 	if err != nil {
 		return err
 	}

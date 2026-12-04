@@ -84,7 +84,6 @@ func (o *InternetAccessRoutingProtocolDirect) UnmarshalJSON(data []byte) (err er
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -95,8 +94,7 @@ func (o *InternetAccessRoutingProtocolDirect) UnmarshalJSON(data []byte) (err er
 		}
 	}
 
-	type InternetAccessRoutingProtocolDirectWithoutEmbeddedStruct struct {
-	}
+	type InternetAccessRoutingProtocolDirectWithoutEmbeddedStruct struct{}
 
 	varInternetAccessRoutingProtocolDirectWithoutEmbeddedStruct := InternetAccessRoutingProtocolDirectWithoutEmbeddedStruct{}
 

@@ -262,7 +262,6 @@ func (o *StreamPostRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -276,7 +275,6 @@ func (o *StreamPostRequest) UnmarshalJSON(data []byte) (err error) {
 	varStreamPostRequest := _StreamPostRequest{}
 
 	err = json.Unmarshal(data, &varStreamPostRequest)
-
 	if err != nil {
 		return err
 	}

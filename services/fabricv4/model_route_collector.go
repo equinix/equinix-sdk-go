@@ -171,7 +171,6 @@ func (o *RouteCollector) UnmarshalJSON(data []byte) (err error) {
 	varRouteCollector := _RouteCollector{}
 
 	err = json.Unmarshal(data, &varRouteCollector)
-
 	if err != nil {
 		return err
 	}

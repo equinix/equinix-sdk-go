@@ -168,7 +168,6 @@ func (o *IpBlocksSearchRequestBody) UnmarshalJSON(data []byte) (err error) {
 	varIpBlocksSearchRequestBody := _IpBlocksSearchRequestBody{}
 
 	err = json.Unmarshal(data, &varIpBlocksSearchRequestBody)
-
 	if err != nil {
 		return err
 	}

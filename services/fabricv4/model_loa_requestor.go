@@ -171,7 +171,6 @@ func (o *LoaRequestor) UnmarshalJSON(data []byte) (err error) {
 	varLoaRequestor := _LoaRequestor{}
 
 	err = json.Unmarshal(data, &varLoaRequestor)
-
 	if err != nil {
 		return err
 	}

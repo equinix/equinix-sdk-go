@@ -168,7 +168,6 @@ func (o *OpticalConnectZSideRequest) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectZSideRequest := _OpticalConnectZSideRequest{}
 
 	err = json.Unmarshal(data, &varOpticalConnectZSideRequest)
-
 	if err != nil {
 		return err
 	}

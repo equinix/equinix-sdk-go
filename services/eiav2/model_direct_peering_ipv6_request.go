@@ -173,7 +173,6 @@ func (o *DirectPeeringIpv6Request) UnmarshalJSON(data []byte) (err error) {
 	varDirectPeeringIpv6Request := _DirectPeeringIpv6Request{}
 
 	err = json.Unmarshal(data, &varDirectPeeringIpv6Request)
-
 	if err != nil {
 		return err
 	}

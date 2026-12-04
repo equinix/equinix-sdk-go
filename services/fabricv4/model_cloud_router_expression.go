@@ -242,7 +242,6 @@ func (o *CloudRouterExpression) UnmarshalJSON(data []byte) (err error) {
 	varCloudRouterExpression := _CloudRouterExpression{}
 
 	err = json.Unmarshal(data, &varCloudRouterExpression)
-
 	if err != nil {
 		return err
 	}

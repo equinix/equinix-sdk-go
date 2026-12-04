@@ -140,7 +140,6 @@ func (o *NetworkSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varNetworkSortCriteria := _NetworkSortCriteria{}
 
 	err = json.Unmarshal(data, &varNetworkSortCriteria)
-
 	if err != nil {
 		return err
 	}

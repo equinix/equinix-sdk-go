@@ -170,7 +170,6 @@ func (o *StreamAssetSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varStreamAssetSimpleExpression := _StreamAssetSimpleExpression{}
 
 	err = json.Unmarshal(data, &varStreamAssetSimpleExpression)
-
 	if err != nil {
 		return err
 	}

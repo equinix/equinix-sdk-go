@@ -99,7 +99,6 @@ func (o *Taggable) UnmarshalJSON(data []byte) (err error) {
 	varTaggable := _Taggable{}
 
 	err = json.Unmarshal(data, &varTaggable)
-
 	if err != nil {
 		return err
 	}

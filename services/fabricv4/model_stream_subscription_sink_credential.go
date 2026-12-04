@@ -318,7 +318,6 @@ func (o *StreamSubscriptionSinkCredential) UnmarshalJSON(data []byte) (err error
 	varStreamSubscriptionSinkCredential := _StreamSubscriptionSinkCredential{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionSinkCredential)
-
 	if err != nil {
 		return err
 	}

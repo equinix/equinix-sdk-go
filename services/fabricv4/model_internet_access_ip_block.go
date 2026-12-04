@@ -125,7 +125,6 @@ func (o *InternetAccessIpBlock) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -139,7 +138,6 @@ func (o *InternetAccessIpBlock) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessIpBlock := _InternetAccessIpBlock{}
 
 	err = json.Unmarshal(data, &varInternetAccessIpBlock)
-
 	if err != nil {
 		return err
 	}

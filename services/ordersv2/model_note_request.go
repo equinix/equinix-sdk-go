@@ -173,7 +173,6 @@ func (o *NoteRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -187,7 +186,6 @@ func (o *NoteRequest) UnmarshalJSON(data []byte) (err error) {
 	varNoteRequest := _NoteRequest{}
 
 	err = json.Unmarshal(data, &varNoteRequest)
-
 	if err != nil {
 		return err
 	}

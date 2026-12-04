@@ -791,7 +791,6 @@ func (o *Connection) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -805,7 +804,6 @@ func (o *Connection) UnmarshalJSON(data []byte) (err error) {
 	varConnection := _Connection{}
 
 	err = json.Unmarshal(data, &varConnection)
-
 	if err != nil {
 		return err
 	}

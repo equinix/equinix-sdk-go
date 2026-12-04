@@ -140,7 +140,6 @@ func (o *TimeServiceSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varTimeServiceSortCriteria := _TimeServiceSortCriteria{}
 
 	err = json.Unmarshal(data, &varTimeServiceSortCriteria)
-
 	if err != nil {
 		return err
 	}

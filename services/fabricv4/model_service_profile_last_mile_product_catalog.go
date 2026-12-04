@@ -282,7 +282,6 @@ func (o *ServiceProfileLastMileProductCatalog) UnmarshalJSON(data []byte) (err e
 	varServiceProfileLastMileProductCatalog := _ServiceProfileLastMileProductCatalog{}
 
 	err = json.Unmarshal(data, &varServiceProfileLastMileProductCatalog)
-
 	if err != nil {
 		return err
 	}

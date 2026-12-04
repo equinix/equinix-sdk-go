@@ -137,7 +137,6 @@ func (o *PageRequestModel) UnmarshalJSON(data []byte) (err error) {
 	varPageRequestModel := _PageRequestModel{}
 
 	err = json.Unmarshal(data, &varPageRequestModel)
-
 	if err != nil {
 		return err
 	}

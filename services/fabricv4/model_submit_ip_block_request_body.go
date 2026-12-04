@@ -341,7 +341,6 @@ func (o *SubmitIpBlockRequestBody) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -355,7 +354,6 @@ func (o *SubmitIpBlockRequestBody) UnmarshalJSON(data []byte) (err error) {
 	varSubmitIpBlockRequestBody := _SubmitIpBlockRequestBody{}
 
 	err = json.Unmarshal(data, &varSubmitIpBlockRequestBody)
-
 	if err != nil {
 		return err
 	}

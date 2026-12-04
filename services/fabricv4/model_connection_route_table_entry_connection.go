@@ -168,7 +168,6 @@ func (o *ConnectionRouteTableEntryConnection) UnmarshalJSON(data []byte) (err er
 	varConnectionRouteTableEntryConnection := _ConnectionRouteTableEntryConnection{}
 
 	err = json.Unmarshal(data, &varConnectionRouteTableEntryConnection)
-
 	if err != nil {
 		return err
 	}

@@ -171,7 +171,6 @@ func (o *ProcessStep) UnmarshalJSON(data []byte) (err error) {
 	varProcessStep := _ProcessStep{}
 
 	err = json.Unmarshal(data, &varProcessStep)
-
 	if err != nil {
 		return err
 	}

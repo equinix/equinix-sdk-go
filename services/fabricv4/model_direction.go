@@ -171,7 +171,6 @@ func (o *Direction) UnmarshalJSON(data []byte) (err error) {
 	varDirection := _Direction{}
 
 	err = json.Unmarshal(data, &varDirection)
-
 	if err != nil {
 		return err
 	}

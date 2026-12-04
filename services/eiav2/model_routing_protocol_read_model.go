@@ -402,7 +402,6 @@ func (o *RoutingProtocolReadModel) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -416,7 +415,6 @@ func (o *RoutingProtocolReadModel) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocolReadModel := _RoutingProtocolReadModel{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolReadModel)
-
 	if err != nil {
 		return err
 	}

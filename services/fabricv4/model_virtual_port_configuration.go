@@ -101,7 +101,6 @@ func (o *VirtualPortConfiguration) UnmarshalJSON(data []byte) (err error) {
 	varVirtualPortConfiguration := _VirtualPortConfiguration{}
 
 	err = json.Unmarshal(data, &varVirtualPortConfiguration)
-
 	if err != nil {
 		return err
 	}

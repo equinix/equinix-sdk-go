@@ -278,7 +278,6 @@ func (o *EnvironmentActionResponse) UnmarshalJSON(data []byte) (err error) {
 	varEnvironmentActionResponse := _EnvironmentActionResponse{}
 
 	err = json.Unmarshal(data, &varEnvironmentActionResponse)
-
 	if err != nil {
 		return err
 	}

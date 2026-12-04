@@ -96,7 +96,6 @@ func (o *FilterBody) UnmarshalJSON(data []byte) (err error) {
 	varFilterBody := _FilterBody{}
 
 	err = json.Unmarshal(data, &varFilterBody)
-
 	if err != nil {
 		return err
 	}

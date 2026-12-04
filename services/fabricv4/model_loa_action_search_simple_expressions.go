@@ -168,7 +168,6 @@ func (o *LoaActionSearchSimpleExpressions) UnmarshalJSON(data []byte) (err error
 	varLoaActionSearchSimpleExpressions := _LoaActionSearchSimpleExpressions{}
 
 	err = json.Unmarshal(data, &varLoaActionSearchSimpleExpressions)
-
 	if err != nil {
 		return err
 	}

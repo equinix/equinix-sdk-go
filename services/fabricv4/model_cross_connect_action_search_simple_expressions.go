@@ -168,7 +168,6 @@ func (o *CrossConnectActionSearchSimpleExpressions) UnmarshalJSON(data []byte) (
 	varCrossConnectActionSearchSimpleExpressions := _CrossConnectActionSearchSimpleExpressions{}
 
 	err = json.Unmarshal(data, &varCrossConnectActionSearchSimpleExpressions)
-
 	if err != nil {
 		return err
 	}

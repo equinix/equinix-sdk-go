@@ -732,7 +732,6 @@ func (o *PatchPanelDetails) UnmarshalJSON(data []byte) (err error) {
 	varPatchPanelDetails := _PatchPanelDetails{}
 
 	err = json.Unmarshal(data, &varPatchPanelDetails)
-
 	if err != nil {
 		return err
 	}

@@ -428,7 +428,6 @@ func (o *ProviderEnvironment) UnmarshalJSON(data []byte) (err error) {
 	varProviderEnvironment := _ProviderEnvironment{}
 
 	err = json.Unmarshal(data, &varProviderEnvironment)
-
 	if err != nil {
 		return err
 	}

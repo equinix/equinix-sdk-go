@@ -169,7 +169,6 @@ func (o *CloudEventData) UnmarshalJSON(data []byte) (err error) {
 	varCloudEventData := _CloudEventData{}
 
 	err = json.Unmarshal(data, &varCloudEventData)
-
 	if err != nil {
 		return err
 	}

@@ -97,7 +97,6 @@ func (o *CrossConnectAccount) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectAccount := _CrossConnectAccount{}
 
 	err = json.Unmarshal(data, &varCrossConnectAccount)
-
 	if err != nil {
 		return err
 	}

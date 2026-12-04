@@ -170,7 +170,6 @@ func (o *AppLinkAttachServiceSimpleExpression) UnmarshalJSON(data []byte) (err e
 	varAppLinkAttachServiceSimpleExpression := _AppLinkAttachServiceSimpleExpression{}
 
 	err = json.Unmarshal(data, &varAppLinkAttachServiceSimpleExpression)
-
 	if err != nil {
 		return err
 	}

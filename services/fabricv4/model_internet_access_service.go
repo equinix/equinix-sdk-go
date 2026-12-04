@@ -545,7 +545,6 @@ func (o *InternetAccessService) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -559,7 +558,6 @@ func (o *InternetAccessService) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessService := _InternetAccessService{}
 
 	err = json.Unmarshal(data, &varInternetAccessService)
-
 	if err != nil {
 		return err
 	}

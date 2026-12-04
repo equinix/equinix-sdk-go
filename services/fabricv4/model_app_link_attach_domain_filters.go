@@ -96,7 +96,6 @@ func (o *AppLinkAttachDomainFilters) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkAttachDomainFilters := _AppLinkAttachDomainFilters{}
 
 	err = json.Unmarshal(data, &varAppLinkAttachDomainFilters)
-
 	if err != nil {
 		return err
 	}

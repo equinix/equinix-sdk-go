@@ -133,7 +133,6 @@ func (o *CloudRouterCommandSearchResponse) UnmarshalJSON(data []byte) (err error
 	varCloudRouterCommandSearchResponse := _CloudRouterCommandSearchResponse{}
 
 	err = json.Unmarshal(data, &varCloudRouterCommandSearchResponse)
-
 	if err != nil {
 		return err
 	}

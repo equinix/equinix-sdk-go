@@ -96,7 +96,6 @@ func (o *AppLinkAttachProcessorFilters) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkAttachProcessorFilters := _AppLinkAttachProcessorFilters{}
 
 	err = json.Unmarshal(data, &varAppLinkAttachProcessorFilters)
-
 	if err != nil {
 		return err
 	}

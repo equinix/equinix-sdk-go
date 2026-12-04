@@ -96,7 +96,6 @@ func (o *AppLinkOrFilter) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkOrFilter := _AppLinkOrFilter{}
 
 	err = json.Unmarshal(data, &varAppLinkOrFilter)
-
 	if err != nil {
 		return err
 	}

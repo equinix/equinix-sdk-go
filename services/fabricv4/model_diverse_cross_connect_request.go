@@ -96,7 +96,6 @@ func (o *DiverseCrossConnectRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *DiverseCrossConnectRequest) UnmarshalJSON(data []byte) (err error) {
 	varDiverseCrossConnectRequest := _DiverseCrossConnectRequest{}
 
 	err = json.Unmarshal(data, &varDiverseCrossConnectRequest)
-
 	if err != nil {
 		return err
 	}

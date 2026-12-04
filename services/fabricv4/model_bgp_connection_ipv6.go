@@ -346,7 +346,6 @@ func (o *BGPConnectionIpv6) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -360,7 +359,6 @@ func (o *BGPConnectionIpv6) UnmarshalJSON(data []byte) (err error) {
 	varBGPConnectionIpv6 := _BGPConnectionIpv6{}
 
 	err = json.Unmarshal(data, &varBGPConnectionIpv6)
-
 	if err != nil {
 		return err
 	}

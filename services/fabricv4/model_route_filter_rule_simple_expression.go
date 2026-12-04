@@ -170,7 +170,6 @@ func (o *RouteFilterRuleSimpleExpression) UnmarshalJSON(data []byte) (err error)
 	varRouteFilterRuleSimpleExpression := _RouteFilterRuleSimpleExpression{}
 
 	err = json.Unmarshal(data, &varRouteFilterRuleSimpleExpression)
-
 	if err != nil {
 		return err
 	}

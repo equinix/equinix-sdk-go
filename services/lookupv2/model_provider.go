@@ -137,7 +137,6 @@ func (o *Provider) UnmarshalJSON(data []byte) (err error) {
 	varProvider := _Provider{}
 
 	err = json.Unmarshal(data, &varProvider)
-
 	if err != nil {
 		return err
 	}

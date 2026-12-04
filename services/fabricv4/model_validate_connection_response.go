@@ -242,7 +242,6 @@ func (o *ValidateConnectionResponse) UnmarshalJSON(data []byte) (err error) {
 	varValidateConnectionResponse := _ValidateConnectionResponse{}
 
 	err = json.Unmarshal(data, &varValidateConnectionResponse)
-
 	if err != nil {
 		return err
 	}

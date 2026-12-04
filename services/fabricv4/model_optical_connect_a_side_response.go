@@ -132,7 +132,6 @@ func (o *OpticalConnectASideResponse) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectASideResponse := _OpticalConnectASideResponse{}
 
 	err = json.Unmarshal(data, &varOpticalConnectASideResponse)
-
 	if err != nil {
 		return err
 	}

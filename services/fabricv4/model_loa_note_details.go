@@ -245,7 +245,6 @@ func (o *LoaNoteDetails) UnmarshalJSON(data []byte) (err error) {
 	varLoaNoteDetails := _LoaNoteDetails{}
 
 	err = json.Unmarshal(data, &varLoaNoteDetails)
-
 	if err != nil {
 		return err
 	}

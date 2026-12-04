@@ -206,7 +206,6 @@ func (o *AuthContext) UnmarshalJSON(data []byte) (err error) {
 	varAuthContext := _AuthContext{}
 
 	err = json.Unmarshal(data, &varAuthContext)
-
 	if err != nil {
 		return err
 	}

@@ -268,7 +268,6 @@ func (o *Oauth2TokenResponse) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -282,7 +281,6 @@ func (o *Oauth2TokenResponse) UnmarshalJSON(data []byte) (err error) {
 	varOauth2TokenResponse := _Oauth2TokenResponse{}
 
 	err = json.Unmarshal(data, &varOauth2TokenResponse)
-
 	if err != nil {
 		return err
 	}

@@ -199,7 +199,6 @@ func (o *AttachServiceProfileResponse) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -213,7 +212,6 @@ func (o *AttachServiceProfileResponse) UnmarshalJSON(data []byte) (err error) {
 	varAttachServiceProfileResponse := _AttachServiceProfileResponse{}
 
 	err = json.Unmarshal(data, &varAttachServiceProfileResponse)
-
 	if err != nil {
 		return err
 	}

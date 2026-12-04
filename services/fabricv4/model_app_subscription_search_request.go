@@ -168,7 +168,6 @@ func (o *AppSubscriptionSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varAppSubscriptionSearchRequest := _AppSubscriptionSearchRequest{}
 
 	err = json.Unmarshal(data, &varAppSubscriptionSearchRequest)
-
 	if err != nil {
 		return err
 	}

@@ -96,7 +96,6 @@ func (o *TimeServicePriceConnectionASide) UnmarshalJSON(data []byte) (err error)
 	varTimeServicePriceConnectionASide := _TimeServicePriceConnectionASide{}
 
 	err = json.Unmarshal(data, &varTimeServicePriceConnectionASide)
-
 	if err != nil {
 		return err
 	}

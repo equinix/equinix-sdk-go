@@ -97,7 +97,6 @@ func (o *ValidateSubnetResponse) UnmarshalJSON(data []byte) (err error) {
 	varValidateSubnetResponse := _ValidateSubnetResponse{}
 
 	err = json.Unmarshal(data, &varValidateSubnetResponse)
-
 	if err != nil {
 		return err
 	}

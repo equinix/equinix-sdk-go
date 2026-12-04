@@ -96,7 +96,6 @@ func (o *LiveEventFilters) UnmarshalJSON(data []byte) (err error) {
 	varLiveEventFilters := _LiveEventFilters{}
 
 	err = json.Unmarshal(data, &varLiveEventFilters)
-
 	if err != nil {
 		return err
 	}

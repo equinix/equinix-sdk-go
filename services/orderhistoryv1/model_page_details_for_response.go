@@ -211,7 +211,6 @@ func (o *PageDetailsForResponse) UnmarshalJSON(data []byte) (err error) {
 	varPageDetailsForResponse := _PageDetailsForResponse{}
 
 	err = json.Unmarshal(data, &varPageDetailsForResponse)
-
 	if err != nil {
 		return err
 	}

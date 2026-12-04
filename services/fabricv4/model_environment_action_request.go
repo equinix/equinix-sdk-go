@@ -123,7 +123,6 @@ func (o *EnvironmentActionRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -137,7 +136,6 @@ func (o *EnvironmentActionRequest) UnmarshalJSON(data []byte) (err error) {
 	varEnvironmentActionRequest := _EnvironmentActionRequest{}
 
 	err = json.Unmarshal(data, &varEnvironmentActionRequest)
-
 	if err != nil {
 		return err
 	}

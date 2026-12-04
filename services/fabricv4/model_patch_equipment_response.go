@@ -171,7 +171,6 @@ func (o *PatchEquipmentResponse) UnmarshalJSON(data []byte) (err error) {
 	varPatchEquipmentResponse := _PatchEquipmentResponse{}
 
 	err = json.Unmarshal(data, &varPatchEquipmentResponse)
-
 	if err != nil {
 		return err
 	}

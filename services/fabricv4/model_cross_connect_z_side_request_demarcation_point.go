@@ -282,7 +282,6 @@ func (o *CrossConnectZSideRequestDemarcationPoint) UnmarshalJSON(data []byte) (e
 	varCrossConnectZSideRequestDemarcationPoint := _CrossConnectZSideRequestDemarcationPoint{}
 
 	err = json.Unmarshal(data, &varCrossConnectZSideRequestDemarcationPoint)
-
 	if err != nil {
 		return err
 	}

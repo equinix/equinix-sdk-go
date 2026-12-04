@@ -168,7 +168,6 @@ func (o *InternetAccessConnectionDirectRequest) UnmarshalJSON(data []byte) (err 
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -182,7 +181,6 @@ func (o *InternetAccessConnectionDirectRequest) UnmarshalJSON(data []byte) (err 
 	varInternetAccessConnectionDirectRequest := _InternetAccessConnectionDirectRequest{}
 
 	err = json.Unmarshal(data, &varInternetAccessConnectionDirectRequest)
-
 	if err != nil {
 		return err
 	}

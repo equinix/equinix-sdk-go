@@ -132,7 +132,6 @@ func (o *PortOrderSignature) UnmarshalJSON(data []byte) (err error) {
 	varPortOrderSignature := _PortOrderSignature{}
 
 	err = json.Unmarshal(data, &varPortOrderSignature)
-
 	if err != nil {
 		return err
 	}

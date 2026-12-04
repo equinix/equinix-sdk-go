@@ -456,7 +456,6 @@ func (o *AppDomainAttachedAppLink) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -470,7 +469,6 @@ func (o *AppDomainAttachedAppLink) UnmarshalJSON(data []byte) (err error) {
 	varAppDomainAttachedAppLink := _AppDomainAttachedAppLink{}
 
 	err = json.Unmarshal(data, &varAppDomainAttachedAppLink)
-
 	if err != nil {
 		return err
 	}

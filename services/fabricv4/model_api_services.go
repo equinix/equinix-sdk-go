@@ -171,7 +171,6 @@ func (o *ApiServices) UnmarshalJSON(data []byte) (err error) {
 	varApiServices := _ApiServices{}
 
 	err = json.Unmarshal(data, &varApiServices)
-
 	if err != nil {
 		return err
 	}

@@ -140,7 +140,6 @@ func (o *ServiceProfileSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varServiceProfileSortCriteria := _ServiceProfileSortCriteria{}
 
 	err = json.Unmarshal(data, &varServiceProfileSortCriteria)
-
 	if err != nil {
 		return err
 	}

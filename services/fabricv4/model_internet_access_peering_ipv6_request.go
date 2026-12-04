@@ -134,7 +134,6 @@ func (o *InternetAccessPeeringIpv6Request) UnmarshalJSON(data []byte) (err error
 	varInternetAccessPeeringIpv6Request := _InternetAccessPeeringIpv6Request{}
 
 	err = json.Unmarshal(data, &varInternetAccessPeeringIpv6Request)
-
 	if err != nil {
 		return err
 	}

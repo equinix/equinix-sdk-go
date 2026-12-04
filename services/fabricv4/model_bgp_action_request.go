@@ -95,7 +95,6 @@ func (o *BGPActionRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *BGPActionRequest) UnmarshalJSON(data []byte) (err error) {
 	varBGPActionRequest := _BGPActionRequest{}
 
 	err = json.Unmarshal(data, &varBGPActionRequest)
-
 	if err != nil {
 		return err
 	}

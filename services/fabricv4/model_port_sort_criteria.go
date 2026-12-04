@@ -140,7 +140,6 @@ func (o *PortSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varPortSortCriteria := _PortSortCriteria{}
 
 	err = json.Unmarshal(data, &varPortSortCriteria)
-
 	if err != nil {
 		return err
 	}

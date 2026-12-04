@@ -132,7 +132,6 @@ func (o *CompanyMetro) UnmarshalJSON(data []byte) (err error) {
 	varCompanyMetro := _CompanyMetro{}
 
 	err = json.Unmarshal(data, &varCompanyMetro)
-
 	if err != nil {
 		return err
 	}

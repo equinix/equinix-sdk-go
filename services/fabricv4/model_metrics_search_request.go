@@ -131,7 +131,6 @@ func (o *MetricsSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -145,7 +144,6 @@ func (o *MetricsSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varMetricsSearchRequest := _MetricsSearchRequest{}
 
 	err = json.Unmarshal(data, &varMetricsSearchRequest)
-
 	if err != nil {
 		return err
 	}

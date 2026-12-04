@@ -140,7 +140,6 @@ func (o *LoaActionSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varLoaActionSortCriteria := _LoaActionSortCriteria{}
 
 	err = json.Unmarshal(data, &varLoaActionSortCriteria)
-
 	if err != nil {
 		return err
 	}

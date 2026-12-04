@@ -141,7 +141,6 @@ func (o *AsnSearchSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varAsnSearchSortCriteria := _AsnSearchSortCriteria{}
 
 	err = json.Unmarshal(data, &varAsnSearchSortCriteria)
-
 	if err != nil {
 		return err
 	}

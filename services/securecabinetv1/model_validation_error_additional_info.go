@@ -239,7 +239,6 @@ func (o *ValidationErrorAdditionalInfo) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -253,7 +252,6 @@ func (o *ValidationErrorAdditionalInfo) UnmarshalJSON(data []byte) (err error) {
 	varValidationErrorAdditionalInfo := _ValidationErrorAdditionalInfo{}
 
 	err = json.Unmarshal(data, &varValidationErrorAdditionalInfo)
-
 	if err != nil {
 		return err
 	}

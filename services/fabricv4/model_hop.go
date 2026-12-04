@@ -132,7 +132,6 @@ func (o *Hop) UnmarshalJSON(data []byte) (err error) {
 	varHop := _Hop{}
 
 	err = json.Unmarshal(data, &varHop)
-
 	if err != nil {
 		return err
 	}

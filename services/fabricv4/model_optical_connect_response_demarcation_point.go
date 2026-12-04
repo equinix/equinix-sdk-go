@@ -281,7 +281,6 @@ func (o *OpticalConnectResponseDemarcationPoint) UnmarshalJSON(data []byte) (err
 	varOpticalConnectResponseDemarcationPoint := _OpticalConnectResponseDemarcationPoint{}
 
 	err = json.Unmarshal(data, &varOpticalConnectResponseDemarcationPoint)
-
 	if err != nil {
 		return err
 	}
