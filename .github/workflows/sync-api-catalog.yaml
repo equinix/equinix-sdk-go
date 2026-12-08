@@ -127,6 +127,10 @@ jobs:
           make service="${API_NAME}" generate
           git add "services/${API_NAME}"
           git diff --cached --quiet || git commit -m "sync: generate ${API_NAME} client"
+      - name: Build examples
+        id: examples
+        if: ${{ always() && steps.generate.outcome == 'success' }}
+        run: make service="${API_NAME}" build-examples
       - name: Create Pull Request
         id: cpr
         if: ${{ always() && steps.fetch.conclusion == 'success' }}
@@ -149,7 +153,7 @@ jobs:
 
             Triggered by [workflow run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
           delete-branch: true
-          draft: ${{ steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure' }}
+          draft: ${{ steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure' || steps.examples.outcome == 'failure' }}
       - name: Comment for failed patch
         if: ${{ always() && steps.patch.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
