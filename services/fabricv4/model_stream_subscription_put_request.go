@@ -334,7 +334,6 @@ func (o *StreamSubscriptionPutRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -348,7 +347,6 @@ func (o *StreamSubscriptionPutRequest) UnmarshalJSON(data []byte) (err error) {
 	varStreamSubscriptionPutRequest := _StreamSubscriptionPutRequest{}
 
 	err = json.Unmarshal(data, &varStreamSubscriptionPutRequest)
-
 	if err != nil {
 		return err
 	}

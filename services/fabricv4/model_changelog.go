@@ -505,7 +505,6 @@ func (o *Changelog) UnmarshalJSON(data []byte) (err error) {
 	varChangelog := _Changelog{}
 
 	err = json.Unmarshal(data, &varChangelog)
-
 	if err != nil {
 		return err
 	}

@@ -240,7 +240,6 @@ func (o *OutputStructuredPingResponseItem) UnmarshalJSON(data []byte) (err error
 	varOutputStructuredPingResponseItem := _OutputStructuredPingResponseItem{}
 
 	err = json.Unmarshal(data, &varOutputStructuredPingResponseItem)
-
 	if err != nil {
 		return err
 	}

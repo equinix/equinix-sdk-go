@@ -211,7 +211,7 @@ lint:
 	${GOLANGCI_LINT} run -v
 
 fmt:
-	${GO_CMD} go run mvdan.cc/gofumpt@v0.3.1 -l -w .
+	${GOLANGCI_LINT} fmt -v
 
 stage:
 	test -d .git && git add --intent-to-add .

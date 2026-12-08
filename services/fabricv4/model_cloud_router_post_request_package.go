@@ -168,7 +168,6 @@ func (o *CloudRouterPostRequestPackage) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -182,7 +181,6 @@ func (o *CloudRouterPostRequestPackage) UnmarshalJSON(data []byte) (err error) {
 	varCloudRouterPostRequestPackage := _CloudRouterPostRequestPackage{}
 
 	err = json.Unmarshal(data, &varCloudRouterPostRequestPackage)
-
 	if err != nil {
 		return err
 	}

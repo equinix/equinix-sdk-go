@@ -360,7 +360,6 @@ func (o *PortDemarcationPoint) UnmarshalJSON(data []byte) (err error) {
 	varPortDemarcationPoint := _PortDemarcationPoint{}
 
 	err = json.Unmarshal(data, &varPortDemarcationPoint)
-
 	if err != nil {
 		return err
 	}

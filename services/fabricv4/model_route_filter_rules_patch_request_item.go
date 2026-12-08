@@ -158,7 +158,6 @@ func (o *RouteFilterRulesPatchRequestItem) UnmarshalJSON(data []byte) (err error
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -172,7 +171,6 @@ func (o *RouteFilterRulesPatchRequestItem) UnmarshalJSON(data []byte) (err error
 	varRouteFilterRulesPatchRequestItem := _RouteFilterRulesPatchRequestItem{}
 
 	err = json.Unmarshal(data, &varRouteFilterRulesPatchRequestItem)
-
 	if err != nil {
 		return err
 	}

@@ -508,7 +508,6 @@ func (o *SimplifiedAccount) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedAccount := _SimplifiedAccount{}
 
 	err = json.Unmarshal(data, &varSimplifiedAccount)
-
 	if err != nil {
 		return err
 	}

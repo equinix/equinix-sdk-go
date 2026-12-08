@@ -132,7 +132,6 @@ func (o *CompanyProfileContact) UnmarshalJSON(data []byte) (err error) {
 	varCompanyProfileContact := _CompanyProfileContact{}
 
 	err = json.Unmarshal(data, &varCompanyProfileContact)
-
 	if err != nil {
 		return err
 	}

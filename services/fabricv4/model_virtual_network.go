@@ -134,7 +134,6 @@ func (o *VirtualNetwork) UnmarshalJSON(data []byte) (err error) {
 	varVirtualNetwork := _VirtualNetwork{}
 
 	err = json.Unmarshal(data, &varVirtualNetwork)
-
 	if err != nil {
 		return err
 	}

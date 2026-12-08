@@ -170,7 +170,6 @@ func (o *TimeServiceSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varTimeServiceSimpleExpression := _TimeServiceSimpleExpression{}
 
 	err = json.Unmarshal(data, &varTimeServiceSimpleExpression)
-
 	if err != nil {
 		return err
 	}

@@ -98,7 +98,6 @@ func (o *CustomerRoute) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -112,7 +111,6 @@ func (o *CustomerRoute) UnmarshalJSON(data []byte) (err error) {
 	varCustomerRoute := _CustomerRoute{}
 
 	err = json.Unmarshal(data, &varCustomerRoute)
-
 	if err != nil {
 		return err
 	}

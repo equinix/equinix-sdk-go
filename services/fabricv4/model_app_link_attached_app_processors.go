@@ -133,7 +133,6 @@ func (o *AppLinkAttachedAppProcessors) UnmarshalJSON(data []byte) (err error) {
 	varAppLinkAttachedAppProcessors := _AppLinkAttachedAppProcessors{}
 
 	err = json.Unmarshal(data, &varAppLinkAttachedAppProcessors)
-
 	if err != nil {
 		return err
 	}

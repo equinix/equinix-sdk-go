@@ -168,7 +168,6 @@ func (o *CrossConnectScheduleSearchRequest) UnmarshalJSON(data []byte) (err erro
 	varCrossConnectScheduleSearchRequest := _CrossConnectScheduleSearchRequest{}
 
 	err = json.Unmarshal(data, &varCrossConnectScheduleSearchRequest)
-
 	if err != nil {
 		return err
 	}

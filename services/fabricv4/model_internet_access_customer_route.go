@@ -96,7 +96,6 @@ func (o *InternetAccessCustomerRoute) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessCustomerRoute := _InternetAccessCustomerRoute{}
 
 	err = json.Unmarshal(data, &varInternetAccessCustomerRoute)
-
 	if err != nil {
 		return err
 	}

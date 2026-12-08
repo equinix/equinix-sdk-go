@@ -240,7 +240,6 @@ func (o *HopProbesInner) UnmarshalJSON(data []byte) (err error) {
 	varHopProbesInner := _HopProbesInner{}
 
 	err = json.Unmarshal(data, &varHopProbesInner)
-
 	if err != nil {
 		return err
 	}

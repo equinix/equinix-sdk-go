@@ -96,7 +96,6 @@ func (o *InternetAccessConnectionBgpRequest) UnmarshalJSON(data []byte) (err err
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *InternetAccessConnectionBgpRequest) UnmarshalJSON(data []byte) (err err
 	varInternetAccessConnectionBgpRequest := _InternetAccessConnectionBgpRequest{}
 
 	err = json.Unmarshal(data, &varInternetAccessConnectionBgpRequest)
-
 	if err != nil {
 		return err
 	}

@@ -172,7 +172,6 @@ func (o *AuthenticationKey) UnmarshalJSON(data []byte) (err error) {
 	varAuthenticationKey := _AuthenticationKey{}
 
 	err = json.Unmarshal(data, &varAuthenticationKey)
-
 	if err != nil {
 		return err
 	}

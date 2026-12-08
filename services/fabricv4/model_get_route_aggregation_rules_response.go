@@ -133,7 +133,6 @@ func (o *GetRouteAggregationRulesResponse) UnmarshalJSON(data []byte) (err error
 	varGetRouteAggregationRulesResponse := _GetRouteAggregationRulesResponse{}
 
 	err = json.Unmarshal(data, &varGetRouteAggregationRulesResponse)
-
 	if err != nil {
 		return err
 	}

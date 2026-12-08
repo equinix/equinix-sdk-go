@@ -131,7 +131,6 @@ func (o *RoutingProtocolBFD) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -145,7 +144,6 @@ func (o *RoutingProtocolBFD) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocolBFD := _RoutingProtocolBFD{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolBFD)
-
 	if err != nil {
 		return err
 	}

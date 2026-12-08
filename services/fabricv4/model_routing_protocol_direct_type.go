@@ -203,7 +203,6 @@ func (o *RoutingProtocolDirectType) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -217,7 +216,6 @@ func (o *RoutingProtocolDirectType) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocolDirectType := _RoutingProtocolDirectType{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolDirectType)
-
 	if err != nil {
 		return err
 	}

@@ -319,7 +319,6 @@ func (o *Address) UnmarshalJSON(data []byte) (err error) {
 	varAddress := _Address{}
 
 	err = json.Unmarshal(data, &varAddress)
-
 	if err != nil {
 		return err
 	}

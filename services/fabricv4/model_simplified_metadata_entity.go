@@ -429,7 +429,6 @@ func (o *SimplifiedMetadataEntity) UnmarshalJSON(data []byte) (err error) {
 	varSimplifiedMetadataEntity := _SimplifiedMetadataEntity{}
 
 	err = json.Unmarshal(data, &varSimplifiedMetadataEntity)
-
 	if err != nil {
 		return err
 	}

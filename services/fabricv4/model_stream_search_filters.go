@@ -95,7 +95,6 @@ func (o *StreamSearchFilters) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *StreamSearchFilters) UnmarshalJSON(data []byte) (err error) {
 	varStreamSearchFilters := _StreamSearchFilters{}
 
 	err = json.Unmarshal(data, &varStreamSearchFilters)
-
 	if err != nil {
 		return err
 	}

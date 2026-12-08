@@ -168,7 +168,6 @@ func (o *CloudRouterRouteAggregationsSearchBase) UnmarshalJSON(data []byte) (err
 	varCloudRouterRouteAggregationsSearchBase := _CloudRouterRouteAggregationsSearchBase{}
 
 	err = json.Unmarshal(data, &varCloudRouterRouteAggregationsSearchBase)
-
 	if err != nil {
 		return err
 	}

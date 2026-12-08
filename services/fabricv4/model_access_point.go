@@ -894,7 +894,6 @@ func (o *AccessPoint) UnmarshalJSON(data []byte) (err error) {
 	varAccessPoint := _AccessPoint{}
 
 	err = json.Unmarshal(data, &varAccessPoint)
-
 	if err != nil {
 		return err
 	}

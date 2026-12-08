@@ -96,7 +96,6 @@ func (o *FabricCloudRouterPackages) UnmarshalJSON(data []byte) (err error) {
 	varFabricCloudRouterPackages := _FabricCloudRouterPackages{}
 
 	err = json.Unmarshal(data, &varFabricCloudRouterPackages)
-
 	if err != nil {
 		return err
 	}

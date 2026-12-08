@@ -135,7 +135,6 @@ func (o *Link) UnmarshalJSON(data []byte) (err error) {
 	varLink := _Link{}
 
 	err = json.Unmarshal(data, &varLink)
-
 	if err != nil {
 		return err
 	}

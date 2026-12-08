@@ -133,7 +133,6 @@ func (o *OpticalConnectRedundancy) UnmarshalJSON(data []byte) (err error) {
 	varOpticalConnectRedundancy := _OpticalConnectRedundancy{}
 
 	err = json.Unmarshal(data, &varOpticalConnectRedundancy)
-
 	if err != nil {
 		return err
 	}

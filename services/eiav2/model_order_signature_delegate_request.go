@@ -171,7 +171,6 @@ func (o *OrderSignatureDelegateRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -185,7 +184,6 @@ func (o *OrderSignatureDelegateRequest) UnmarshalJSON(data []byte) (err error) {
 	varOrderSignatureDelegateRequest := _OrderSignatureDelegateRequest{}
 
 	err = json.Unmarshal(data, &varOrderSignatureDelegateRequest)
-
 	if err != nil {
 		return err
 	}

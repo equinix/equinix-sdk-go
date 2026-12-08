@@ -245,7 +245,6 @@ func (o *ActivationKeyDetails) UnmarshalJSON(data []byte) (err error) {
 	varActivationKeyDetails := _ActivationKeyDetails{}
 
 	err = json.Unmarshal(data, &varActivationKeyDetails)
-
 	if err != nil {
 		return err
 	}

@@ -96,7 +96,6 @@ func (o *CrossConnectResponseAllowedActionsInner) UnmarshalJSON(data []byte) (er
 	varCrossConnectResponseAllowedActionsInner := _CrossConnectResponseAllowedActionsInner{}
 
 	err = json.Unmarshal(data, &varCrossConnectResponseAllowedActionsInner)
-
 	if err != nil {
 		return err
 	}

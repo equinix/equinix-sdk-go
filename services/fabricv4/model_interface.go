@@ -244,7 +244,6 @@ func (o *Interface) UnmarshalJSON(data []byte) (err error) {
 	varInterface := _Interface{}
 
 	err = json.Unmarshal(data, &varInterface)
-
 	if err != nil {
 		return err
 	}

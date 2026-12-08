@@ -137,7 +137,6 @@ func (o *Attachment) UnmarshalJSON(data []byte) (err error) {
 	varAttachment := _Attachment{}
 
 	err = json.Unmarshal(data, &varAttachment)
-
 	if err != nil {
 		return err
 	}

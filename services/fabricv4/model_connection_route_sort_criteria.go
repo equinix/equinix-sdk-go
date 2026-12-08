@@ -140,7 +140,6 @@ func (o *ConnectionRouteSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varConnectionRouteSortCriteria := _ConnectionRouteSortCriteria{}
 
 	err = json.Unmarshal(data, &varConnectionRouteSortCriteria)
-
 	if err != nil {
 		return err
 	}

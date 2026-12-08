@@ -99,7 +99,6 @@ func (o *CustomerBillingAccount) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -113,7 +112,6 @@ func (o *CustomerBillingAccount) UnmarshalJSON(data []byte) (err error) {
 	varCustomerBillingAccount := _CustomerBillingAccount{}
 
 	err = json.Unmarshal(data, &varCustomerBillingAccount)
-
 	if err != nil {
 		return err
 	}

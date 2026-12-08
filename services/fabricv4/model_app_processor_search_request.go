@@ -168,7 +168,6 @@ func (o *AppProcessorSearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varAppProcessorSearchRequest := _AppProcessorSearchRequest{}
 
 	err = json.Unmarshal(data, &varAppProcessorSearchRequest)
-
 	if err != nil {
 		return err
 	}

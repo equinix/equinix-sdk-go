@@ -132,7 +132,6 @@ func (o *RouteFilterRulesChangeDataResponse) UnmarshalJSON(data []byte) (err err
 	varRouteFilterRulesChangeDataResponse := _RouteFilterRulesChangeDataResponse{}
 
 	err = json.Unmarshal(data, &varRouteFilterRulesChangeDataResponse)
-
 	if err != nil {
 		return err
 	}

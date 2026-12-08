@@ -96,7 +96,6 @@ func (o *RouteAggregationRuleOrExpression) UnmarshalJSON(data []byte) (err error
 	varRouteAggregationRuleOrExpression := _RouteAggregationRuleOrExpression{}
 
 	err = json.Unmarshal(data, &varRouteAggregationRuleOrExpression)
-
 	if err != nil {
 		return err
 	}

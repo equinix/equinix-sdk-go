@@ -10,4 +10,7 @@ linters:
   - unused
 formatters:
   enable:
+  - gofumpt
   - goimports
+  exclusions:
+    generated: disable

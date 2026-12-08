@@ -100,7 +100,6 @@ func (o *ConnectivitySource) UnmarshalJSON(data []byte) (err error) {
 	varConnectivitySource := _ConnectivitySource{}
 
 	err = json.Unmarshal(data, &varConnectivitySource)
-
 	if err != nil {
 		return err
 	}

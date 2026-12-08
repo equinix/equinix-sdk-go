@@ -140,7 +140,6 @@ func (o *RouteFilterRuleSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varRouteFilterRuleSortCriteria := _RouteFilterRuleSortCriteria{}
 
 	err = json.Unmarshal(data, &varRouteFilterRuleSortCriteria)
-
 	if err != nil {
 		return err
 	}

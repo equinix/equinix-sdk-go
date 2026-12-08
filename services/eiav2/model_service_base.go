@@ -294,7 +294,6 @@ func (o *ServiceBase) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -308,7 +307,6 @@ func (o *ServiceBase) UnmarshalJSON(data []byte) (err error) {
 	varServiceBase := _ServiceBase{}
 
 	err = json.Unmarshal(data, &varServiceBase)
-
 	if err != nil {
 		return err
 	}

@@ -170,7 +170,6 @@ func (o *AppServiceAttachedAppSubscriptionSimpleExpression) UnmarshalJSON(data [
 	varAppServiceAttachedAppSubscriptionSimpleExpression := _AppServiceAttachedAppSubscriptionSimpleExpression{}
 
 	err = json.Unmarshal(data, &varAppServiceAttachedAppSubscriptionSimpleExpression)
-
 	if err != nil {
 		return err
 	}

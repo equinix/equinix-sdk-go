@@ -308,7 +308,6 @@ func (o *CloudRouterChange) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -322,7 +321,6 @@ func (o *CloudRouterChange) UnmarshalJSON(data []byte) (err error) {
 	varCloudRouterChange := _CloudRouterChange{}
 
 	err = json.Unmarshal(data, &varCloudRouterChange)
-
 	if err != nil {
 		return err
 	}

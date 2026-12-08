@@ -168,7 +168,6 @@ func (o *LoaSimpleExpression) UnmarshalJSON(data []byte) (err error) {
 	varLoaSimpleExpression := _LoaSimpleExpression{}
 
 	err = json.Unmarshal(data, &varLoaSimpleExpression)
-
 	if err != nil {
 		return err
 	}

@@ -140,7 +140,6 @@ func (o *SortCriteriaResponse) UnmarshalJSON(data []byte) (err error) {
 	varSortCriteriaResponse := _SortCriteriaResponse{}
 
 	err = json.Unmarshal(data, &varSortCriteriaResponse)
-
 	if err != nil {
 		return err
 	}

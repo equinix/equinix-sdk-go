@@ -293,7 +293,6 @@ func (o *ShipmentUnpackRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -307,7 +306,6 @@ func (o *ShipmentUnpackRequest) UnmarshalJSON(data []byte) (err error) {
 	varShipmentUnpackRequest := _ShipmentUnpackRequest{}
 
 	err = json.Unmarshal(data, &varShipmentUnpackRequest)
-
 	if err != nil {
 		return err
 	}

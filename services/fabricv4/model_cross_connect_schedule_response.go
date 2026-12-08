@@ -501,7 +501,6 @@ func (o *CrossConnectScheduleResponse) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectScheduleResponse := _CrossConnectScheduleResponse{}
 
 	err = json.Unmarshal(data, &varCrossConnectScheduleResponse)
-
 	if err != nil {
 		return err
 	}

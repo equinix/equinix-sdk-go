@@ -388,7 +388,6 @@ func (o *PtpAdvanceConfiguration) UnmarshalJSON(data []byte) (err error) {
 	varPtpAdvanceConfiguration := _PtpAdvanceConfiguration{}
 
 	err = json.Unmarshal(data, &varPtpAdvanceConfiguration)
-
 	if err != nil {
 		return err
 	}

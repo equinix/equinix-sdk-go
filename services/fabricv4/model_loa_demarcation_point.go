@@ -281,7 +281,6 @@ func (o *LoaDemarcationPoint) UnmarshalJSON(data []byte) (err error) {
 	varLoaDemarcationPoint := _LoaDemarcationPoint{}
 
 	err = json.Unmarshal(data, &varLoaDemarcationPoint)
-
 	if err != nil {
 		return err
 	}

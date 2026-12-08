@@ -271,7 +271,6 @@ func (o *AppServiceChange) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -285,7 +284,6 @@ func (o *AppServiceChange) UnmarshalJSON(data []byte) (err error) {
 	varAppServiceChange := _AppServiceChange{}
 
 	err = json.Unmarshal(data, &varAppServiceChange)
-
 	if err != nil {
 		return err
 	}

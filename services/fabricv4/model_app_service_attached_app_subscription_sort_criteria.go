@@ -141,7 +141,6 @@ func (o *AppServiceAttachedAppSubscriptionSortCriteria) UnmarshalJSON(data []byt
 	varAppServiceAttachedAppSubscriptionSortCriteria := _AppServiceAttachedAppSubscriptionSortCriteria{}
 
 	err = json.Unmarshal(data, &varAppServiceAttachedAppSubscriptionSortCriteria)
-
 	if err != nil {
 		return err
 	}

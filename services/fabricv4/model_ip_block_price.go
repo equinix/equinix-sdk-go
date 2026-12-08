@@ -205,7 +205,6 @@ func (o *IpBlockPrice) UnmarshalJSON(data []byte) (err error) {
 	varIpBlockPrice := _IpBlockPrice{}
 
 	err = json.Unmarshal(data, &varIpBlockPrice)
-
 	if err != nil {
 		return err
 	}

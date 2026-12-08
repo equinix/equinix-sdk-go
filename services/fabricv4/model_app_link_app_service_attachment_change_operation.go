@@ -156,7 +156,6 @@ func (o *AppLinkAppServiceAttachmentChangeOperation) UnmarshalJSON(data []byte) 
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -170,7 +169,6 @@ func (o *AppLinkAppServiceAttachmentChangeOperation) UnmarshalJSON(data []byte) 
 	varAppLinkAppServiceAttachmentChangeOperation := _AppLinkAppServiceAttachmentChangeOperation{}
 
 	err = json.Unmarshal(data, &varAppLinkAppServiceAttachmentChangeOperation)
-
 	if err != nil {
 		return err
 	}

@@ -282,7 +282,6 @@ func (o *CrossConnectASideDemarcationPoint) UnmarshalJSON(data []byte) (err erro
 	varCrossConnectASideDemarcationPoint := _CrossConnectASideDemarcationPoint{}
 
 	err = json.Unmarshal(data, &varCrossConnectASideDemarcationPoint)
-
 	if err != nil {
 		return err
 	}

@@ -318,7 +318,6 @@ func (o *StreamSearchAsset) UnmarshalJSON(data []byte) (err error) {
 	varStreamSearchAsset := _StreamSearchAsset{}
 
 	err = json.Unmarshal(data, &varStreamSearchAsset)
-
 	if err != nil {
 		return err
 	}

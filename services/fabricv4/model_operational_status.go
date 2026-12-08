@@ -97,7 +97,6 @@ func (o *OperationalStatus) UnmarshalJSON(data []byte) (err error) {
 	varOperationalStatus := _OperationalStatus{}
 
 	err = json.Unmarshal(data, &varOperationalStatus)
-
 	if err != nil {
 		return err
 	}

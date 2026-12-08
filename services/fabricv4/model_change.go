@@ -308,7 +308,6 @@ func (o *Change) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -322,7 +321,6 @@ func (o *Change) UnmarshalJSON(data []byte) (err error) {
 	varChange := _Change{}
 
 	err = json.Unmarshal(data, &varChange)
-
 	if err != nil {
 		return err
 	}

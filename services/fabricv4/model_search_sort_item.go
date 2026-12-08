@@ -123,7 +123,6 @@ func (o *SearchSortItem) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -137,7 +136,6 @@ func (o *SearchSortItem) UnmarshalJSON(data []byte) (err error) {
 	varSearchSortItem := _SearchSortItem{}
 
 	err = json.Unmarshal(data, &varSearchSortItem)
-
 	if err != nil {
 		return err
 	}

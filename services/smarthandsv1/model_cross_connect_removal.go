@@ -289,7 +289,6 @@ func (o *CrossConnectRemoval) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -303,7 +302,6 @@ func (o *CrossConnectRemoval) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectRemoval := _CrossConnectRemoval{}
 
 	err = json.Unmarshal(data, &varCrossConnectRemoval)
-
 	if err != nil {
 		return err
 	}

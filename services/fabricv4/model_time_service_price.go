@@ -168,7 +168,6 @@ func (o *TimeServicePrice) UnmarshalJSON(data []byte) (err error) {
 	varTimeServicePrice := _TimeServicePrice{}
 
 	err = json.Unmarshal(data, &varTimeServicePrice)
-
 	if err != nil {
 		return err
 	}

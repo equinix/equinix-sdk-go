@@ -439,7 +439,6 @@ func (o *OrderChangeLog) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -453,7 +452,6 @@ func (o *OrderChangeLog) UnmarshalJSON(data []byte) (err error) {
 	varOrderChangeLog := _OrderChangeLog{}
 
 	err = json.Unmarshal(data, &varOrderChangeLog)
-
 	if err != nil {
 		return err
 	}

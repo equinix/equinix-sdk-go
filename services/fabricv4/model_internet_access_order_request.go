@@ -204,7 +204,6 @@ func (o *InternetAccessOrderRequest) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessOrderRequest := _InternetAccessOrderRequest{}
 
 	err = json.Unmarshal(data, &varInternetAccessOrderRequest)
-
 	if err != nil {
 		return err
 	}

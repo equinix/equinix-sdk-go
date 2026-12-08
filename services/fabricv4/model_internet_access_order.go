@@ -360,7 +360,6 @@ func (o *InternetAccessOrder) UnmarshalJSON(data []byte) (err error) {
 	varInternetAccessOrder := _InternetAccessOrder{}
 
 	err = json.Unmarshal(data, &varInternetAccessOrder)
-
 	if err != nil {
 		return err
 	}

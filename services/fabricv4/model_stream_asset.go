@@ -243,7 +243,6 @@ func (o *StreamAsset) UnmarshalJSON(data []byte) (err error) {
 	varStreamAsset := _StreamAsset{}
 
 	err = json.Unmarshal(data, &varStreamAsset)
-
 	if err != nil {
 		return err
 	}

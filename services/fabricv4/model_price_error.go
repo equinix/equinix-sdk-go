@@ -267,7 +267,6 @@ func (o *PriceError) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -281,7 +280,6 @@ func (o *PriceError) UnmarshalJSON(data []byte) (err error) {
 	varPriceError := _PriceError{}
 
 	err = json.Unmarshal(data, &varPriceError)
-
 	if err != nil {
 		return err
 	}

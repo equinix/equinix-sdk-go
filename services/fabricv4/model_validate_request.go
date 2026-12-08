@@ -96,7 +96,6 @@ func (o *ValidateRequest) UnmarshalJSON(data []byte) (err error) {
 	varValidateRequest := _ValidateRequest{}
 
 	err = json.Unmarshal(data, &varValidateRequest)
-
 	if err != nil {
 		return err
 	}

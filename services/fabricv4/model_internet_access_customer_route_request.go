@@ -95,7 +95,6 @@ func (o *InternetAccessCustomerRouteRequest) UnmarshalJSON(data []byte) (err err
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,6 @@ func (o *InternetAccessCustomerRouteRequest) UnmarshalJSON(data []byte) (err err
 	varInternetAccessCustomerRouteRequest := _InternetAccessCustomerRouteRequest{}
 
 	err = json.Unmarshal(data, &varInternetAccessCustomerRouteRequest)
-
 	if err != nil {
 		return err
 	}

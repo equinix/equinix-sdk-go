@@ -154,7 +154,6 @@ func (o *PatchEquipmentRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -168,7 +167,6 @@ func (o *PatchEquipmentRequest) UnmarshalJSON(data []byte) (err error) {
 	varPatchEquipmentRequest := _PatchEquipmentRequest{}
 
 	err = json.Unmarshal(data, &varPatchEquipmentRequest)
-
 	if err != nil {
 		return err
 	}

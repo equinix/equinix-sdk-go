@@ -134,7 +134,6 @@ func (o *GeoCoordinates) UnmarshalJSON(data []byte) (err error) {
 	varGeoCoordinates := _GeoCoordinates{}
 
 	err = json.Unmarshal(data, &varGeoCoordinates)
-
 	if err != nil {
 		return err
 	}

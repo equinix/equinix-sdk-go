@@ -135,7 +135,6 @@ func (o *GenericError) UnmarshalJSON(data []byte) (err error) {
 	varGenericError := _GenericError{}
 
 	err = json.Unmarshal(data, &varGenericError)
-
 	if err != nil {
 		return err
 	}

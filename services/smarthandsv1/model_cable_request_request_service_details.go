@@ -236,7 +236,6 @@ func (o *CableRequestRequestServiceDetails) UnmarshalJSON(data []byte) (err erro
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -250,7 +249,6 @@ func (o *CableRequestRequestServiceDetails) UnmarshalJSON(data []byte) (err erro
 	varCableRequestRequestServiceDetails := _CableRequestRequestServiceDetails{}
 
 	err = json.Unmarshal(data, &varCableRequestRequestServiceDetails)
-
 	if err != nil {
 		return err
 	}

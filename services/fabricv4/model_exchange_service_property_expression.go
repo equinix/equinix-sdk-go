@@ -151,7 +151,6 @@ func (o *ExchangeServicePropertyExpression) UnmarshalJSON(data []byte) (err erro
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -165,7 +164,6 @@ func (o *ExchangeServicePropertyExpression) UnmarshalJSON(data []byte) (err erro
 	varExchangeServicePropertyExpression := _ExchangeServicePropertyExpression{}
 
 	err = json.Unmarshal(data, &varExchangeServicePropertyExpression)
-
 	if err != nil {
 		return err
 	}

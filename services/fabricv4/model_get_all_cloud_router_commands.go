@@ -132,7 +132,6 @@ func (o *GetAllCloudRouterCommands) UnmarshalJSON(data []byte) (err error) {
 	varGetAllCloudRouterCommands := _GetAllCloudRouterCommands{}
 
 	err = json.Unmarshal(data, &varGetAllCloudRouterCommands)
-
 	if err != nil {
 		return err
 	}

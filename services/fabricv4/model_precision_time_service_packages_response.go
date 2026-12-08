@@ -133,7 +133,6 @@ func (o *PrecisionTimeServicePackagesResponse) UnmarshalJSON(data []byte) (err e
 	varPrecisionTimeServicePackagesResponse := _PrecisionTimeServicePackagesResponse{}
 
 	err = json.Unmarshal(data, &varPrecisionTimeServicePackagesResponse)
-
 	if err != nil {
 		return err
 	}

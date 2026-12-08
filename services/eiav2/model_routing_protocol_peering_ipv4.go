@@ -299,7 +299,6 @@ func (o *RoutingProtocolPeeringIpv4) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -313,7 +312,6 @@ func (o *RoutingProtocolPeeringIpv4) UnmarshalJSON(data []byte) (err error) {
 	varRoutingProtocolPeeringIpv4 := _RoutingProtocolPeeringIpv4{}
 
 	err = json.Unmarshal(data, &varRoutingProtocolPeeringIpv4)
-
 	if err != nil {
 		return err
 	}

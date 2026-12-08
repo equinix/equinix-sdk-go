@@ -96,7 +96,6 @@ func (o *CreateLoaNote) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *CreateLoaNote) UnmarshalJSON(data []byte) (err error) {
 	varCreateLoaNote := _CreateLoaNote{}
 
 	err = json.Unmarshal(data, &varCreateLoaNote)
-
 	if err != nil {
 		return err
 	}

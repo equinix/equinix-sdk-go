@@ -167,7 +167,6 @@ func (o *PortV4SearchRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -181,7 +180,6 @@ func (o *PortV4SearchRequest) UnmarshalJSON(data []byte) (err error) {
 	varPortV4SearchRequest := _PortV4SearchRequest{}
 
 	err = json.Unmarshal(data, &varPortV4SearchRequest)
-
 	if err != nil {
 		return err
 	}

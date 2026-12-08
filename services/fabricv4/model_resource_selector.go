@@ -96,7 +96,6 @@ func (o *ResourceSelector) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -110,7 +109,6 @@ func (o *ResourceSelector) UnmarshalJSON(data []byte) (err error) {
 	varResourceSelector := _ResourceSelector{}
 
 	err = json.Unmarshal(data, &varResourceSelector)
-
 	if err != nil {
 		return err
 	}

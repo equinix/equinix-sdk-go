@@ -250,7 +250,6 @@ func (o *CageDetails) UnmarshalJSON(data []byte) (err error) {
 	varCageDetails := _CageDetails{}
 
 	err = json.Unmarshal(data, &varCageDetails)
-
 	if err != nil {
 		return err
 	}

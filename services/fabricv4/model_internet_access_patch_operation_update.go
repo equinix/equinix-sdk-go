@@ -162,7 +162,6 @@ func (o *InternetAccessPatchOperationUpdate) UnmarshalJSON(data []byte) (err err
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -176,7 +175,6 @@ func (o *InternetAccessPatchOperationUpdate) UnmarshalJSON(data []byte) (err err
 	varInternetAccessPatchOperationUpdate := _InternetAccessPatchOperationUpdate{}
 
 	err = json.Unmarshal(data, &varInternetAccessPatchOperationUpdate)
-
 	if err != nil {
 		return err
 	}

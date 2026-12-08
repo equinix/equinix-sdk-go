@@ -133,7 +133,6 @@ func (o *GetRouteFilterGetConnectionsResponse) UnmarshalJSON(data []byte) (err e
 	varGetRouteFilterGetConnectionsResponse := _GetRouteFilterGetConnectionsResponse{}
 
 	err = json.Unmarshal(data, &varGetRouteFilterGetConnectionsResponse)
-
 	if err != nil {
 		return err
 	}

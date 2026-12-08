@@ -771,7 +771,6 @@ func (o *ServiceProfileRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -785,7 +784,6 @@ func (o *ServiceProfileRequest) UnmarshalJSON(data []byte) (err error) {
 	varServiceProfileRequest := _ServiceProfileRequest{}
 
 	err = json.Unmarshal(data, &varServiceProfileRequest)
-
 	if err != nil {
 		return err
 	}

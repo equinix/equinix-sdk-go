@@ -638,7 +638,6 @@ func (o *LinkProtocolResponse) UnmarshalJSON(data []byte) (err error) {
 	varLinkProtocolResponse := _LinkProtocolResponse{}
 
 	err = json.Unmarshal(data, &varLinkProtocolResponse)
-
 	if err != nil {
 		return err
 	}

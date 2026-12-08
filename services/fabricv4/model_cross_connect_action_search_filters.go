@@ -96,7 +96,6 @@ func (o *CrossConnectActionSearchFilters) UnmarshalJSON(data []byte) (err error)
 	varCrossConnectActionSearchFilters := _CrossConnectActionSearchFilters{}
 
 	err = json.Unmarshal(data, &varCrossConnectActionSearchFilters)
-
 	if err != nil {
 		return err
 	}

@@ -162,7 +162,6 @@ func (o *IbxLocationCagesInner) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -176,7 +175,6 @@ func (o *IbxLocationCagesInner) UnmarshalJSON(data []byte) (err error) {
 	varIbxLocationCagesInner := _IbxLocationCagesInner{}
 
 	err = json.Unmarshal(data, &varIbxLocationCagesInner)
-
 	if err != nil {
 		return err
 	}

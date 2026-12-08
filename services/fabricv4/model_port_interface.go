@@ -97,7 +97,6 @@ func (o *PortInterface) UnmarshalJSON(data []byte) (err error) {
 	varPortInterface := _PortInterface{}
 
 	err = json.Unmarshal(data, &varPortInterface)
-
 	if err != nil {
 		return err
 	}

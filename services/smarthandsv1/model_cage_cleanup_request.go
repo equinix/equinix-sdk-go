@@ -301,7 +301,6 @@ func (o *CageCleanupRequest) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -315,7 +314,6 @@ func (o *CageCleanupRequest) UnmarshalJSON(data []byte) (err error) {
 	varCageCleanupRequest := _CageCleanupRequest{}
 
 	err = json.Unmarshal(data, &varCageCleanupRequest)
-
 	if err != nil {
 		return err
 	}

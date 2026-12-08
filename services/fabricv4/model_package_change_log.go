@@ -133,7 +133,6 @@ func (o *PackageChangeLog) UnmarshalJSON(data []byte) (err error) {
 	varPackageChangeLog := _PackageChangeLog{}
 
 	err = json.Unmarshal(data, &varPackageChangeLog)
-
 	if err != nil {
 		return err
 	}

@@ -170,7 +170,6 @@ func (o *Md5) UnmarshalJSON(data []byte) (err error) {
 	varMd5 := _Md5{}
 
 	err = json.Unmarshal(data, &varMd5)
-
 	if err != nil {
 		return err
 	}

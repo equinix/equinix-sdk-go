@@ -208,7 +208,6 @@ func (o *ConnectedMetro) UnmarshalJSON(data []byte) (err error) {
 	varConnectedMetro := _ConnectedMetro{}
 
 	err = json.Unmarshal(data, &varConnectedMetro)
-
 	if err != nil {
 		return err
 	}

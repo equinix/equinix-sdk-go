@@ -168,7 +168,6 @@ func (o *AsnAssetService) UnmarshalJSON(data []byte) (err error) {
 	varAsnAssetService := _AsnAssetService{}
 
 	err = json.Unmarshal(data, &varAsnAssetService)
-
 	if err != nil {
 		return err
 	}

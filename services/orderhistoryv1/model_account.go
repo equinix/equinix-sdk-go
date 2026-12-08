@@ -128,7 +128,6 @@ func (o *Account) UnmarshalJSON(data []byte) (err error) {
 	allProperties := make(map[string]interface{})
 
 	err = json.Unmarshal(data, &allProperties)
-
 	if err != nil {
 		return err
 	}
@@ -142,7 +141,6 @@ func (o *Account) UnmarshalJSON(data []byte) (err error) {
 	varAccount := _Account{}
 
 	err = json.Unmarshal(data, &varAccount)
-
 	if err != nil {
 		return err
 	}

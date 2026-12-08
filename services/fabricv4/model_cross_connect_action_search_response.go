@@ -168,7 +168,6 @@ func (o *CrossConnectActionSearchResponse) UnmarshalJSON(data []byte) (err error
 	varCrossConnectActionSearchResponse := _CrossConnectActionSearchResponse{}
 
 	err = json.Unmarshal(data, &varCrossConnectActionSearchResponse)
-
 	if err != nil {
 		return err
 	}

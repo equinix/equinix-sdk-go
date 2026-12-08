@@ -140,7 +140,6 @@ func (o *CrossConnectSortCriteria) UnmarshalJSON(data []byte) (err error) {
 	varCrossConnectSortCriteria := _CrossConnectSortCriteria{}
 
 	err = json.Unmarshal(data, &varCrossConnectSortCriteria)
-
 	if err != nil {
 		return err
 	}
