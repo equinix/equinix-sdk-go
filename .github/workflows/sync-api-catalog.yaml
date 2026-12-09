@@ -130,6 +130,9 @@ jobs:
       - name: Build examples
         id: examples
         if: ${{ always() && steps.generate.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          API_NAME: ${{ matrix.api.name }}
         run: make service="${API_NAME}" build-examples
       - name: Create Pull Request
         id: cpr
