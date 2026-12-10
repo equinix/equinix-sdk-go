@@ -3,10 +3,10 @@
 .openapi-generator
 .certs
 .idea/
-examples/services/eiav2/create_eia_service/create_eia_service
-examples/services/fabricv4/get_connection/get_connection
-examples/services/orderhistoryv1/get_all_orders/get_all_orders
-examples/services/securecabinetv1/check_availability/check_availability
-examples/services/ordersv2/get_order_details/get_order_details
-examples/services/smarthandsv1/get_smarthands_types/get_smarthands_types
-examples/services/lookupv2/get_patch_panels/get_patch_panels
+
+# Example build output: ignore everything in an example directory except sources.
+examples/services/*/*/*
+!examples/services/*/*/*.go
+!examples/services/*/*/go.mod
+!examples/services/*/*/go.sum
+!examples/services/*/*/*.md
