@@ -20,7 +20,10 @@ GOLANGCI_LINT_IMAGE=golangci/golangci-lint:${GOLANGCI_LINT_VERSION}
 GOLANGCI_LINT=${CRI_COMMAND_BASE} -v $(CURDIR):/app -w /app -e GOLANGCI_LINT_CACHE=/tmp/.cache -e GOCACHE=/tmp/.cache ${GOLANGCI_LINT_IMAGE} golangci-lint
 
 SPEC_BASE_DIR=spec/services
-TEMPLATE_BASE_DIR=templates/services
+# Shared templates are in TEMPLATE_BASE_DIR. A service that has its own .mustache files in
+# TEMPLATE_SERVICE_BASE_DIR/<service>/ uses only those. New services must use the shared templates.
+TEMPLATE_BASE_DIR=templates
+TEMPLATE_SERVICE_BASE_DIR=templates/services
 CODE_BASE_DIR=services
 
 # Each service has a settings file at config/services/<service>.mk.
@@ -69,7 +72,7 @@ ifneq ($(NEEDS_SERVICE),)
 
   PACKAGE_NAME=${service}
   CODE_DIR=${CODE_BASE_DIR}/${PACKAGE_NAME}
-  TEMPLATE_DIR=${TEMPLATE_BASE_DIR}/${PACKAGE_NAME}
+  TEMPLATE_DIR=$(if $(wildcard ${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME}/*.mustache),${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME},${TEMPLATE_BASE_DIR})
   SPEC_FETCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.fetched
   SPEC_PATCH_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/patches
   SPEC_PATCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.patched
@@ -87,9 +90,8 @@ ifneq ($(NEEDS_SERVICE),)
   # Make creates the directory when it is missing and ignores its modification time.
   # CODE_DIR is not listed: openapi-generator creates it, and "clean" deletes it.
   fetch: | ${SPEC_FETCHED_DIR}
-  codegen: | ${TEMPLATE_DIR}
 
-${SPEC_FETCHED_DIR} ${TEMPLATE_DIR}:
+${SPEC_FETCHED_DIR}:
 	mkdir -p $@
 endif
 
