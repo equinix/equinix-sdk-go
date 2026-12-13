@@ -54,7 +54,7 @@ jobs:
         pr: ${{ fromJSON(needs.discover.outputs.blocked) }}
     steps:
       - name: Comment that automated updates are blocked
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
         with:
           number: ${{ matrix.pr.pr_number }}
           # A fixed header makes the comment sticky: each run updates the same comment.
@@ -159,14 +159,14 @@ jobs:
           draft: ${{ steps.patch.outcome == 'failure' || steps.generate.outcome == 'failure' || steps.examples.outcome == 'failure' }}
       - name: Comment for failed patch
         if: ${{ always() && steps.patch.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
         with:
           number: ${{ steps.cpr.outputs.pull-request-number }}
           header: sync-patch-failed
           message: Failed to patch the latest spec.  Someone with write access must review and, if necessary, fix this PR manually (see DEVELOPMENT.md for patching specs) and then convert it from Draft status to Ready for Review.
       - name: Comment for failed generate
         if: ${{ always() && steps.generate.outcome == 'failure' && steps.cpr.outputs.pull-request-number != '' }}
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
         with:
           number: ${{ steps.cpr.outputs.pull-request-number }}
           header: sync-generate-failed
@@ -186,21 +186,21 @@ jobs:
           echo "number=${number}" >> "$GITHUB_OUTPUT"
       - name: Delete stale blocked comment
         if: ${{ always() && steps.pr.outputs.number != '' }}
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
         with:
           number: ${{ steps.pr.outputs.number }}
           header: blocked-by-manual-commits
           delete: true
       - name: Delete stale patch comment
         if: ${{ always() && steps.patch.outcome == 'success' && steps.pr.outputs.number != '' }}
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
         with:
           number: ${{ steps.pr.outputs.number }}
           header: sync-patch-failed
           delete: true
       - name: Delete stale generate comment
         if: ${{ always() && steps.generate.outcome == 'success' && steps.pr.outputs.number != '' }}
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
         with:
           number: ${{ steps.pr.outputs.number }}
           header: sync-generate-failed
