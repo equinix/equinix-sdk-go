@@ -1,8 +1,8 @@
 # See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#example-of-a-codeowners-file
 #
 *                       @equinix/governor-devrel-engineering
-*fabricv*               @equinix/governor-digin-fabric
-*eiav*                  @equinix/governor-digin-fabric
+*fabricv*               @equinix/governor-digin-fabric @equinix/governor-devrel-engineering
+*eiav*                  @equinix/governor-digin-fabric @equinix/governor-devrel-engineering
 
 # Keep this last: the last matching pattern wins, so it overrides the patterns above
 # for everything under .github/ (e.g. workflows matching *fabricv*).
