@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ImportPolicy** | **string** | Provider Assigned (PA) means that Equinix will assign ip address space.  Provider Independent (PI) means that the API caller must supply ip address space. Allowed values: PA, PI  | 
+**ImportPolicy** | **string** |  | [default to "PI"]
 **IpBlock** | [**IpBlockReadModelIpv4**](IpBlockReadModelIpv4.md) |  | 
 **Prefix** | **string** | Subnet prefix | 
 

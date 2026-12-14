@@ -239,7 +239,7 @@ func main() {
 	assignmentScopeId := "07218c48-343d-43e2-9831-a2080445cd22" // string | Id of the object this assignment scope refers to
 	assignmentScopeType := "PROJECT" // string | Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION).
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -267,7 +267,7 @@ Name | Type | Description  | Notes
  **assignmentScopeId** | **string** | Id of the object this assignment scope refers to | 
  **assignmentScopeType** | **string** | Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION). | 
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
 
 ### Return type
 

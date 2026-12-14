@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RoleAssignmentId** | **string** | Uniquely identifies an access policy within a project. | 
-**ProjectId** | **string** | Globally unique identifier of a project. | 
+**RoleAssignmentId** | **string** | Immutable UUID of this RoleAssignment | 
+**ProjectId** | **string** | Id of the project that owns this assignment | 
 **Principal** | [**RoleAssignmentPrincipal**](RoleAssignmentPrincipal.md) |  | 
-**RoleId** | **string** | Uniquely identifies an access policy within a project. | 
+**RoleId** | **string** | Id of the Role assigned to the principal | 
 **RoleName** | **string** | Name of the Role assigned to the principal | 
 **AssignmentScope** | [**RoleAssignmentAssignmentScope**](RoleAssignmentAssignmentScope.md) |  | 
 

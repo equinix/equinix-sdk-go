@@ -587,12 +587,14 @@ func (a *ApplicationDomainsApiService) GetAttachedAppLinksByAppDomainIdExecute(r
 		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
 	} else {
 		var defaultValue AttachedAppLinkOrder = "DESC"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", defaultValue, "form", "")
 		r.order = &defaultValue
 	}
 	if r.style != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "style", r.style, "form", "")
 	} else {
 		var defaultValue Style = "MEDIUM"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "style", defaultValue, "form", "")
 		r.style = &defaultValue
 	}
 	// to determine the Content-Type header

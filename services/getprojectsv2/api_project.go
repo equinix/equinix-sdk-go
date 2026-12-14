@@ -96,24 +96,28 @@ func (a *ProjectApiService) GetAllProjectsExecute(r ApiGetAllProjectsRequest) (*
 		parameterAddToHeaderOrQuery(localVarQueryParams, "includePermissions", r.includePermissions, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "includePermissions", defaultValue, "form", "")
 		r.includePermissions = &defaultValue
 	}
 	if r.includeInbox != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "includeInbox", r.includeInbox, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "includeInbox", defaultValue, "form", "")
 		r.includeInbox = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
 		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
 		var defaultValue int32 = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
 		r.offset = &defaultValue
 	}
 	// to determine the Content-Type header

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RoleId** | **string** | Uniquely identifies an access policy within a project. | 
+**RoleId** | **string** | Immutable UUID of this Role | 
 **Name** | **string** |  | 
 **Description** | **NullableString** |  | 
 **AssignmentScopeTypes** | **[]string** | This Role may be assigned to a scope of any of these types. | 

@@ -19,7 +19,7 @@ var _ MappedNullable = &RoleAssignmentAssignmentScope{}
 // RoleAssignmentAssignmentScope The scope this assignment applies to, usually a specific Project or Organization.
 type RoleAssignmentAssignmentScope struct {
 	Id string `json:"id"`
-	// Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION).
+	// Type of object refered to by assignmentScope id
 	Type string `json:"type"`
 	// Name of object refered to by assignmentScope id
 	Name   *string                              `json:"name,omitempty"`

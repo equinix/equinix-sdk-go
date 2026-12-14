@@ -40,6 +40,8 @@ func NewListPoliciesGrantedInput(projectId string, subjectToken string, subjectT
 	this.ProjectId = projectId
 	this.SubjectToken = subjectToken
 	this.SubjectTokenType = subjectTokenType
+	var pageSize int32 = 100
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -48,6 +50,8 @@ func NewListPoliciesGrantedInput(projectId string, subjectToken string, subjectT
 // but it doesn't guarantee that properties required by API are set
 func NewListPoliciesGrantedInputWithDefaults() *ListPoliciesGrantedInput {
 	this := ListPoliciesGrantedInput{}
+	var pageSize int32 = 100
+	this.PageSize = &pageSize
 	return &this
 }
 

@@ -17,12 +17,12 @@ var _ MappedNullable = &RoleAssignment{}
 
 // RoleAssignment An assignment of a Role to a principal.
 type RoleAssignment struct {
-	// Uniquely identifies an access policy within a project.
+	// Immutable UUID of this RoleAssignment
 	RoleAssignmentId string `json:"roleAssignmentId" validate:"regexp=^roleassignment:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"`
-	// Globally unique identifier of a project.
+	// Id of the project that owns this assignment
 	ProjectId string                  `json:"projectId" validate:"regexp=^project:[0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}$"`
 	Principal RoleAssignmentPrincipal `json:"principal"`
-	// Uniquely identifies an access policy within a project.
+	// Id of the Role assigned to the principal
 	RoleId string `json:"roleId" validate:"regexp=^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"`
 	// Name of the Role assigned to the principal
 	RoleName             string                        `json:"roleName"`

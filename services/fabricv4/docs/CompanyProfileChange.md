@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Status** | Pointer to **string** |  | [optional] 
 **CreatedDateTime** | Pointer to **time.Time** |  | [optional] 
 **UpdatedDateTime** | Pointer to **time.Time** |  | [optional] 
-**Data** | Pointer to [**[]CompanyProfileChangeItem**](CompanyProfileChangeItem.md) |  | [optional] [default to []]
+**Data** | Pointer to [**[]CompanyProfileChangeItem**](CompanyProfileChangeItem.md) |  | [optional] [default to {}]
 
 ## Methods
 

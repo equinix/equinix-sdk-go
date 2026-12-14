@@ -561,6 +561,7 @@ func (a *ServiceProfilesApiService) GetServiceProfileByUuidExecute(r ApiGetServi
 		parameterAddToHeaderOrQuery(localVarQueryParams, "viewPoint", r.viewPoint, "form", "")
 	} else {
 		var defaultValue ListServiceProfilesViewPointParameter = "aSide"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "viewPoint", defaultValue, "form", "")
 		r.viewPoint = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -1071,6 +1072,7 @@ func (a *ServiceProfilesApiService) ListServiceProfilesExecute(r ApiListServiceP
 		parameterAddToHeaderOrQuery(localVarQueryParams, "viewPoint", r.viewPoint, "form", "")
 	} else {
 		var defaultValue ListServiceProfilesViewPointParameter = "aSide"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "viewPoint", defaultValue, "form", "")
 		r.viewPoint = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -1416,6 +1418,7 @@ func (a *ServiceProfilesApiService) SearchServiceProfilesExecute(r ApiSearchServ
 		parameterAddToHeaderOrQuery(localVarQueryParams, "viewPoint", r.viewPoint, "form", "")
 	} else {
 		var defaultValue ListServiceProfilesViewPointParameter = "aSide"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "viewPoint", defaultValue, "form", "")
 		r.viewPoint = &defaultValue
 	}
 	// to determine the Content-Type header

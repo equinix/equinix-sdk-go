@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **IssuerLocation** | **string** | The OIDC issuer location URL. | 
 **Name** | **string** | A human-friendly name for the identity provider. | 
 **CreatedAt** | **string** | A string timestamp indicating when the resource was created. Formatted like: \&quot;2025-02-12T17:24:19.033772087Z\&quot; | 
-**IssuerUri** | **string** | An OIDC Issuer URI | 
+**IssuerUri** | **string** | The value of the &#x60;iss&#x60; claim as returned by this provider. Must be unique within the root project. | 
 **Rev** | **string** | An opaque string that represents the revision of a given resource. Each time the resource is updated, this value   changes. | 
 **UpdatedBy** | Pointer to **string** | A string indicating the principal who last invoked an operation to update the resource. | [optional] 
 **Status** | [**ProviderStatus**](ProviderStatus.md) |  | 

@@ -106,6 +106,10 @@ func (a *V1RoleApiService) ListRolesExecute(r ApiListRolesRequest) (*RoleList, *
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.projectId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "projectId", r.projectId, "form", "")
@@ -272,6 +276,10 @@ func (a *V1RoleApiService) ListRolesByProjectIdExecute(r ApiListRolesByProjectId
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.projectErn != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "projectErn", r.projectErn, "form", "")

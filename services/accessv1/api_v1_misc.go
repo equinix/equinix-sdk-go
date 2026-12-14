@@ -432,6 +432,10 @@ func (a *V1MiscApiService) ListActionSetsExecute(r ApiListActionSetsRequest) (*S
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.projectErn != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "projectErn", r.projectErn, "form", "")
@@ -617,6 +621,10 @@ func (a *V1MiscApiService) ListActionsExecute(r ApiListActionsRequest) (*ActionL
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.projectErn != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "projectErn", r.projectErn, "form", "")
@@ -800,6 +808,10 @@ func (a *V1MiscApiService) ListResourceTypesExecute(r ApiListResourceTypesReques
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.projectErn != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "projectErn", r.projectErn, "form", "")
@@ -1004,6 +1016,10 @@ func (a *V1MiscApiService) PageResourceTypeActionsExecute(r ApiPageResourceTypeA
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.projectErn != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "projectErn", r.projectErn, "form", "")

@@ -19,7 +19,7 @@ var _ MappedNullable = &CreateRoleAssignmentInputAssignmentScope{}
 // CreateRoleAssignmentInputAssignmentScope The scope this assignment applies to, usually a specific Project or Organization.
 type CreateRoleAssignmentInputAssignmentScope struct {
 	Id string `json:"id"`
-	// Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION).
+	// Type of object refered to by assignmentScope id; must be one of the types allowed by the Role
 	Type   string                                          `json:"type"`
 	Parent *CreateRoleAssignmentInputAssignmentScopeParent `json:"parent,omitempty"`
 }

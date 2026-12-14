@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ProjectId** | **string** | Globally unique identifier of a project. | 
 **SubjectToken** | **string** | An ID or access token indicating the subject to list granted access policies for | 
 **SubjectTokenType** | [**ListPoliciesGrantedInputSubjectTokenType**](ListPoliciesGrantedInputSubjectTokenType.md) |  | 
-**PageSize** | Pointer to **int32** | When paging through results, this is an integer indicating the maximum number of results to return. Note, it is   possible for fewer results to be returned even when the end of the result set has not been reached. | [optional] 
+**PageSize** | Pointer to **int32** | When paging through results, this is an integer indicating the maximum number of results to return. Note, it is   possible for fewer results to be returned even when the end of the result set has not been reached. | [optional] [default to 100]
 **PageToken** | Pointer to **string** | When paging through results, the PageToken is an opaque indicator that identifies a page. | [optional] 
 
 ## Methods

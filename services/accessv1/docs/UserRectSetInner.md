@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Resources** | [**InlinePermissionResources**](InlinePermissionResources.md) |  | 
-**ServiceActions** | [**InlinePermissionServiceActions**](InlinePermissionServiceActions.md) |  | 
+**ForeignAccessPolicy** | **string** | Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \&quot;ern:&amp;lt;cloudId&amp;gt;:&amp;lt;serviceId&amp;gt;:&amp;lt;regionId&amp;gt;:&amp;lt;projectId&amp;gt;:&amp;lt;resourceType&amp;gt;:&amp;lt;resourceId&amp;gt;\&quot;. | 
 **Condition** | Pointer to **string** |  | [optional] 
 **IbxLocationCondition** | Pointer to [**IbxLocationCondition**](IbxLocationCondition.md) |  | [optional] 
-**ForeignAccessPolicy** | **string** | Equinix resource name, a universally unique identifier for a resource across all clouds, regions, and   services. Formatted as   \&quot;ern:&amp;lt;cloudId&amp;gt;:&amp;lt;serviceId&amp;gt;:&amp;lt;regionId&amp;gt;:&amp;lt;projectId&amp;gt;:&amp;lt;resourceType&amp;gt;:&amp;lt;resourceId&amp;gt;\&quot;. | 
 **PermissionSet** | [**GeneralPermissionSetRefPermissionSet**](GeneralPermissionSetRefPermissionSet.md) |  | 
+**Resources** | [**InlinePermissionResources**](InlinePermissionResources.md) |  | 
+**ServiceActions** | [**InlinePermissionServiceActions**](InlinePermissionServiceActions.md) |  | 
 
 ## Methods
 
 ### NewUserRectSetInner
 
-`func NewUserRectSetInner(resources InlinePermissionResources, serviceActions InlinePermissionServiceActions, foreignAccessPolicy string, permissionSet GeneralPermissionSetRefPermissionSet, ) *UserRectSetInner`
+`func NewUserRectSetInner(foreignAccessPolicy string, permissionSet GeneralPermissionSetRefPermissionSet, resources InlinePermissionResources, serviceActions InlinePermissionServiceActions, ) *UserRectSetInner`
 
 NewUserRectSetInner instantiates a new UserRectSetInner object
 This constructor will assign default values to properties that have it defined,
@@ -30,44 +30,24 @@ NewUserRectSetInnerWithDefaults instantiates a new UserRectSetInner object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetResources
+### GetForeignAccessPolicy
 
-`func (o *UserRectSetInner) GetResources() InlinePermissionResources`
+`func (o *UserRectSetInner) GetForeignAccessPolicy() string`
 
-GetResources returns the Resources field if non-nil, zero value otherwise.
+GetForeignAccessPolicy returns the ForeignAccessPolicy field if non-nil, zero value otherwise.
 
-### GetResourcesOk
+### GetForeignAccessPolicyOk
 
-`func (o *UserRectSetInner) GetResourcesOk() (*InlinePermissionResources, bool)`
+`func (o *UserRectSetInner) GetForeignAccessPolicyOk() (*string, bool)`
 
-GetResourcesOk returns a tuple with the Resources field if it's non-nil, zero value otherwise
+GetForeignAccessPolicyOk returns a tuple with the ForeignAccessPolicy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetResources
+### SetForeignAccessPolicy
 
-`func (o *UserRectSetInner) SetResources(v InlinePermissionResources)`
+`func (o *UserRectSetInner) SetForeignAccessPolicy(v string)`
 
-SetResources sets Resources field to given value.
-
-
-### GetServiceActions
-
-`func (o *UserRectSetInner) GetServiceActions() InlinePermissionServiceActions`
-
-GetServiceActions returns the ServiceActions field if non-nil, zero value otherwise.
-
-### GetServiceActionsOk
-
-`func (o *UserRectSetInner) GetServiceActionsOk() (*InlinePermissionServiceActions, bool)`
-
-GetServiceActionsOk returns a tuple with the ServiceActions field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetServiceActions
-
-`func (o *UserRectSetInner) SetServiceActions(v InlinePermissionServiceActions)`
-
-SetServiceActions sets ServiceActions field to given value.
+SetForeignAccessPolicy sets ForeignAccessPolicy field to given value.
 
 
 ### GetCondition
@@ -120,26 +100,6 @@ SetIbxLocationCondition sets IbxLocationCondition field to given value.
 
 HasIbxLocationCondition returns a boolean if a field has been set.
 
-### GetForeignAccessPolicy
-
-`func (o *UserRectSetInner) GetForeignAccessPolicy() string`
-
-GetForeignAccessPolicy returns the ForeignAccessPolicy field if non-nil, zero value otherwise.
-
-### GetForeignAccessPolicyOk
-
-`func (o *UserRectSetInner) GetForeignAccessPolicyOk() (*string, bool)`
-
-GetForeignAccessPolicyOk returns a tuple with the ForeignAccessPolicy field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetForeignAccessPolicy
-
-`func (o *UserRectSetInner) SetForeignAccessPolicy(v string)`
-
-SetForeignAccessPolicy sets ForeignAccessPolicy field to given value.
-
-
 ### GetPermissionSet
 
 `func (o *UserRectSetInner) GetPermissionSet() GeneralPermissionSetRefPermissionSet`
@@ -158,6 +118,46 @@ and a boolean to check if the value has been set.
 `func (o *UserRectSetInner) SetPermissionSet(v GeneralPermissionSetRefPermissionSet)`
 
 SetPermissionSet sets PermissionSet field to given value.
+
+
+### GetResources
+
+`func (o *UserRectSetInner) GetResources() InlinePermissionResources`
+
+GetResources returns the Resources field if non-nil, zero value otherwise.
+
+### GetResourcesOk
+
+`func (o *UserRectSetInner) GetResourcesOk() (*InlinePermissionResources, bool)`
+
+GetResourcesOk returns a tuple with the Resources field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResources
+
+`func (o *UserRectSetInner) SetResources(v InlinePermissionResources)`
+
+SetResources sets Resources field to given value.
+
+
+### GetServiceActions
+
+`func (o *UserRectSetInner) GetServiceActions() InlinePermissionServiceActions`
+
+GetServiceActions returns the ServiceActions field if non-nil, zero value otherwise.
+
+### GetServiceActionsOk
+
+`func (o *UserRectSetInner) GetServiceActionsOk() (*InlinePermissionServiceActions, bool)`
+
+GetServiceActionsOk returns a tuple with the ServiceActions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceActions
+
+`func (o *UserRectSetInner) SetServiceActions(v InlinePermissionServiceActions)`
+
+SetServiceActions sets ServiceActions field to given value.
 
 
 

@@ -18,7 +18,7 @@ var _ MappedNullable = &RoleDetails{}
 
 // RoleDetails A named set of Role Actions that can be granted to a principal.
 type RoleDetails struct {
-	// Uniquely identifies an access policy within a project.
+	// Immutable UUID of this Role
 	RoleId      string         `json:"roleId" validate:"regexp=^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"`
 	Name        string         `json:"name"`
 	Description NullableString `json:"description"`
