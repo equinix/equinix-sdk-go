@@ -16,13 +16,8 @@ import (
 // checks if the RouteAggregationChangeData type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RouteAggregationChangeData{}
 
-// RouteAggregationChangeData struct for RouteAggregationChangeData
+// RouteAggregationChangeData Current state of latest Route Aggregation change
 type RouteAggregationChangeData struct {
-	// Uniquely identifies a change
-	Uuid string                      `json:"uuid"`
-	Type RouteAggregationsChangeType `json:"type"`
-	// Route AGGREGATION Change URI
-	Href   *string                  `json:"href,omitempty"`
 	Status *CloudRouterChangeStatus `json:"status,omitempty"`
 	// Created by User Key
 	CreatedBy *string `json:"createdBy,omitempty"`
@@ -33,8 +28,13 @@ type RouteAggregationChangeData struct {
 	// Set when change object is updated
 	UpdatedDateTime *time.Time `json:"updatedDateTime,omitempty"`
 	// Additional information
-	Information          *string                           `json:"information,omitempty"`
-	Data                 *RouteAggregationsChangeOperation `json:"data,omitempty"`
+	Information *string                           `json:"information,omitempty"`
+	Data        *RouteAggregationsChangeOperation `json:"data,omitempty"`
+	// Uniquely identifies a change
+	Uuid string                      `json:"uuid"`
+	Type RouteAggregationsChangeType `json:"type"`
+	// Route AGGREGATION Change URI
+	Href                 *string `json:"href,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -57,86 +57,6 @@ func NewRouteAggregationChangeData(uuid string, type_ RouteAggregationsChangeTyp
 func NewRouteAggregationChangeDataWithDefaults() *RouteAggregationChangeData {
 	this := RouteAggregationChangeData{}
 	return &this
-}
-
-// GetUuid returns the Uuid field value
-func (o *RouteAggregationChangeData) GetUuid() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Uuid
-}
-
-// GetUuidOk returns a tuple with the Uuid field value
-// and a boolean to check if the value has been set.
-func (o *RouteAggregationChangeData) GetUuidOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Uuid, true
-}
-
-// SetUuid sets field value
-func (o *RouteAggregationChangeData) SetUuid(v string) {
-	o.Uuid = v
-}
-
-// GetType returns the Type field value
-func (o *RouteAggregationChangeData) GetType() RouteAggregationsChangeType {
-	if o == nil {
-		var ret RouteAggregationsChangeType
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *RouteAggregationChangeData) GetTypeOk() (*RouteAggregationsChangeType, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *RouteAggregationChangeData) SetType(v RouteAggregationsChangeType) {
-	o.Type = v
-}
-
-// GetHref returns the Href field value if set, zero value otherwise.
-func (o *RouteAggregationChangeData) GetHref() string {
-	if o == nil || IsNil(o.Href) {
-		var ret string
-		return ret
-	}
-	return *o.Href
-}
-
-// GetHrefOk returns a tuple with the Href field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *RouteAggregationChangeData) GetHrefOk() (*string, bool) {
-	if o == nil || IsNil(o.Href) {
-		return nil, false
-	}
-	return o.Href, true
-}
-
-// HasHref returns a boolean if a field has been set.
-func (o *RouteAggregationChangeData) HasHref() bool {
-	if o != nil && !IsNil(o.Href) {
-		return true
-	}
-
-	return false
-}
-
-// SetHref gets a reference to the given string and assigns it to the Href field.
-func (o *RouteAggregationChangeData) SetHref(v string) {
-	o.Href = &v
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -363,6 +283,86 @@ func (o *RouteAggregationChangeData) SetData(v RouteAggregationsChangeOperation)
 	o.Data = &v
 }
 
+// GetUuid returns the Uuid field value
+func (o *RouteAggregationChangeData) GetUuid() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Uuid
+}
+
+// GetUuidOk returns a tuple with the Uuid field value
+// and a boolean to check if the value has been set.
+func (o *RouteAggregationChangeData) GetUuidOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Uuid, true
+}
+
+// SetUuid sets field value
+func (o *RouteAggregationChangeData) SetUuid(v string) {
+	o.Uuid = v
+}
+
+// GetType returns the Type field value
+func (o *RouteAggregationChangeData) GetType() RouteAggregationsChangeType {
+	if o == nil {
+		var ret RouteAggregationsChangeType
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *RouteAggregationChangeData) GetTypeOk() (*RouteAggregationsChangeType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *RouteAggregationChangeData) SetType(v RouteAggregationsChangeType) {
+	o.Type = v
+}
+
+// GetHref returns the Href field value if set, zero value otherwise.
+func (o *RouteAggregationChangeData) GetHref() string {
+	if o == nil || IsNil(o.Href) {
+		var ret string
+		return ret
+	}
+	return *o.Href
+}
+
+// GetHrefOk returns a tuple with the Href field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RouteAggregationChangeData) GetHrefOk() (*string, bool) {
+	if o == nil || IsNil(o.Href) {
+		return nil, false
+	}
+	return o.Href, true
+}
+
+// HasHref returns a boolean if a field has been set.
+func (o *RouteAggregationChangeData) HasHref() bool {
+	if o != nil && !IsNil(o.Href) {
+		return true
+	}
+
+	return false
+}
+
+// SetHref gets a reference to the given string and assigns it to the Href field.
+func (o *RouteAggregationChangeData) SetHref(v string) {
+	o.Href = &v
+}
+
 func (o RouteAggregationChangeData) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -373,11 +373,6 @@ func (o RouteAggregationChangeData) MarshalJSON() ([]byte, error) {
 
 func (o RouteAggregationChangeData) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["uuid"] = o.Uuid
-	toSerialize["type"] = o.Type
-	if !IsNil(o.Href) {
-		toSerialize["href"] = o.Href
-	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
@@ -398,6 +393,11 @@ func (o RouteAggregationChangeData) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
+	}
+	toSerialize["uuid"] = o.Uuid
+	toSerialize["type"] = o.Type
+	if !IsNil(o.Href) {
+		toSerialize["href"] = o.Href
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -441,9 +441,6 @@ func (o *RouteAggregationChangeData) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "uuid")
-		delete(additionalProperties, "type")
-		delete(additionalProperties, "href")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "createdBy")
 		delete(additionalProperties, "createdDateTime")
@@ -451,6 +448,9 @@ func (o *RouteAggregationChangeData) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "updatedDateTime")
 		delete(additionalProperties, "information")
 		delete(additionalProperties, "data")
+		delete(additionalProperties, "uuid")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "href")
 		o.AdditionalProperties = additionalProperties
 	}
 
