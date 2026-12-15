@@ -1,4 +1,4 @@
-.PHONY: update-examples build-examples-all all pull fetch patch generate clean codegen validate build-examples mod docs move-other patch-post fmt test stage
+.PHONY: update-examples build-examples-all all pull fetch patch generate generate-service generate-all clean codegen validate build-examples mod docs move-other patch-post fmt test stage
 
 CURRENT_UID := $(shell id -u)
 CURRENT_GID := $(shell id -g)
@@ -34,7 +34,7 @@ SERVICES := $(sort $(patsubst $(SERVICE_CONFIG_DIR)/%.mk,%,$(wildcard $(SERVICE_
 # These targets need a service. The guard below stops the run before any recipe starts
 # when "service" is empty, unset or unknown. Without it, an empty name makes
 # "clean" run "rm -rf services/" and delete the generated code of every service.
-SERVICE_TARGETS := all fetch patch patch-post generate clean codegen validate build-examples
+SERVICE_TARGETS := all fetch patch patch-post generate generate-service clean codegen validate build-examples
 NEEDS_SERVICE := $(filter $(SERVICE_TARGETS),$(MAKECMDGOALS))
 
 # Keep onboard-service as the default target, because the directory rules below come first.
@@ -122,7 +122,11 @@ onboard-service:
 
 all: pull fetch patch generate stage
 
-generate: clean codegen patch-post mod fmt test
+# generate-service is the per-service part of generate. It touches only the service's own
+# directory, so generate-all runs it for many services at the same time.
+generate-service: clean codegen patch-post
+
+generate: generate-service mod fmt test
 
 pull:
 	${CRI} pull ${OPENAPI_IMAGE}
@@ -190,10 +194,14 @@ patch-all:
 	done; \
 	exit $$status
 
+# generate-all runs generate-service for every service, JOBS at a time. Then it runs mod, fmt and
+# test one time for the whole module. These three steps cover every service, so running them
+# once per service repeats the same work. Set JOBS=1 for a serial run.
+JOBS ?= 4
+
 generate-all:
-	for s in $(SERVICES); do \
-		$(MAKE) --no-print-directory service=$$s generate || exit 1; \
-	done
+	printf '%s\n' $(SERVICES) | xargs -P $(JOBS) -I{} $(MAKE) --no-print-directory service={} generate-service
+	$(MAKE) --no-print-directory mod fmt test
 
 build-examples-all:
 	for s in $(SERVICES); do \
