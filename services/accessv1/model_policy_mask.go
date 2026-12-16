@@ -37,7 +37,7 @@ type PolicyMask struct {
 	// Uniquely identifies a policy mask globally or within a governing project.
 	PolicyMaskId         string                          `json:"policyMaskId" validate:"regexp=^policymask:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0,49}$"`
 	ManagedPolicies      *PolicyMaskAllOfManagedPolicies `json:"managedPolicies,omitempty"`
-	Subtract             *PolicyMaskAllOfSubtract        `json:"subtract,omitempty"`
+	Subtract             *CreatePolicyMaskBodySubtract   `json:"subtract,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -417,9 +417,9 @@ func (o *PolicyMask) SetManagedPolicies(v PolicyMaskAllOfManagedPolicies) {
 }
 
 // GetSubtract returns the Subtract field value if set, zero value otherwise.
-func (o *PolicyMask) GetSubtract() PolicyMaskAllOfSubtract {
+func (o *PolicyMask) GetSubtract() CreatePolicyMaskBodySubtract {
 	if o == nil || IsNil(o.Subtract) {
-		var ret PolicyMaskAllOfSubtract
+		var ret CreatePolicyMaskBodySubtract
 		return ret
 	}
 	return *o.Subtract
@@ -427,7 +427,7 @@ func (o *PolicyMask) GetSubtract() PolicyMaskAllOfSubtract {
 
 // GetSubtractOk returns a tuple with the Subtract field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PolicyMask) GetSubtractOk() (*PolicyMaskAllOfSubtract, bool) {
+func (o *PolicyMask) GetSubtractOk() (*CreatePolicyMaskBodySubtract, bool) {
 	if o == nil || IsNil(o.Subtract) {
 		return nil, false
 	}
@@ -443,8 +443,8 @@ func (o *PolicyMask) HasSubtract() bool {
 	return false
 }
 
-// SetSubtract gets a reference to the given PolicyMaskAllOfSubtract and assigns it to the Subtract field.
-func (o *PolicyMask) SetSubtract(v PolicyMaskAllOfSubtract) {
+// SetSubtract gets a reference to the given CreatePolicyMaskBodySubtract and assigns it to the Subtract field.
+func (o *PolicyMask) SetSubtract(v CreatePolicyMaskBodySubtract) {
 	o.Subtract = &v
 }
 

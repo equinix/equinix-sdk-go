@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
-**Type** | **string** | Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION). | 
+**Type** | **string** | Type of object refered to by assignmentScope id | 
 **Name** | Pointer to **string** | Name of object refered to by assignmentScope id | [optional] 
 **Parent** | Pointer to [**RoleAssignmentAssignmentScopeParent**](RoleAssignmentAssignmentScopeParent.md) |  | [optional] 
 

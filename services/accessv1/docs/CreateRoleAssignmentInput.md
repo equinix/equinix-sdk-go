@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Principal** | **string** | Globally unique string identifier for a principal formatted like \&quot;principal:...\&quot;. | 
-**RoleId** | **string** | Uniquely identifies an access policy within a project. | 
+**Principal** | **string** | The principal to be assigned to a Role. | 
+**RoleId** | **string** | Id of the Role to be assigned to the principal. | 
 **AssignmentScope** | [**CreateRoleAssignmentInputAssignmentScope**](CreateRoleAssignmentInputAssignmentScope.md) |  | 
 
 ## Methods

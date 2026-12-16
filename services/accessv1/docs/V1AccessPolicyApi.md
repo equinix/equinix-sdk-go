@@ -554,7 +554,7 @@ func main() {
 	projectId := openapiclient.listGrants_projectId_parameter{ListGrantsProjectIdParameterOneOf: openapiclient.listGrants_projectId_parameter_oneOf("*")} // ListGrantsProjectIdParameter | Globally unique identifier of a project. Callers may URL encode this value. Use `*` here to indicate that accessPolicyId is an ERN.
 	accessPolicyId := openapiclient.listGrants_accessPolicyId_parameter{ListGrantsAccessPolicyIdParameterOneOf: openapiclient.listGrants_accessPolicyId_parameter_oneOf{String: new(string)}} // ListGrantsAccessPolicyIdParameter |  Callers may URL encode this value. When passing an ERN, callers *must* URL encode this value.
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 500)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -587,7 +587,7 @@ Name | Type | Description  | Notes
 
 
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 500]
 
 ### Return type
 

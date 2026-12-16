@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **UpdatedBy** | Pointer to **string** | A string indicating the principal who last invoked an operation to update the resource. | [optional] 
 **PolicyMaskId** | **string** | Uniquely identifies a policy mask globally or within a governing project. | 
 **ManagedPolicies** | Pointer to [**PolicyMaskAllOfManagedPolicies**](PolicyMaskAllOfManagedPolicies.md) |  | [optional] 
-**Subtract** | Pointer to [**PolicyMaskAllOfSubtract**](PolicyMaskAllOfSubtract.md) |  | [optional] 
+**Subtract** | Pointer to [**CreatePolicyMaskBodySubtract**](CreatePolicyMaskBodySubtract.md) |  | [optional] 
 
 ## Methods
 
@@ -319,20 +319,20 @@ HasManagedPolicies returns a boolean if a field has been set.
 
 ### GetSubtract
 
-`func (o *PolicyMask) GetSubtract() PolicyMaskAllOfSubtract`
+`func (o *PolicyMask) GetSubtract() CreatePolicyMaskBodySubtract`
 
 GetSubtract returns the Subtract field if non-nil, zero value otherwise.
 
 ### GetSubtractOk
 
-`func (o *PolicyMask) GetSubtractOk() (*PolicyMaskAllOfSubtract, bool)`
+`func (o *PolicyMask) GetSubtractOk() (*CreatePolicyMaskBodySubtract, bool)`
 
 GetSubtractOk returns a tuple with the Subtract field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSubtract
 
-`func (o *PolicyMask) SetSubtract(v PolicyMaskAllOfSubtract)`
+`func (o *PolicyMask) SetSubtract(v CreatePolicyMaskBodySubtract)`
 
 SetSubtract sets Subtract field to given value.
 

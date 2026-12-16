@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to **string** | Current outcome of the change flow | [optional] 
+**Status** | Pointer to [**CloudRouterChangeStatus**](CloudRouterChangeStatus.md) |  | [optional] 
 **CreatedBy** | Pointer to **string** | Created by User Key | [optional] 
 **CreatedDateTime** | Pointer to **time.Time** | Set when change flow starts | [optional] 
 **UpdatedBy** | Pointer to **string** | Updated by User Key | [optional] 
@@ -35,20 +35,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetStatus
 
-`func (o *RouteAggregationRulesChangeData) GetStatus() string`
+`func (o *RouteAggregationRulesChangeData) GetStatus() CloudRouterChangeStatus`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *RouteAggregationRulesChangeData) GetStatusOk() (*string, bool)`
+`func (o *RouteAggregationRulesChangeData) GetStatusOk() (*CloudRouterChangeStatus, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *RouteAggregationRulesChangeData) SetStatus(v string)`
+`func (o *RouteAggregationRulesChangeData) SetStatus(v CloudRouterChangeStatus)`
 
 SetStatus sets Status field to given value.
 

@@ -19,7 +19,7 @@ var _ MappedNullable = &UpdatePolicyMaskBody{}
 type UpdatePolicyMaskBody struct {
 	ManagedPolicies       *PolicyMaskAllOfManagedPolicies       `json:"managedPolicies,omitempty"`
 	ManagedPermissionSets *PolicyMaskAllOfManagedPermissionSets `json:"managedPermissionSets,omitempty"`
-	Subtract              *PolicyMaskAllOfSubtract              `json:"subtract,omitempty"`
+	Subtract              *CreatePolicyMaskBodySubtract         `json:"subtract,omitempty"`
 	// Additional user-controlled data about this resource.
 	Tags        map[string]string `json:"tags"`
 	Description *string           `json:"description,omitempty" validate:"regexp=^.{0,500}$"`
@@ -114,9 +114,9 @@ func (o *UpdatePolicyMaskBody) SetManagedPermissionSets(v PolicyMaskAllOfManaged
 }
 
 // GetSubtract returns the Subtract field value if set, zero value otherwise.
-func (o *UpdatePolicyMaskBody) GetSubtract() PolicyMaskAllOfSubtract {
+func (o *UpdatePolicyMaskBody) GetSubtract() CreatePolicyMaskBodySubtract {
 	if o == nil || IsNil(o.Subtract) {
-		var ret PolicyMaskAllOfSubtract
+		var ret CreatePolicyMaskBodySubtract
 		return ret
 	}
 	return *o.Subtract
@@ -124,7 +124,7 @@ func (o *UpdatePolicyMaskBody) GetSubtract() PolicyMaskAllOfSubtract {
 
 // GetSubtractOk returns a tuple with the Subtract field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdatePolicyMaskBody) GetSubtractOk() (*PolicyMaskAllOfSubtract, bool) {
+func (o *UpdatePolicyMaskBody) GetSubtractOk() (*CreatePolicyMaskBodySubtract, bool) {
 	if o == nil || IsNil(o.Subtract) {
 		return nil, false
 	}
@@ -140,8 +140,8 @@ func (o *UpdatePolicyMaskBody) HasSubtract() bool {
 	return false
 }
 
-// SetSubtract gets a reference to the given PolicyMaskAllOfSubtract and assigns it to the Subtract field.
-func (o *UpdatePolicyMaskBody) SetSubtract(v PolicyMaskAllOfSubtract) {
+// SetSubtract gets a reference to the given CreatePolicyMaskBodySubtract and assigns it to the Subtract field.
+func (o *UpdatePolicyMaskBody) SetSubtract(v CreatePolicyMaskBodySubtract) {
 	o.Subtract = &v
 }
 

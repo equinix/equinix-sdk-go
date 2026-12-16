@@ -8,6 +8,7 @@ Access Service
 package accessv1
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -17,8 +18,7 @@ var _ MappedNullable = &ServicePolicySchema{}
 
 // ServicePolicySchema The policy schema for a service, as a map of field names to types.
 type ServicePolicySchema struct {
-	Schema               map[string]interface{} `json:"schema"`
-	AdditionalProperties map[string]interface{}
+	Schema map[string]interface{} `json:"schema"`
 }
 
 type _ServicePolicySchema ServicePolicySchema
@@ -76,11 +76,6 @@ func (o ServicePolicySchema) MarshalJSON() ([]byte, error) {
 func (o ServicePolicySchema) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["schema"] = o.Schema
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
 }
 
@@ -107,19 +102,14 @@ func (o *ServicePolicySchema) UnmarshalJSON(data []byte) (err error) {
 
 	varServicePolicySchema := _ServicePolicySchema{}
 
-	err = json.Unmarshal(data, &varServicePolicySchema)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varServicePolicySchema)
 	if err != nil {
 		return err
 	}
 
 	*o = ServicePolicySchema(varServicePolicySchema)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "schema")
-		o.AdditionalProperties = additionalProperties
-	}
 
 	return err
 }

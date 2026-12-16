@@ -6,6 +6,9 @@
     "inlineSchemaOptions": {
         "RESOLVE_INLINE_ENUMS": true
     },
+    "openapiNormalizer": {
+        "REFACTOR_ALLOF_WITH_PROPERTIES_ONLY": "false"
+    },
     "enumClassPrefix": true,
     "removeEnumValuePrefix": true
 }

@@ -207,6 +207,7 @@ func (a *VirtualDeviceApiService) CreateVirtualDeviceExecute(r ApiCreateVirtualD
 		parameterAddToHeaderOrQuery(localVarQueryParams, "draft", r.draft, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "draft", defaultValue, "form", "")
 		r.draft = &defaultValue
 	}
 	if r.draftUuid != nil {
@@ -523,6 +524,7 @@ func (a *VirtualDeviceApiService) DeleteVirtualDeviceByUuidExecute(r ApiDeleteVi
 		parameterAddToHeaderOrQuery(localVarQueryParams, "deleteRedundantDevice", r.deleteRedundantDevice, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "deleteRedundantDevice", defaultValue, "form", "")
 		r.deleteRedundantDevice = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -672,12 +674,14 @@ func (a *VirtualDeviceApiService) GetDeviceReloadByUuidExecute(r ApiGetDeviceRel
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
 		var defaultValue int32 = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
 		r.offset = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
 		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -823,12 +827,14 @@ func (a *VirtualDeviceApiService) GetDeviceUpgradeByUuidExecute(r ApiGetDeviceUp
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
 		var defaultValue int32 = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
 		r.offset = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
 		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -1418,12 +1424,14 @@ func (a *VirtualDeviceApiService) GetVirtualDevicesExecute(r ApiGetVirtualDevice
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
 		var defaultValue int32 = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
 		r.offset = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
 		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}
 	if r.metroCode != nil {

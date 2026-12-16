@@ -17,9 +17,9 @@ var _ MappedNullable = &CreateRoleAssignmentInput{}
 
 // CreateRoleAssignmentInput Input for creating a role assignment, associating a principal with a role in a given scope.
 type CreateRoleAssignmentInput struct {
-	// Globally unique string identifier for a principal formatted like \"principal:...\".
+	// The principal to be assigned to a Role.
 	Principal string `json:"principal" validate:"regexp=^principal:([0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0,35}:_?[a-zA-Z]([a-zA-Z0-9-]*[a-zA-Z0-9]+)?:.{1,200}|service:[a-zA-Z][a-zA-Z0-9]{0,49}\\/[a-zA-Z][a-zA-Z0-9]{0,49})$"`
-	// Uniquely identifies an access policy within a project.
+	// Id of the Role to be assigned to the principal.
 	RoleId               string                                   `json:"roleId" validate:"regexp=^role:[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"`
 	AssignmentScope      CreateRoleAssignmentInputAssignmentScope `json:"assignmentScope"`
 	AdditionalProperties map[string]interface{}

@@ -18,8 +18,7 @@ var _ MappedNullable = &RouteFilterRulesChangeData{}
 
 // RouteFilterRulesChangeData Current state of latest route filter rules change
 type RouteFilterRulesChangeData struct {
-	// Current outcome of the change flow
-	Status *string `json:"status,omitempty"`
+	Status *CloudRouterChangeStatus `json:"status,omitempty"`
 	// Created by User Key
 	CreatedBy *string `json:"createdBy,omitempty"`
 	// Set when change flow starts
@@ -59,9 +58,9 @@ func NewRouteFilterRulesChangeDataWithDefaults() *RouteFilterRulesChangeData {
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
-func (o *RouteFilterRulesChangeData) GetStatus() string {
+func (o *RouteFilterRulesChangeData) GetStatus() CloudRouterChangeStatus {
 	if o == nil || IsNil(o.Status) {
-		var ret string
+		var ret CloudRouterChangeStatus
 		return ret
 	}
 	return *o.Status
@@ -69,7 +68,7 @@ func (o *RouteFilterRulesChangeData) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RouteFilterRulesChangeData) GetStatusOk() (*string, bool) {
+func (o *RouteFilterRulesChangeData) GetStatusOk() (*CloudRouterChangeStatus, bool) {
 	if o == nil || IsNil(o.Status) {
 		return nil, false
 	}
@@ -85,8 +84,8 @@ func (o *RouteFilterRulesChangeData) HasStatus() bool {
 	return false
 }
 
-// SetStatus gets a reference to the given string and assigns it to the Status field.
-func (o *RouteFilterRulesChangeData) SetStatus(v string) {
+// SetStatus gets a reference to the given CloudRouterChangeStatus and assigns it to the Status field.
+func (o *RouteFilterRulesChangeData) SetStatus(v CloudRouterChangeStatus) {
 	o.Status = &v
 }
 

@@ -509,6 +509,10 @@ func (a *V1RoleAssignmentApiService) ListRoleAssignmentsExecute(r ApiListRoleAss
 	}
 	if r.pageSize != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "assignmentScopeId", r.assignmentScopeId, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "assignmentScopeType", r.assignmentScopeType, "form", "")

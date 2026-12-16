@@ -1732,12 +1732,14 @@ func (a *ApplicationLinksApiService) GetAttachedAppDomainsByAppLinkIdExecute(r A
 		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
 	} else {
 		var defaultValue AttachedAppDomainOrder = "DESC"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", defaultValue, "form", "")
 		r.order = &defaultValue
 	}
 	if r.style != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "style", r.style, "form", "")
 	} else {
 		var defaultValue Style = "MEDIUM"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "style", defaultValue, "form", "")
 		r.style = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -2097,12 +2099,14 @@ func (a *ApplicationLinksApiService) GetAttachedAppProcessorsByAppLinkIdExecute(
 		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
 	} else {
 		var defaultValue AttachedAppProcessorOrder = "DESC"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", defaultValue, "form", "")
 		r.order = &defaultValue
 	}
 	if r.style != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "style", r.style, "form", "")
 	} else {
 		var defaultValue Style = "MEDIUM"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "style", defaultValue, "form", "")
 		r.style = &defaultValue
 	}
 	// to determine the Content-Type header
@@ -2462,12 +2466,14 @@ func (a *ApplicationLinksApiService) GetAttachedAppServicesByAppLinkIdExecute(r 
 		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
 	} else {
 		var defaultValue AttachedAppServiceOrder = "DESC"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", defaultValue, "form", "")
 		r.order = &defaultValue
 	}
 	if r.style != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "style", r.style, "form", "")
 	} else {
 		var defaultValue Style = "MEDIUM"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "style", defaultValue, "form", "")
 		r.style = &defaultValue
 	}
 	// to determine the Content-Type header

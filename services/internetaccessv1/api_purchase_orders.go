@@ -266,18 +266,21 @@ func (a *PurchaseOrdersApiService) GetPurchaseOrdersExecute(r ApiGetPurchaseOrde
 		parameterAddToHeaderOrQuery(localVarQueryParams, "category", r.category, "form", "")
 	} else {
 		var defaultValue GetPurchaseOrdersCategoryParameter = "INTERCONNECTION"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "category", defaultValue, "form", "")
 		r.category = &defaultValue
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	} else {
 		var defaultValue int32 = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
 		r.offset = &defaultValue
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
 		var defaultValue int32 = 50
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}
 	// to determine the Content-Type header

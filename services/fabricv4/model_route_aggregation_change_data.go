@@ -18,8 +18,7 @@ var _ MappedNullable = &RouteAggregationChangeData{}
 
 // RouteAggregationChangeData Current state of latest Route Aggregation change
 type RouteAggregationChangeData struct {
-	// Current outcome of the change flow
-	Status *string `json:"status,omitempty"`
+	Status *CloudRouterChangeStatus `json:"status,omitempty"`
 	// Created by User Key
 	CreatedBy *string `json:"createdBy,omitempty"`
 	// Set when change flow starts
@@ -61,9 +60,9 @@ func NewRouteAggregationChangeDataWithDefaults() *RouteAggregationChangeData {
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
-func (o *RouteAggregationChangeData) GetStatus() string {
+func (o *RouteAggregationChangeData) GetStatus() CloudRouterChangeStatus {
 	if o == nil || IsNil(o.Status) {
-		var ret string
+		var ret CloudRouterChangeStatus
 		return ret
 	}
 	return *o.Status
@@ -71,7 +70,7 @@ func (o *RouteAggregationChangeData) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RouteAggregationChangeData) GetStatusOk() (*string, bool) {
+func (o *RouteAggregationChangeData) GetStatusOk() (*CloudRouterChangeStatus, bool) {
 	if o == nil || IsNil(o.Status) {
 		return nil, false
 	}
@@ -87,8 +86,8 @@ func (o *RouteAggregationChangeData) HasStatus() bool {
 	return false
 }
 
-// SetStatus gets a reference to the given string and assigns it to the Status field.
-func (o *RouteAggregationChangeData) SetStatus(v string) {
+// SetStatus gets a reference to the given CloudRouterChangeStatus and assigns it to the Status field.
+func (o *RouteAggregationChangeData) SetStatus(v CloudRouterChangeStatus) {
 	o.Status = &v
 }
 

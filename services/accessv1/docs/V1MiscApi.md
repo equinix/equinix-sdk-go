@@ -183,7 +183,7 @@ func main() {
 	projectId := "projectId_example" // string | Globally unique identifier of a project. Callers may URL encode this value.
 	serviceId := "serviceId_example" // string | Fully qualified, universally unique id of a service.
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 	projectErn := "projectErn_example" // string | Equinix Resource Name of a project. Mutually exclusive with projectId. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -216,7 +216,7 @@ Name | Type | Description  | Notes
 
  **serviceId** | **string** | Fully qualified, universally unique id of a service. | 
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
  **projectErn** | **string** | Equinix Resource Name of a project. Mutually exclusive with projectId. | 
 
 ### Return type
@@ -261,7 +261,7 @@ func main() {
 	projectId := "projectId_example" // string | Globally unique identifier of a project. Callers may URL encode this value.
 	serviceId := "serviceId_example" // string | Fully qualified, universally unique id of a service.
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 	projectErn := "projectErn_example" // string | Equinix Resource Name of a project. Mutually exclusive with projectId. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -294,7 +294,7 @@ Name | Type | Description  | Notes
 
  **serviceId** | **string** | Fully qualified, universally unique id of a service. | 
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
  **projectErn** | **string** | Equinix Resource Name of a project. Mutually exclusive with projectId. | 
 
 ### Return type
@@ -339,7 +339,7 @@ func main() {
 	projectId := "projectId_example" // string | Globally unique identifier of a project. Callers may URL encode this value.
 	serviceId := "serviceId_example" // string | Fully qualified, universally unique id of a service.
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 	projectErn := "projectErn_example" // string | Equinix Resource Name of a project. Mutually exclusive with projectId. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -372,7 +372,7 @@ Name | Type | Description  | Notes
 
  **serviceId** | **string** | Fully qualified, universally unique id of a service. | 
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
  **projectErn** | **string** | Equinix Resource Name of a project. Mutually exclusive with projectId. | 
 
 ### Return type
@@ -419,7 +419,7 @@ func main() {
 	resourceType := "resourceType_example" // string | Identifies the resource type within the service.
 	resourceTypeServiceId := "resourceTypeServiceId_example" // string | Service id of the resource type, if different from serviceId. (optional)
 	lastAction := "lastAction_example" // string | Id of the last action received; used for cursor-based pagination. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 	projectErn := "projectErn_example" // string | Equinix Resource Name of a project. Mutually exclusive with projectId. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -454,7 +454,7 @@ Name | Type | Description  | Notes
  **resourceType** | **string** | Identifies the resource type within the service. | 
  **resourceTypeServiceId** | **string** | Service id of the resource type, if different from serviceId. | 
  **lastAction** | **string** | Id of the last action received; used for cursor-based pagination. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
  **projectErn** | **string** | Equinix Resource Name of a project. Mutually exclusive with projectId. | 
 
 ### Return type

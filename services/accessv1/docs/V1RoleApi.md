@@ -31,7 +31,7 @@ import (
 
 func main() {
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 	projectId := "projectId_example" // string | Globally unique identifier of a project. Mutually exclusive with projectErn. (optional)
 	projectErn := "projectErn_example" // string | Equinix Resource Name of a project. Mutually exclusive with projectId. (optional)
 
@@ -59,7 +59,7 @@ Other parameters are passed through a pointer to a apiListRolesRequest struct vi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
  **projectId** | **string** | Globally unique identifier of a project. Mutually exclusive with projectErn. | 
  **projectErn** | **string** | Equinix Resource Name of a project. Mutually exclusive with projectId. | 
 
@@ -104,7 +104,7 @@ import (
 func main() {
 	projectId := "projectId_example" // string | Globally unique identifier of a project. Callers may URL encode this value.
 	pageToken := "pageToken_example" // string | Opaque token identifying the page of results to retrieve. (optional)
-	pageSize := int32(56) // int32 | Maximum number of results to return per page. (optional)
+	pageSize := TODO // int32 | Maximum number of results to return per page. (optional) (default to 100)
 	projectErn := "projectErn_example" // string | Equinix Resource Name of a project. Mutually exclusive with projectId. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **pageToken** | **string** | Opaque token identifying the page of results to retrieve. | 
- **pageSize** | **int32** | Maximum number of results to return per page. | 
+ **pageSize** | [**int32**](int32.md) | Maximum number of results to return per page. | [default to 100]
  **projectErn** | **string** | Equinix Resource Name of a project. Mutually exclusive with projectId. | 
 
 ### Return type

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ManagedPolicies** | Pointer to [**PolicyMaskAllOfManagedPolicies**](PolicyMaskAllOfManagedPolicies.md) |  | [optional] 
 **ManagedPermissionSets** | Pointer to [**PolicyMaskAllOfManagedPermissionSets**](PolicyMaskAllOfManagedPermissionSets.md) |  | [optional] 
-**Subtract** | Pointer to [**PolicyMaskAllOfSubtract**](PolicyMaskAllOfSubtract.md) |  | [optional] 
+**Subtract** | Pointer to [**CreatePolicyMaskBodySubtract**](CreatePolicyMaskBodySubtract.md) |  | [optional] 
 **Tags** | **map[string]string** | Additional user-controlled data about this resource. | 
 **Description** | Pointer to **string** |  | [optional] 
 **LastRev** | **string** | An opaque string that represents the expected revision of a given resource. This is provided when a resource is   updated so that if a concurrent update has occurred since the resource was read, then the collision will be detected. | 
@@ -82,20 +82,20 @@ HasManagedPermissionSets returns a boolean if a field has been set.
 
 ### GetSubtract
 
-`func (o *UpdatePolicyMaskBody) GetSubtract() PolicyMaskAllOfSubtract`
+`func (o *UpdatePolicyMaskBody) GetSubtract() CreatePolicyMaskBodySubtract`
 
 GetSubtract returns the Subtract field if non-nil, zero value otherwise.
 
 ### GetSubtractOk
 
-`func (o *UpdatePolicyMaskBody) GetSubtractOk() (*PolicyMaskAllOfSubtract, bool)`
+`func (o *UpdatePolicyMaskBody) GetSubtractOk() (*CreatePolicyMaskBodySubtract, bool)`
 
 GetSubtractOk returns a tuple with the Subtract field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSubtract
 
-`func (o *UpdatePolicyMaskBody) SetSubtract(v PolicyMaskAllOfSubtract)`
+`func (o *UpdatePolicyMaskBody) SetSubtract(v CreatePolicyMaskBodySubtract)`
 
 SetSubtract sets Subtract field to given value.
 

@@ -30,7 +30,7 @@ type OIDCProvider struct {
 	Name string `json:"name"`
 	// A string timestamp indicating when the resource was created. Formatted like: \"2025-02-12T17:24:19.033772087Z\"
 	CreatedAt string `json:"createdAt" validate:"regexp=^.*$"`
-	// An OIDC Issuer URI
+	// The value of the `iss` claim as returned by this provider. Must be unique within the root project.
 	IssuerUri string `json:"issuerUri" validate:"regexp=^https:\\/\\/[a-zA-Z0-9-.]+(:[1-9][0-9]{0,4})?((?:[-a-zA-Z0-9$_.+!*'(),\\/]|%[0-9a-fA-F]{2})+)?$"`
 	// An opaque string that represents the revision of a given resource. Each time the resource is updated, this value   changes.
 	Rev string `json:"rev" validate:"regexp=^.*$"`
