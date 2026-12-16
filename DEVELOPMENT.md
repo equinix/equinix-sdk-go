@@ -80,7 +80,7 @@ If initial generation fails, you may need to add custom templates (in `templates
 
 This repo uses [`openapi-generator`](https://github.com/OpenAPITools/openapi-generator) to generate Go code.  When necessary, we can provide custom templates to the generator in order to change the generated code.
 
-Onboarding does not create a template directory.  To modify generated code, create `templates/services/<service>/` and put a custom template in it.  The generate step merges the common templates in `templates/` with the files in `templates/services/<service>/`.  A file in the service directory replaces the common template with the same relative path.  The generator uses its built-in templates for any file that is in neither place.  The merged templates are in `build/templates/<service>`.  The repo does not commit that directory.  Templates that are known to the generator can be seen here: https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/go
+Onboarding does not create a template directory.  To modify generated code, create `templates/services/<service>/` and put a custom template in it.  The generate step uses the directory when it exists, and the generator uses its built-in templates for any file that is not in the directory.  Templates that are known to the generator can be seen here: https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/go
 
 Before adding custom templates for a service, review [the `openapi-generator` docs for templating](https://openapi-generator.tech/docs/templating).
 

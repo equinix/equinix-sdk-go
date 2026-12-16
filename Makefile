@@ -20,10 +20,11 @@ GOLANGCI_LINT_IMAGE=golangci/golangci-lint:${GOLANGCI_LINT_VERSION}
 GOLANGCI_LINT=${CRI_COMMAND_BASE} -v $(CURDIR):/app -w /app -e GOLANGCI_LINT_CACHE=/tmp/.cache -e GOCACHE=/tmp/.cache ${GOLANGCI_LINT_IMAGE} golangci-lint
 
 SPEC_BASE_DIR=spec/services
-# Common templates are in TEMPLATE_BASE_DIR. A service can replace a common template with a file of
-# the same relative path in TEMPLATE_SERVICE_BASE_DIR/<service>/. Code generation merges both into
-# a temporary directory for each service, and the generator reads that directory.
-# New services must use the common templates.
+# Common templates are in TEMPLATE_BASE_DIR. A service in SERVICES_WITH_TEMPLATES can replace a
+# common template with a file of the same relative path in TEMPLATE_SERVICE_BASE_DIR/<service>/.
+# Code generation merges both into a temporary directory for each service, and the generator reads
+# that directory. Do not add services to this list. New services must use the common templates.
+SERVICES_WITH_TEMPLATES=eiav2 fabricv4
 TEMPLATE_BASE_DIR=templates
 TEMPLATE_SERVICE_BASE_DIR=templates/services
 TEMPLATE_BUILD_DIR=build/templates
@@ -76,6 +77,11 @@ ifneq ($(NEEDS_SERVICE),)
   PACKAGE_NAME=${service}
   CODE_DIR=${CODE_BASE_DIR}/${PACKAGE_NAME}
   SERVICE_TEMPLATE_DIR=${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME}
+  ifneq ($(wildcard $(SERVICE_TEMPLATE_DIR)),)
+    ifeq ($(filter $(service),$(SERVICES_WITH_TEMPLATES)),)
+      $(error Service-specific templates are not supported for '$(service)'. Add common templates to $(TEMPLATE_BASE_DIR) instead)
+    endif
+  endif
   MERGED_TEMPLATE_DIR=${TEMPLATE_BUILD_DIR}/${PACKAGE_NAME}
   SPEC_FETCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.fetched
   SPEC_PATCH_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/patches
