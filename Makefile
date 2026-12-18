@@ -20,10 +20,14 @@ GOLANGCI_LINT_IMAGE=golangci/golangci-lint:${GOLANGCI_LINT_VERSION}
 GOLANGCI_LINT=${CRI_COMMAND_BASE} -v $(CURDIR):/app -w /app -e GOLANGCI_LINT_CACHE=/tmp/.cache -e GOCACHE=/tmp/.cache ${GOLANGCI_LINT_IMAGE} golangci-lint
 
 SPEC_BASE_DIR=spec/services
-# Shared templates are in TEMPLATE_BASE_DIR. A service that has its own .mustache files in
-# TEMPLATE_SERVICE_BASE_DIR/<service>/ uses only those. New services must use the shared templates.
+# Common templates are in TEMPLATE_BASE_DIR. A service in SERVICES_WITH_TEMPLATES can replace a
+# common template with a file of the same relative path in TEMPLATE_SERVICE_BASE_DIR/<service>/.
+# Code generation merges both into a temporary directory for each service, and the generator reads
+# that directory. Do not add services to this list. New services must use the common templates.
+SERVICES_WITH_TEMPLATES=eiav2 fabricv4
 TEMPLATE_BASE_DIR=templates
 TEMPLATE_SERVICE_BASE_DIR=templates/services
+TEMPLATE_BUILD_DIR=build/templates
 CODE_BASE_DIR=services
 
 # Each service has a settings file at config/services/<service>.mk.
@@ -72,7 +76,13 @@ ifneq ($(NEEDS_SERVICE),)
 
   PACKAGE_NAME=${service}
   CODE_DIR=${CODE_BASE_DIR}/${PACKAGE_NAME}
-  TEMPLATE_DIR=$(if $(wildcard ${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME}/*.mustache),${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME},${TEMPLATE_BASE_DIR})
+  SERVICE_TEMPLATE_DIR=${TEMPLATE_SERVICE_BASE_DIR}/${PACKAGE_NAME}
+  ifneq ($(wildcard $(SERVICE_TEMPLATE_DIR)),)
+    ifeq ($(filter $(service),$(SERVICES_WITH_TEMPLATES)),)
+      $(error Service-specific templates are not supported for '$(service)'. Add common templates to $(TEMPLATE_BASE_DIR) instead)
+    endif
+  endif
+  MERGED_TEMPLATE_DIR=${TEMPLATE_BUILD_DIR}/${PACKAGE_NAME}
   SPEC_FETCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.fetched
   SPEC_PATCH_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/patches
   SPEC_PATCHED_DIR=${SPEC_BASE_DIR}/${PACKAGE_NAME}/oas3.patched
@@ -162,7 +172,13 @@ patch-post:
 clean:
 	rm -rf $(CODE_DIR)
 
+# Build the template directory for the service: the common templates first, then the
+# service-specific templates on top. A service file replaces the common file with the same path.
 codegen:
+	rm -rf ${MERGED_TEMPLATE_DIR}
+	mkdir -p ${MERGED_TEMPLATE_DIR}
+	find ${TEMPLATE_BASE_DIR} -mindepth 1 -maxdepth 1 ! -name services -exec cp -R {} ${MERGED_TEMPLATE_DIR}/ \;
+	if [ -d ${SERVICE_TEMPLATE_DIR} ]; then cp -R ${SERVICE_TEMPLATE_DIR}/. ${MERGED_TEMPLATE_DIR}/; fi
 	${OPENAPI_GENERATOR} generate -g go \
 		--package-name ${PACKAGE_NAME} \
 		${CODEGEN_EXTRA_ARGS} \
@@ -171,7 +187,7 @@ codegen:
 		--git-user-id ${GIT_ORG} \
 		--git-repo-id ${GIT_REPO}/services \
 		-c config/openapi-generator.json \
-		-t ${TEMPLATE_DIR} \
+		-t ${MERGED_TEMPLATE_DIR} \
 		-o ${CODE_DIR} \
 		-i ${SPEC_INPUT_DIR}/${SPEC_FILE}
 

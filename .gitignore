@@ -10,3 +10,6 @@ examples/services/*/*/*
 !examples/services/*/*/go.mod
 !examples/services/*/*/go.sum
 !examples/services/*/*/*.md
+
+# merged openapi-generator templates built by "make codegen"
+/build/
