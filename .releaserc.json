@@ -37,7 +37,7 @@
           "assets": [
             [
               ".",
-              "!**/.openapi-generator"
+              "!**/.openapi-generator/**"
             ]
           ]
         }
